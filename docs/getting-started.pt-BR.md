@@ -53,8 +53,17 @@ lista em uma seção "container tools" (presentes localmente ou não, opcionais,
 
 ## 2. Instalação {#2-install}
 
+Pelo PyPI, onde o pacote se chama `assay-sec` (o `assay` de lá é outro projeto):
+
 ```bash
-git clone <this repository> assay && cd assay
+uv tool install "assay-sec[all]"       # [all] inclui o painel, o MCP e os recursos de IA
+assay install                          # as ferramentas, fixadas e com hash verificado (seção 1)
+```
+
+Os comandos deste guia começam com `uv run`, para quem usa um checkout. Se instalou pelo PyPI, tire o `uv run`.
+
+```bash
+git clone https://github.com/assay-sec/assay && cd assay
 uv sync
 uv run assay install                   # as ferramentas, fixadas e com hash verificado (seção 1)
 uv run assay doctor                    # o que está instalado e de onde

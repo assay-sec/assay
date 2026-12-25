@@ -53,8 +53,17 @@ them in a "container tools" section (present locally or not, optional, never a f
 
 ## 2. Install
 
+From PyPI, where the package is `assay-sec` (`assay` there is another project):
+
 ```bash
-git clone <this repository> assay && cd assay
+uv tool install "assay-sec[all]"       # [all] adds the dashboard, MCP and the AI features
+assay install                          # the tools, pinned and hash-checked (section 1)
+```
+
+The commands of this guide start with `uv run`, for a checkout. Installed from PyPI, leave `uv run` out.
+
+```bash
+git clone https://github.com/assay-sec/assay && cd assay
 uv sync
 uv run assay install                   # the tools, pinned and hash-checked (section 1)
 uv run assay doctor                    # what is installed and from where

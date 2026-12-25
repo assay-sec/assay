@@ -7,12 +7,13 @@ repositório, junta o que eles encontram em um único `findings.json` e diz o qu
 um scanner quebra ou não roda, o resultado é *incompleto*, nunca um verde silencioso.
 
 ```bash
-git clone https://github.com/assay-sec/assay && cd assay
-uv sync
-uv run assay install                # scanners em versões fixas, conferidos por sha256, em ~/.assay/tools/
-uv run assay scan /path/to/repo     # resultados em <repo>/.assay/runs/<horário UTC>/
+uv tool install "assay-sec[all]"    # o comando é `assay`; [all] inclui o painel, o MCP e a IA
+assay install                       # scanners em versões fixas, conferidos por sha256, em ~/.assay/tools/
+assay scan /path/to/repo            # resultados em <repo>/.assay/runs/<horário UTC>/
 echo $?                             # 0 passou, 1 gate falhou, 2 erro de uso, 3 incompleto, 4 o Assay quebrou
 ```
+
+O pacote no PyPI é o [`assay-sec`](https://pypi.org/project/assay-sec/); o `assay` de lá é outro projeto.
 
 Precisa de Python 3.12, [uv](https://docs.astral.sh/uv/) e git, no macOS ou no Linux. No Windows não foi
 testado. Tudo roda na sua máquina ou no seu runner de CI: não há servidor, conta nem telemetria. Nenhum código

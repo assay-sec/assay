@@ -23,9 +23,10 @@ CodeQL is not in the Docker image (`assay install --tools codeql` elsewhere).
 
 ## Install
 
-Three ways. Pick one.
+Pick one. The shortest is PyPI, with the version pinned: `uv tool install "assay-sec==0.1.0"`, then
+`assay install`.
 
-**1. A checkout with `uv`** (works today):
+**1. A checkout with `uv`:**
 
 ```bash
 git clone https://github.com/assay-sec/assay.git "$HOME/assay"

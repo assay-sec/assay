@@ -67,14 +67,17 @@ If one scanner is enough for you, use that scanner: it is simpler.
 Python 3.12, [uv](https://docs.astral.sh/uv/) and git, on macOS or Linux. Windows is not tested.
 
 ```bash
-git clone https://github.com/assay-sec/assay && cd assay
-uv sync
-uv run assay install                   # pinned scanners, checked by sha256, into ~/.assay/tools/
-uv run assay scan /path/to/repo        # results in <repo>/.assay/runs/<UTC timestamp>/
-uv run assay report /path/to/repo/.assay/latest/findings.json   # one offline report.html
+uv tool install "assay-sec[all]"       # the command is `assay`; [all] adds the dashboard, MCP and AI
+assay install                          # pinned scanners, checked by sha256, into ~/.assay/tools/
+assay scan /path/to/repo               # results in <repo>/.assay/runs/<UTC timestamp>/
+assay web /path/to/repo                # the dashboard
+assay report /path/to/repo/.assay/latest/findings.json   # one offline report.html
 ```
 
-`uv run assay doctor` says what is installed and what is missing. Assay never edits your `.gitignore`:
+The package on PyPI is [`assay-sec`](https://pypi.org/project/assay-sec/); `assay` there is another project.
+From a checkout: `uv sync`, then `uv run assay ...`.
+
+`assay doctor` says what is installed and what is missing. Assay never edits your `.gitignore`:
 whether to commit `.assay/` is your choice. More: [getting started](docs/getting-started.md).
 
 ## In your pipeline

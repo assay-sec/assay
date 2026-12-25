@@ -7,12 +7,13 @@ merges what they find into one `findings.json`, and says what was **not** checke
 crashes or did not run, the result is *incomplete*, never a silent green.
 
 ```bash
-git clone https://github.com/assay-sec/assay && cd assay
-uv sync
-uv run assay install                # pinned scanners, checked by sha256, into ~/.assay/tools/
-uv run assay scan /path/to/repo     # results in <repo>/.assay/runs/<UTC timestamp>/
+uv tool install "assay-sec[all]"    # the command is `assay`; [all] adds the dashboard, MCP and AI
+assay install                       # pinned scanners, checked by sha256, into ~/.assay/tools/
+assay scan /path/to/repo            # results in <repo>/.assay/runs/<UTC timestamp>/
 echo $?                             # 0 passed, 1 gate failed, 2 usage error, 3 incomplete, 4 crash
 ```
+
+The package on PyPI is [`assay-sec`](https://pypi.org/project/assay-sec/); `assay` there is another project.
 
 It needs Python 3.12, [uv](https://docs.astral.sh/uv/) and git, on macOS or Linux. Windows is not tested.
 Everything runs on your machine or your CI runner: there is no server, no account and no telemetry. No
