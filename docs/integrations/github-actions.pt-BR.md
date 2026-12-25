@@ -121,6 +121,7 @@ jobs:
 | `check-file`, `check-name`, `check-blocking`, `check-min-severity`, `check-max-annotations` | vazio | o corpo do Check run, veja [Check runs](#check-runs-annotations-on-the-pull-request-post-check) |
 | `history-refs` | vazio | `all` (o mesmo que vazio) ou `head`: quais refs o scan de secrets lê, veja [As mesmas refs nos scans de base e de head](#same-refs-in-the-base-and-head-scans). Em um pull request com `new-only`, vazio significa `head` e `all` falha com exit `2`. Outro valor faz o step falhar com exit `2` |
 | `no-verification` | vazio | `true` passa `--no-verification`: o TruffleHog não contata um provedor para verificar as credenciais que encontra. A verificação envia a credencial encontrada ao seu provedor, então use `true` para pull requests não confiáveis e para execuções de teste. Vazio ou `false` mantém a verificação ligada (o padrão); outro valor faz o step falhar com exit `2` |
+| `trivy-offline` | vazio | `true` passa `--trivy-offline`: o Trivy não consulta o Maven Central. Use quando um projeto Java terminar incompleto (exit `3`) porque o Maven Central respondeu 429; dependências Java transitivas podem então passar despercebidas. Outro valor faz o step falhar com exit `2` |
 | `docker-socket` | `false` | defina `true` para montar `/var/run/docker.sock` no contêiner do scanner (necessário somente para estágios dinâmicos / builds de contêiner; deixe `false` para execuções somente estáticas e pull requests não confiáveis) |
 | `image` | `ghcr.io/assay-sec/assay:0.1.0` | imagem a executar |
 

@@ -121,6 +121,7 @@ jobs:
 | `check-file`, `check-name`, `check-blocking`, `check-min-severity`, `check-max-annotations` | empty | the Check run body, see [Check runs](#check-runs-annotations-on-the-pull-request-post-check) |
 | `history-refs` | empty | `all` (same as empty) or `head`: which refs the secret scan reads, see [Same refs in the base and head scans](#same-refs-in-the-base-and-head-scans). On a pull request with `new-only`, empty means `head` and `all` fails with exit `2`. Another value fails the step with exit `2` |
 | `no-verification` | empty | `true` passes `--no-verification`: TruffleHog does not contact a provider to verify the credentials it finds. Verification sends a found credential to its provider, so use `true` for untrusted pull requests and for trial runs. Empty or `false` keeps verification on (the default); another value fails the step with exit `2` |
+| `trivy-offline` | empty | `true` passes `--trivy-offline`: Trivy asks Maven Central nothing. Use it when a Java project ends incomplete (exit `3`) because Maven Central answered 429; transitive Java dependencies can then be missed. Another value fails the step with exit `2` |
 | `docker-socket` | `false` | set `true` to mount `/var/run/docker.sock` into the scanner container (required only for dynamic stages / container builds; leave `false` for static-only runs and untrusted pull requests) |
 | `image` | `ghcr.io/assay-sec/assay:0.1.0` | image to run |
 

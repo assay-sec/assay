@@ -67,6 +67,10 @@ inputs:
     description: "true or false: pass --no-verification to TruffleHog (assay scan --no-verification), so it does not contact a provider to verify a credential it finds. Verification sends the found credential to its provider; use true for untrusted pull requests and trial runs. Empty or false keeps verification on (the default)."
     required: false
     default: ''
+  trivy-offline:
+    description: "true or false: pass --trivy-offline (assay scan --trivy-offline), so Trivy asks Maven Central nothing. Use true when a Java project ends incomplete because Maven Central answered 429; transitive Java dependencies can then be missed. Empty or false keeps the lookups on (the default)."
+    required: false
+    default: ''
   comment-file:
     description: Path, relative to the workspace, where the pull request comment (markdown) is written by assay pr-comment. Empty writes none. The action never posts it.
     required: false
@@ -187,6 +191,7 @@ runs:
         ASSAY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         ASSAY_HISTORY_REFS: ${{ inputs.history-refs }}
         ASSAY_NO_VERIFICATION: ${{ inputs.no-verification }}
+        ASSAY_TRIVY_OFFLINE: ${{ inputs.trivy-offline }}
         ASSAY_COMMENT_FILE: ${{ inputs.comment-file }}
         ASSAY_COMMENT_CONFIG: ${{ inputs.comment-config }}
         ASSAY_COMMENT_MODE: ${{ inputs.comment-mode }}
@@ -257,6 +262,7 @@ runs:
         if [ -n "$base_ref" ] && ! [[ "$base_ref" =~ ^[0-9a-f]{40,64}$ ]]; then bad=new-only; fi
         case "$ASSAY_IMAGE" in "" | -* | *[[:space:][:cntrl:]]*) bad=image ;; esac
         case "$ASSAY_NO_VERIFICATION" in "" | true | false) ;; *) bad=no-verification ;; esac
+        case "${ASSAY_TRIVY_OFFLINE:-}" in "" | true | false) ;; *) bad=trivy-offline ;; esac
         case "$ASSAY_COMMENT_MIN_SEVERITY" in
           "" | critical | high | medium | low | info) ;; *) bad=comment-min-severity ;;
         esac
@@ -356,6 +362,7 @@ runs:
         if [ "$ASSAY_TRUST_REPO_RECIPE" = "true" ]; then args+=(--trust-repo-recipe); fi
         if [ "$ASSAY_HISTORY_REFS" = "head" ]; then args+=(--history-refs head); fi
         if [ "$ASSAY_NO_VERIFICATION" = "true" ]; then args+=(--no-verification); fi
+        if [ "${ASSAY_TRIVY_OFFLINE:-}" = "true" ]; then args+=(--trivy-offline); fi
         if [ -n "$base_ref" ]; then
           args+=(--baseline-ref "$base_ref" --baseline-out "/src/$base_file")
         fi

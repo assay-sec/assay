@@ -64,6 +64,8 @@ jobs:
         with:
           image: assay:ci
           no-verification: "true"
+          # the pom.xml files of the tests: Maven Central limits the requests of shared runners
+          trivy-offline: "true"
           # a push has no base to compare with: report, and gate on pull requests only
           fail-on: ${{ github.event_name == 'pull_request' && 'high' || 'never' }}
       - if: always()

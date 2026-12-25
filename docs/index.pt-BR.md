@@ -33,6 +33,15 @@ testado. Tudo roda na sua máquina ou no seu runner de CI: não há servidor, co
 As páginas mais longas de referência (referência completa, arquitetura, alertas, dados de vulnerabilidades e
 parte das integrações) ainda estão só em inglês, e aparecem assim neste site.
 
+## O painel
+
+O `assay web` é um painel local: as execuções, o que atualizar primeiro e o log ao vivo de um scan em andamento.
+[Mais sobre o painel](getting-started.md#11-the-web-dashboard-assay-web).
+
+![A visão geral de um scan no painel](images/dashboard.png)
+
+![O log ao vivo](images/live-log.png)
+
 ## Situação
 
 Beta, versão 0.1.0. O `assay hunt`, em que um agente de IA ataca a aplicação em execução dentro de um sandbox, é

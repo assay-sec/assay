@@ -155,6 +155,18 @@ default state and its licence: [docs/scanners.md](docs/scanners.md).
 
 Every command: [docs/commands.md](docs/commands.md).
 
+## The dashboard
+
+`assay web` opens a local page with every run: what failed, what to upgrade first, and which tools ran.
+These are scans of OWASP Juice Shop.
+
+![The overview of a scan: severities, the upgrades that fix the most, and the coverage of each tool](https://raw.githubusercontent.com/assay-sec/assay/main/docs/images/dashboard.png)
+
+A running scan shows its timeline and the live log of each tool, with secrets masked. The log of an old run
+stays readable there and with `assay logs`.
+
+![A running scan: the timeline of the tools and the live log](https://raw.githubusercontent.com/assay-sec/assay/main/docs/images/live-log.png)
+
 ## Configuration
 
 At the target root (or `--config`). Unknown keys are refused; a flag wins over the file.

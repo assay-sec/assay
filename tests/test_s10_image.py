@@ -88,7 +88,10 @@ def test_dockerfile_pins_every_tool_and_has_the_entrypoint():
 def test_dockerfile_copies_every_file_the_wheel_build_needs():
     project = tomllib.loads((REPO / "pyproject.toml").read_text())
     wheel = project["tool"]["hatch"]["build"]["targets"]["wheel"]
-    needed = {"pyproject.toml", project["project"]["readme"], *project["project"]["license-files"]}
+    readme = project["tool"]["hatch"]["metadata"]["hooks"]["fancy-pypi-readme"]["fragments"][0][
+        "path"
+    ]
+    needed = {"pyproject.toml", readme, *project["project"]["license-files"]}
     needed |= {str(Path(p).parts[0]) for p in (*wheel["packages"], *wheel["force-include"])}
     copied: set[str] = set()
     for line in DOCKERFILE.read_text().splitlines():

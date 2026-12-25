@@ -47,6 +47,7 @@ def test_71_inputs_and_defaults(action):
         "no-repo-scope",  # paths-exclude-trust S3 (door 4)
         "history-refs",  # trial-findings S3 (AD-217)
         "no-verification",  # trial-followups (AD-221)
+        "trivy-offline",
         "comment-file",
         # pr-inline S3 (door 5)
         "comment-config",

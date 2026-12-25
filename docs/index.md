@@ -30,6 +30,15 @@ source code is uploaded, unless you turn on an [AI feature](ai.md) with a remote
 | give the scan to a coding agent | [Any MCP client](integrations/mcp-clients.md) |
 | find a command or a key | [Commands](commands.md), [Reference](reference.md) |
 
+## The dashboard
+
+`assay web` is a local dashboard: the runs, what to upgrade first, and the live log of a running scan.
+[More on the dashboard](getting-started.md#11-the-web-dashboard-assay-web).
+
+![The overview of a scan in the dashboard](images/dashboard.png)
+
+![The live log](images/live-log.png)
+
 ## Status
 
 Beta, version 0.1.0. `assay hunt`, where an AI agent attacks the running application in a sandbox, is

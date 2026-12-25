@@ -49,3 +49,16 @@ def test_mcp_history_refs_is_validated(tmp_path: Path) -> None:
         build_options(str(tmp_path), None, {"history_refs": "x"})
     with pytest.raises(UsageError, match="drop --no-history"):
         build_options(str(tmp_path), None, {"history_refs": "head", "no_history": True})
+
+
+def test_the_action_passes_trivy_offline_only_when_true(tmp_path: Path) -> None:
+    for index, value in enumerate(("true", "false", "", "yes")):
+        sub = tmp_path / str(index)
+        sub.mkdir()
+        proc, calls, _ = run_step(sub, "scan", {"ASSAY_TRIVY_OFFLINE": value})
+        if value == "yes":
+            assert proc.returncode == 2 and not calls
+            assert "trivy-offline has an invalid value" in proc.stdout
+        else:
+            assert proc.returncode == 0
+            assert ("--trivy-offline" in calls[0]) is (value == "true")

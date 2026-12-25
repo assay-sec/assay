@@ -20,7 +20,8 @@ ASSAY_DIR = ".assay"
 OFFLINE_NOTE = "offline: Trivy issues no API requests to identify dependencies (--offline-scan)"
 RATE_LIMIT_HINT = (
     "Maven Central answered 429 (rate limit); rerun later or with --trivy-offline "
-    "(Trivy then issues no API requests to identify dependencies)"
+    "(trivy-offline: true in the GitHub Action): Trivy then issues no API requests to "
+    "identify dependencies"
 )
 
 
