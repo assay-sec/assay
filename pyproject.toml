@@ -2,7 +2,7 @@
 name = "assay-sec"
 version = "0.1.0"
 description = "Deterministic security gate and dependency health scanner for CI/CD and engineering teams"
-readme = "README.md"
+dynamic = ["readme"]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"]
 authors = [{ name = "Assay Sec - by WRF" }]
@@ -70,8 +70,17 @@ docs = [
 ]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
 build-backend = "hatchling.build"
+
+# The README links to files of the repository; on PyPI those links need the full address.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)([^)]+)\)'
+replacement = '](https://github.com/assay-sec/assay/blob/main/\1)'
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/assay"]
