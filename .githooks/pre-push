@@ -1,0 +1,34 @@
+#!/bin/sh
+# What CI checks, before `git push`: lint, format and the whole suite. A failure stops the push.
+# Turn it on once per clone: git config core.hooksPath .githooks
+# Skip it once: git push --no-verify
+set -eu
+
+# git tells a hook which repository it serves; the tests make their own and must not see it
+# shellcheck disable=SC2046
+unset $(git rev-parse --local-env-vars)
+
+pushes=no
+head=$(git rev-parse HEAD)
+while read -r local_ref local_sha _ _; do
+  case "$local_sha" in *[!0]*) pushes=yes ;; *) continue ;; esac # all zeros: a branch is deleted
+  if [ "$(git rev-parse "$local_sha^{commit}")" != "$head" ]; then
+    echo "pre-push: $local_ref is not what is checked out, and only that can be checked" >&2
+    echo "pre-push: check it out and push again, or skip with git push --no-verify" >&2
+    exit 1
+  fi
+done
+[ "$pushes" = yes ] || exit 0
+
+if ! command -v uv >/dev/null; then
+  echo "pre-push: uv is not installed, nothing was checked (skip with --no-verify)" >&2
+  exit 1
+fi
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "pre-push: warning: uncommitted changes are checked too, and this push leaves them out" >&2
+fi
+
+echo "pre-push: lint, format and tests (skip once with git push --no-verify)" >&2
+uv run --frozen ruff check . </dev/null
+uv run --frozen ruff format --check . </dev/null
+uv run --frozen pytest -q -n auto </dev/null

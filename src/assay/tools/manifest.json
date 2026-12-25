@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "tools": {
+    "trivy": {
+      "version": "0.74.0",
+      "kind": "archive",
+      "binary": "trivy",
+      "assets": {
+        "darwin-arm64": {
+          "url": "https://github.com/aquasecurity/trivy/releases/download/v0.74.0/trivy_0.74.0_macOS-ARM64.tar.gz",
+          "sha256": "1caada5e0e2091909357c7525d3aa76f4b660b13821bc143b190c7483e31cc11",
+          "format": "tar.gz"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/aquasecurity/trivy/releases/download/v0.74.0/trivy_0.74.0_macOS-64bit.tar.gz",
+          "sha256": "472816f6888dda689d075c30254d4210b4d1035acf365aa72332f584c2f60485",
+          "format": "tar.gz"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/aquasecurity/trivy/releases/download/v0.74.0/trivy_0.74.0_Linux-ARM64.tar.gz",
+          "sha256": "b94ce1976bbf3c15b514b605ee88be7c6d94a29be2302847ff01cb794d47aad5",
+          "format": "tar.gz"
+        },
+        "linux-amd64": {
+          "url": "https://github.com/aquasecurity/trivy/releases/download/v0.74.0/trivy_0.74.0_Linux-64bit.tar.gz",
+          "sha256": "2ae6fe3ee734b7fdf11335663e18c75ea12dccc76062f09f164a3b0f8be4371a",
+          "format": "tar.gz"
+        }
+      }
+    },
+    "gitleaks": {
+      "version": "8.30.1",
+      "kind": "archive",
+      "binary": "gitleaks",
+      "assets": {
+        "darwin-arm64": {
+          "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz",
+          "sha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+          "format": "tar.gz"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_x64.tar.gz",
+          "sha256": "dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709",
+          "format": "tar.gz"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_arm64.tar.gz",
+          "sha256": "e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080",
+          "format": "tar.gz"
+        },
+        "linux-amd64": {
+          "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz",
+          "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+          "format": "tar.gz"
+        }
+      }
+    },
+    "trufflehog": {
+      "version": "3.97.5",
+      "kind": "archive",
+      "binary": "trufflehog",
+      "assets": {
+        "darwin-arm64": {
+          "url": "https://github.com/trufflesecurity/trufflehog/releases/download/v3.97.5/trufflehog_3.97.5_darwin_arm64.tar.gz",
+          "sha256": "b4e5fd54aaea368342b226cbea228e7a33898b177598d1d8cd66edb14f87444e",
+          "format": "tar.gz"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/trufflesecurity/trufflehog/releases/download/v3.97.5/trufflehog_3.97.5_darwin_amd64.tar.gz",
+          "sha256": "cc8b12f8120fe47d7de929928e9183285b7a39eba60b3ac01f085f522ec19e50",
+          "format": "tar.gz"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/trufflesecurity/trufflehog/releases/download/v3.97.5/trufflehog_3.97.5_linux_arm64.tar.gz",
+          "sha256": "e5c8b2418b0a7c78cf4c47ac783c52c63f989e4e536cfe328b5271e819b6d52d",
+          "format": "tar.gz"
+        },
+        "linux-amd64": {
+          "url": "https://github.com/trufflesecurity/trufflehog/releases/download/v3.97.5/trufflehog_3.97.5_linux_amd64.tar.gz",
+          "sha256": "e3d97199c565c37ca6152750197f667e08ae6a1edf5911fbdec168622b28620c",
+          "format": "tar.gz"
+        }
+      }
+    },
+    "semgrep": {
+      "version": "1.176.0",
+      "kind": "venv",
+      "binary": "bin/semgrep",
+      "requirements": "requirements/semgrep-1.176.0.txt"
+    },
+    "guarddog": {
+      "version": "3.2.0",
+      "kind": "venv",
+      "binary": "bin/guarddog",
+      "requirements": "requirements/guarddog-3.2.0.txt"
+    },
+    "zizmor": {
+      "version": "1.32.0",
+      "kind": "venv",
+      "binary": "bin/zizmor",
+      "requirements": "requirements/zizmor-1.32.0.txt"
+    },
+    "sqlmap": {
+      "version": "1.10.11",
+      "kind": "venv",
+      "binary": "bin/sqlmap",
+      "requirements": "requirements/sqlmap-1.10.11.txt",
+      "optional": true,
+      "notice": "sqlmap is GPL-2.0. Assay runs it only as a separate program in a container, opt-in (--tools sqlmap), for detection only, and never copies or imports its code."
+    },
+    "opengrep": {
+      "version": "1.33.1",
+      "kind": "binary",
+      "binary": "opengrep",
+      "optional": true,
+      "notice": "Opengrep is LGPL-2.1. Assay runs it opt-in (--tools opengrep) with the opengrep-rules set pinned here (LGPL-2.1 with the Commons Clause, for research, testing and benchmarking), never with Semgrep's registry rules (Semgrep Rules License).",
+      "assets": {
+        "darwin-arm64": {
+          "url": "https://github.com/opengrep/opengrep/releases/download/v1.33.1/opengrep_osx_arm64",
+          "sha256": "a17c1881bb40e3214266a7a291cf4f2ae3bc56c1715628b5712d2ec816bc3e2d"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/opengrep/opengrep/releases/download/v1.33.1/opengrep_osx_x86",
+          "sha256": "c3bd18e0d898d44e28419d95dad57c8928bb46ab32889a0ee1f72a87ad9627af"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/opengrep/opengrep/releases/download/v1.33.1/opengrep_manylinux_aarch64",
+          "sha256": "d1433f63a90b8bc0b6ad4b498a13b372b856ce9a754a43484ba4920fe2d76dcf"
+        },
+        "linux-amd64": {
+          "url": "https://github.com/opengrep/opengrep/releases/download/v1.33.1/opengrep_manylinux_x86",
+          "sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808"
+        }
+      },
+      "rules": {
+        "url": "https://github.com/opengrep/opengrep-rules/archive/f1d2b562b414783763fd02a6ed2736eaed622efa.tar.gz",
+        "sha256": "9a5f1cd5c625418cc1c776120123e2d4371df9bb66e099426b17c3488e13619d",
+        "format": "tar.gz",
+        "dir": "opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa"
+      }
+    },
+    "codeql": {
+      "version": "2.27.4",
+      "kind": "archive",
+      "binary": "codeql/codeql",
+      "optional": true,
+      "notice": "CodeQL is free only for open source and research (GitHub CodeQL Terms and Conditions).",
+      "assets": {
+        "darwin-arm64": {
+          "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-osx64.tar.zst",
+          "sha256": "d5940b767427f113705aca401c7c09cf7af8cedb82fdad8a170c9d964b3a699b",
+          "format": "tar.zst"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-osx64.tar.zst",
+          "sha256": "d5940b767427f113705aca401c7c09cf7af8cedb82fdad8a170c9d964b3a699b",
+          "format": "tar.zst"
+        },
+        "linux-amd64": {
+          "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-linux64.tar.zst",
+          "sha256": "da3e952c7fe978a0b6b93e75d9cbabbdf8535667ca0810bd4b2ae37bc840ffee",
+          "format": "tar.zst"
+        }
+      }
+    },
+    "checkov": {
+      "version": "3.4.3",
+      "kind": "venv",
+      "binary": "bin/checkov",
+      "requirements": "requirements/checkov-3.4.3.txt",
+      "optional": true,
+      "notice": "Checkov is Apache-2.0. Assay runs it opt-in (--tools checkov) offline, on a copy of the in-scope files, with no Prisma Cloud call. The venv is about 140 MB."
+    },
+    "kube-linter": {
+      "version": "0.8.3",
+      "kind": "binary",
+      "binary": "kube-linter",
+      "optional": true,
+      "notice": "kube-linter is Apache-2.0. Assay runs it opt-in (--tools kube-linter) from an empty working directory with its own config file.",
+      "assets": {
+        "darwin-arm64": {
+          "url": "https://github.com/stackrox/kube-linter/releases/download/v0.8.3/kube-linter-darwin_arm64",
+          "sha256": "662277a6a267ba2cb1371b56539a371872ef142b196fa0d87195e4213773cdf8"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/stackrox/kube-linter/releases/download/v0.8.3/kube-linter-darwin",
+          "sha256": "d935e2bc89e272c74227cdc4ac4dba35f468e0e486e846e5892231a301c91a67"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/stackrox/kube-linter/releases/download/v0.8.3/kube-linter-linux_arm64",
+          "sha256": "9c39d35252e0dcafb16b26197b9e93ba578e44eb402c3c6660fc94e08f94094f"
+        },
+        "linux-amd64": {
+          "url": "https://github.com/stackrox/kube-linter/releases/download/v0.8.3/kube-linter-linux",
+          "sha256": "618d299a3e2839c8ca9d86fce0db617be0fba41f0fecbbbfb7fbf1c04299fae1"
+        }
+      }
+    },
+    "dalfox": {
+      "version": "3.3.0",
+      "kind": "archive",
+      "binary": "dalfox",
+      "optional": true,
+      "notice": "dalfox is MIT. Assay runs it only as a separate program in a container, opt-in (--tools dalfox), detection only.",
+      "assets": {
+        "linux-amd64": {
+          "url": "https://github.com/hahwul/dalfox/releases/download/v3.3.0/dalfox-v3.3.0-linux-x86_64-musl.tar.gz",
+          "sha256": "26e979d0f681d280fcf5121b7e59396c5c495c161ffddf411e4baec9fae8bcb4",
+          "binary_in_archive": "dalfox-v3.3.0-linux-x86_64-musl/dalfox"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/hahwul/dalfox/releases/download/v3.3.0/dalfox-v3.3.0-linux-aarch64-musl.tar.gz",
+          "sha256": "f63b98296b56f0575df5a4539ce1806f07218100d18d87d8db512648b6c5c6cb",
+          "binary_in_archive": "dalfox-v3.3.0-linux-aarch64-musl/dalfox"
+        },
+        "darwin-amd64": {
+          "url": "https://github.com/hahwul/dalfox/releases/download/v3.3.0/dalfox-v3.3.0-linux-x86_64-musl.tar.gz",
+          "sha256": "26e979d0f681d280fcf5121b7e59396c5c495c161ffddf411e4baec9fae8bcb4",
+          "binary_in_archive": "dalfox-v3.3.0-linux-x86_64-musl/dalfox"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/hahwul/dalfox/releases/download/v3.3.0/dalfox-v3.3.0-linux-aarch64-musl.tar.gz",
+          "sha256": "f63b98296b56f0575df5a4539ce1806f07218100d18d87d8db512648b6c5c6cb",
+          "binary_in_archive": "dalfox-v3.3.0-linux-aarch64-musl/dalfox"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,530 @@
+name: assay
+description: Deterministic security gate (SCA, secrets, SAST, images, DAST) that writes findings.json and SARIF.
+author: Assay Sec - by WRF
+
+inputs:
+  fail-on:
+    description: Gate threshold - critical, high, medium, low, info or never.
+    required: false
+    default: high
+  dast:
+    description: "true or false: also start the application and test it (ZAP, Nuclei, image scan). It needs a `run` recipe in assay.yaml and mounts the runner's Docker socket. False (the default) only reads the code. It runs on push, merge_group, schedule, workflow_dispatch and release, and on a pull request from a branch of the same repository. A pull request from a fork and any other event stay static, because the recipe is the author's code."
+    required: false
+    default: "false"
+  new-only:
+    description: "true or false: on a pull request, scan the commit it started from first and fail only for what the pull request introduces (assay scan --baseline-ref). Needs fetch-depth: 0 in actions/checkout. False fails for every problem of the repository. Other events, and a workflow that sets baseline, are not affected."
+    required: false
+    default: "true"
+  upload-sarif:
+    description: Upload the SARIF file to GitHub Code Scanning, even when the gate fails (requires Code Scanning / GHAS on private repos).
+    required: false
+    default: "false"
+  upload-report:
+    description: "true or false: write the report as report.html, report.txt and report.json, show the text on the page of the run (job summary), and upload the three with findings.json and findings.sarif as an artifact of the run, even when the gate fails. Everyone who can read the repository can download it."
+    required: false
+    default: "false"
+  report-name:
+    description: Name of that artifact. Two jobs of one run need two names.
+    required: false
+    default: assay-report
+  docker-socket:
+    description: "true or false: mount /var/run/docker.sock into the assay container without the checks of dast. Prefer dast; use this only to manage the trust of the recipe yourself."
+    required: false
+    default: "false"
+  config:
+    description: Path of an assay.yaml, relative to the workspace. Empty uses the one at the target root.
+    required: false
+    default: ""
+  tools:
+    description: Comma-separated tools to run (for example trivy,gitleaks). Empty uses the default set.
+    required: false
+    default: ""
+  baseline:
+    description: Path of the base run (a findings.json or a run folder), relative to the workspace. When set, the gate covers only what this run introduces (assay scan --baseline). Empty gates on every finding.
+    required: false
+    default: ""
+  no-repo-scope:
+    description: "true or false: ignore the paths.include, paths.exclude and paths.skip of the scanned repository's own assay.yaml (assay scan --no-repo-scope), because a pull request head can hide files with them. With baseline set, only the entries the base run recorded are kept even when this is false. Empty or false keeps them."
+    required: false
+    default: ''
+  untrusted-repo-config:
+    description: "true or false: treat the scanned repository's own files as untrusted (assay scan --untrusted-repo-config), for CI that has no baseline: its assay.yaml paths narrowing, tools and fail_on are ignored, and Gitleaks, Semgrep, Trivy and TruffleHog run without the repository's config and ignore files where they allow it. With baseline set, the head tools and fail_on can only keep or raise what the base run did and the tool files are ignored even when this is false. Empty or false keeps that default."
+    required: false
+    default: ''
+  trust-repo-tool-config:
+    description: "true or false: with baseline set, keep honouring the repository's .gitleaks.toml, .trivyignore and the like (assay scan --trust-repo-tool-config). Operator choice only; the pull request cannot grant it. Contradicts untrusted-repo-config. Empty or false ignores them in a baseline run."
+    required: false
+    default: ''
+  trust-repo-recipe:
+    description: "true or false: use the run recipe of the repository's own assay.yaml, or of a config file inside the workspace (assay scan --trust-repo-recipe). Without it that recipe is not used and ZAP, Nuclei and sqlmap are skipped with `untrusted recipe`. WARNING: the recipe builds and starts the code of the checked out commit through the runner's Docker socket; set it only in a workflow that runs trusted code. A config file outside the workspace is always trusted. Empty or false keeps the default."
+    required: false
+    default: ''
+  history-refs:
+    description: "all or head: which refs the secret scan reads (assay scan --history-refs). Empty or all reads every ref the checkout has. On a pull request with new-only, empty means head and all is an error. head reads only the commits reachable from HEAD; use it only when the base and head scans cannot see the same refs, the ledger and the pull request comment then say so."
+    required: false
+    default: ''
+  no-verification:
+    description: "true or false: pass --no-verification to TruffleHog (assay scan --no-verification), so it does not contact a provider to verify a credential it finds. Verification sends the found credential to its provider; use true for untrusted pull requests and trial runs. Empty or false keeps verification on (the default)."
+    required: false
+    default: ''
+  comment-file:
+    description: Path, relative to the workspace, where the pull request comment (markdown) is written by assay pr-comment. Empty writes none. The action never posts it.
+    required: false
+    default: ""
+  comment-config:
+    description: Path, relative to the workspace, of a YAML file whose comment block configures the pull request comment (assay pr-comment --comment-config). Point it at a copy of the base branch's assay.yaml, never at a file the pull request controls, because this is the only trusted way to set mode, inline and the caps in the action. Empty uses the defaults.
+    required: false
+    default: ""
+  comment-mode:
+    description: always, on-failure or never (assay pr-comment --mode). Empty keeps the config or default value.
+    required: false
+    default: ""
+  comment-inline:
+    description: "true or false: also write inline comments for new findings on changed lines (--inline / --no-inline; needs diff-file and review-file). Empty keeps the config or default value."
+    required: false
+    default: ""
+  comment-max-inline:
+    description: Most inline comments, 1 to 25 (--max-inline). Empty keeps the config or default value.
+    required: false
+    default: ""
+  comment-min-severity:
+    description: Lowest severity listed in the comment, one of critical, high, medium, low or info (--min-severity). Empty keeps the config or default value.
+    required: false
+    default: ""
+  diff-file:
+    description: Path, relative to the workspace, of the pull request diff (git diff output) that places the inline comments (--diff). Empty gives no inline comments.
+    required: false
+    default: ""
+  review-file:
+    description: Path, relative to the workspace, where the inline comments (review.json) are written (--review-json). Needs diff-file, unless new-only compares the pull request with its base. The action never posts it.
+    required: false
+    default: ""
+  check-file:
+    description: Path, relative to the workspace, where the Check run body (JSON) is written by assay pr-check. Empty writes none. The action never posts it; the post-check sub-action does.
+    required: false
+    default: ""
+  rdjson-file:
+    description: Path, relative to the workspace, where assay scan writes reviewdog's rdjson (assay scan --rdjson). With baseline set it holds only the new findings. Empty writes none. The action never runs reviewdog.
+    required: false
+    default: ""
+  check-name:
+    description: Name of the Check run (assay pr-check --name). Empty uses Assay.
+    required: false
+    default: ""
+  check-blocking:
+    description: "true or false: opt in to conclusion failure when the gate failed (--blocking). Default is advisory: neutral."
+    required: false
+    default: ""
+  check-min-severity:
+    description: Lowest severity annotated, one of critical, high, medium, low or info (--min-severity). The rest is counted in the check summary. Empty uses medium.
+    required: false
+    default: ""
+  check-max-annotations:
+    description: Most annotations written, 1 to 1000 (--max-annotations). The rest is counted in the check summary. Empty uses 200.
+    required: false
+    default: ""
+  image:
+    description: The assay image to run.
+    required: false
+    default: ghcr.io/assay-sec/assay:0.1.0
+
+outputs:
+  findings:
+    description: Path of findings.json in the workspace (empty when the scan wrote none).
+    value: ${{ steps.scan.outputs.findings }}
+  sarif:
+    description: Path of findings.sarif in the workspace (empty when the scan wrote none).
+    value: ${{ steps.scan.outputs.sarif }}
+  rdjson:
+    description: Path of the rdjson file in the workspace (empty when none was written).
+    value: ${{ steps.scan.outputs.rdjson }}
+  report:
+    description: Folder with report.html, report.txt and report.json (empty without upload-report).
+    value: ${{ steps.report.outputs.report }}
+  exit-code:
+    description: Exit code of the scan - 0 passed, 1 gate failed, 2 usage, 3 incomplete, 4 internal error.
+    value: ${{ steps.scan.outputs.exit-code }}
+  comment:
+    description: Path of the pull request comment in the workspace (empty when none was written).
+    value: ${{ steps.comment.outputs.comment }}
+  review:
+    description: Path of the inline comments file (review.json) in the workspace (empty when none was written).
+    value: ${{ steps.comment.outputs.review }}
+  check:
+    description: Path of the Check run body (check.json) in the workspace (empty when none was written).
+    value: ${{ steps.check.outputs.check }}
+  check-exit-code:
+    description: Exit code of assay pr-check when it failed (empty when it succeeded or did not run).
+    value: ${{ steps.check.outputs.check-exit-code }}
+  comment-exit-code:
+    description: Exit code of assay pr-comment when it failed (empty when it succeeded or did not run). 2 means the comment could not be built, for example an invalid assay.yaml in the pull request or a missing diff file. A diff that is only too big is not a failure (the comment is written without inline comments).
+    value: ${{ steps.comment.outputs.comment-exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run assay
+      id: scan
+      shell: bash
+      env:
+        ASSAY_IMAGE: ${{ inputs.image }}
+        ASSAY_FAIL_ON: ${{ inputs.fail-on }}
+        ASSAY_CONFIG: ${{ inputs.config }}
+        ASSAY_TOOLS: ${{ inputs.tools }}
+        ASSAY_BASELINE: ${{ inputs.baseline }}
+        ASSAY_NO_REPO_SCOPE: ${{ inputs.no-repo-scope }}
+        ASSAY_UNTRUSTED_REPO_CONFIG: ${{ inputs.untrusted-repo-config }}
+        ASSAY_TRUST_REPO_TOOL_CONFIG: ${{ inputs.trust-repo-tool-config }}
+        ASSAY_TRUST_REPO_RECIPE: ${{ inputs.trust-repo-recipe }}
+        ASSAY_DOCKER_SOCKET: ${{ inputs.docker-socket }}
+        ASSAY_DAST: ${{ inputs.dast }}
+        ASSAY_NEW_ONLY: ${{ inputs.new-only }}
+        ASSAY_UPLOAD_REPORT: ${{ inputs.upload-report }}
+        ASSAY_REPORT_NAME: ${{ inputs.report-name }}
+        ASSAY_EVENT: ${{ github.event_name }}
+        ASSAY_REPO: ${{ github.repository }}
+        ASSAY_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        ASSAY_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        ASSAY_HISTORY_REFS: ${{ inputs.history-refs }}
+        ASSAY_NO_VERIFICATION: ${{ inputs.no-verification }}
+        ASSAY_COMMENT_FILE: ${{ inputs.comment-file }}
+        ASSAY_COMMENT_CONFIG: ${{ inputs.comment-config }}
+        ASSAY_COMMENT_MODE: ${{ inputs.comment-mode }}
+        ASSAY_COMMENT_INLINE: ${{ inputs.comment-inline }}
+        ASSAY_COMMENT_MAX_INLINE: ${{ inputs.comment-max-inline }}
+        ASSAY_COMMENT_MIN_SEVERITY: ${{ inputs.comment-min-severity }}
+        ASSAY_DIFF_FILE: ${{ inputs.diff-file }}
+        ASSAY_REVIEW_FILE: ${{ inputs.review-file }}
+        ASSAY_CHECK_FILE: ${{ inputs.check-file }}
+        ASSAY_RDJSON_FILE: ${{ inputs.rdjson-file }}
+        ASSAY_CHECK_NAME: ${{ inputs.check-name }}
+        ASSAY_CHECK_BLOCKING: ${{ inputs.check-blocking }}
+        ASSAY_CHECK_MIN_SEVERITY: ${{ inputs.check-min-severity }}
+        ASSAY_CHECK_MAX_ANNOTATIONS: ${{ inputs.check-max-annotations }}
+      run: |
+        inside_workspace() {
+          case "$1" in
+            "" ) return 0 ;;
+            /* | ".." | ../* | */.. | */../* | ./..  | *[[:cntrl:]]*) return 1 ;;
+          esac
+          return 0
+        }
+        # The simple inputs, turned into the detailed ones below.
+        ASSAY_DAST="${ASSAY_DAST:-false}"
+        ASSAY_NEW_ONLY="${ASSAY_NEW_ONLY:-false}"
+        base_ref=""
+        base_file=""
+        if [ "$ASSAY_NEW_ONLY" = "true" ] && [ -z "$ASSAY_BASELINE" ] && [ -n "${ASSAY_BASE_SHA:-}" ]; then
+          base_ref="$ASSAY_BASE_SHA"
+          base_file=.assay/base/findings.json
+        fi
+        # Inputs are untrusted text: validate before anything is written to GITHUB_OUTPUT or run.
+        for pair in "config:$ASSAY_CONFIG" "baseline:$ASSAY_BASELINE" \
+          "comment-file:$ASSAY_COMMENT_FILE" "comment-config:$ASSAY_COMMENT_CONFIG" \
+          "diff-file:$ASSAY_DIFF_FILE" "review-file:$ASSAY_REVIEW_FILE" \
+          "check-file:$ASSAY_CHECK_FILE" "rdjson-file:$ASSAY_RDJSON_FILE"; do
+          if ! inside_workspace "${pair#*:}"; then
+            echo "::error::${pair%%:*} must be a relative path inside the workspace"
+            echo "exit-code=2" >> "$GITHUB_OUTPUT"
+            exit 2
+          fi
+        done
+        # `assay pr-comment --review-json` needs the diff: fail here, before the scan, naming both.
+        if [ -n "$ASSAY_REVIEW_FILE" ] && [ -z "$ASSAY_DIFF_FILE" ] && [ -z "$base_ref" ]; then
+          echo "::error::review-file needs diff-file: set both inputs (the inline comments are placed from the pull request diff)"
+          echo "exit-code=2" >> "$GITHUB_OUTPUT"
+          exit 2
+        fi
+        if [ "$ASSAY_HISTORY_REFS" = "all" ] && [ -n "$base_ref" ]; then
+          echo "::error::history-refs: all contradicts new-only: both scans read the history of HEAD, or a secret of another branch would count as new. Remove history-refs, or set new-only: \"false\""
+          echo "exit-code=2" >> "$GITHUB_OUTPUT"
+          exit 2
+        fi
+        bad=""
+        case "$ASSAY_HISTORY_REFS" in "" | all | head) ;; *) bad=history-refs ;; esac
+        case "$ASSAY_COMMENT_MODE" in "" | always | on-failure | never) ;; *) bad=comment-mode ;; esac
+        case "$ASSAY_COMMENT_INLINE" in "" | true | false) ;; *) bad=comment-inline ;; esac
+        case "$ASSAY_NO_REPO_SCOPE" in "" | true | false) ;; *) bad=no-repo-scope ;; esac
+        case "$ASSAY_UNTRUSTED_REPO_CONFIG" in "" | true | false) ;; *) bad=untrusted-repo-config ;; esac
+        case "$ASSAY_TRUST_REPO_TOOL_CONFIG" in "" | true | false) ;; *) bad=trust-repo-tool-config ;; esac
+        if [ "$ASSAY_UNTRUSTED_REPO_CONFIG" = "true" ] && [ "$ASSAY_TRUST_REPO_TOOL_CONFIG" = "true" ]; then
+          bad=trust-repo-tool-config
+        fi
+        case "$ASSAY_TRUST_REPO_RECIPE" in "" | true | false) ;; *) bad=trust-repo-recipe ;; esac
+        case "$ASSAY_DOCKER_SOCKET" in "" | true | false) ;; *) bad=docker-socket ;; esac
+        case "$ASSAY_DAST" in true | false) ;; *) bad=dast ;; esac
+        case "$ASSAY_NEW_ONLY" in true | false) ;; *) bad=new-only ;; esac
+        if [ -n "$base_ref" ] && ! [[ "$base_ref" =~ ^[0-9a-f]{40,64}$ ]]; then bad=new-only; fi
+        case "$ASSAY_IMAGE" in "" | -* | *[[:space:][:cntrl:]]*) bad=image ;; esac
+        case "$ASSAY_NO_VERIFICATION" in "" | true | false) ;; *) bad=no-verification ;; esac
+        case "$ASSAY_COMMENT_MIN_SEVERITY" in
+          "" | critical | high | medium | low | info) ;; *) bad=comment-min-severity ;;
+        esac
+        case "$ASSAY_COMMENT_MAX_INLINE" in
+          "" | [1-9] | 1[0-9] | 2[0-5]) ;; *) bad=comment-max-inline ;;
+        esac
+        case "$ASSAY_CHECK_BLOCKING" in "" | true | false) ;; *) bad=check-blocking ;; esac
+        case "$ASSAY_CHECK_MIN_SEVERITY" in
+          "" | critical | high | medium | low | info) ;; *) bad=check-min-severity ;;
+        esac
+        case "$ASSAY_CHECK_MAX_ANNOTATIONS" in
+          "" | [1-9] | [1-9][0-9] | [1-9][0-9][0-9] | 1000) ;; *) bad=check-max-annotations ;;
+        esac
+        case "${ASSAY_UPLOAD_REPORT:-}" in "" | true | false) ;; *) bad=upload-report ;; esac
+        case "${ASSAY_REPORT_NAME:-x}" in *[!A-Za-z0-9._-]*) bad=report-name ;; esac
+        name_re='^[A-Za-z0-9][A-Za-z0-9 _./()-]{0,63}$'
+        if [ -n "$ASSAY_CHECK_NAME" ] && ! [[ "$ASSAY_CHECK_NAME" =~ $name_re ]]; then
+          bad=check-name
+        fi
+        if [ -n "$bad" ]; then
+          echo "::error::$bad has an invalid value"
+          echo "exit-code=2" >> "$GITHUB_OUTPUT"
+          exit 2
+        fi
+        # Remove what an earlier run, or the pull request itself, left at the output paths: when the
+        # scan ends with a usage error (an invalid assay.yaml in the head) it writes nothing, and
+        # a committed findings.json, comment, review or check file must never be read as its result.
+        ws_real="$(cd "$GITHUB_WORKSPACE" && pwd -P)"
+        for rel in findings.json findings.sarif "$ASSAY_COMMENT_FILE" "$ASSAY_REVIEW_FILE" \
+          "$ASSAY_CHECK_FILE" "$ASSAY_RDJSON_FILE" "$base_file"; do
+          if [ -z "$rel" ]; then continue; fi
+          dir="$(dirname "$GITHUB_WORKSPACE/$rel")"
+          if [ -d "$dir" ]; then
+            dir="$(cd "$dir" && pwd -P)"
+            case "$dir" in
+              "$ws_real" | "$ws_real"/*) ;;
+              *)
+                echo "::error::$rel resolves outside the workspace"
+                echo "exit-code=2" >> "$GITHUB_OUTPUT"
+                exit 2
+                ;;
+            esac
+          fi
+          if ! rm -f -- "$GITHUB_WORKSPACE/$rel"; then
+            echo "::error::$rel cannot be removed before the scan"
+            echo "exit-code=2" >> "$GITHUB_OUTPUT"
+            exit 2
+          fi
+        done
+        # The container writes as root: a folder it creates here could not be emptied by the next use
+        # of the action, so the runner's user creates it.
+        if [ -n "$base_file" ]; then
+          dir="$GITHUB_WORKSPACE/.assay"
+          if [ -L "$dir" ] || [ -L "$dir/base" ] || ! mkdir -p -- "$dir/base"; then
+            echo "::error::.assay/base must be a folder of the workspace that this user can create"
+            echo "exit-code=2" >> "$GITHUB_OUTPUT"
+            exit 2
+          fi
+        fi
+        # dast: the recipe builds and starts code, so it runs only for authors who can already push
+        # to this repository. The explicit inputs docker-socket and trust-repo-recipe skip this rule.
+        start_target=false
+        if [ "$ASSAY_DAST" = "true" ]; then
+          case "${ASSAY_EVENT:-}" in
+            push | merge_group | schedule | workflow_dispatch | release) start_target=true ;;
+            pull_request | pull_request_review | pull_request_review_comment)
+              if [ -n "${ASSAY_REPO:-}" ] && [ "${ASSAY_HEAD_REPO:-}" = "$ASSAY_REPO" ]; then
+                start_target=true
+              fi ;;
+          esac
+          if [ "$start_target" = "false" ]; then
+            if [ "$ASSAY_DOCKER_SOCKET" != "true" ] && [ "$ASSAY_TRUST_REPO_RECIPE" != "true" ]; then
+              echo "::notice::dast skipped: this event can carry the code of someone who cannot push to the repository, so the scan is static"
+            fi
+          else
+            if [ -z "$ASSAY_CONFIG" ] && [ ! -f "$GITHUB_WORKSPACE/assay.yaml" ]; then
+              echo "::warning::dast is true but there is no assay.yaml with a run recipe: only the static scan runs"
+            fi
+            ASSAY_TRUST_REPO_RECIPE=true
+          fi
+        fi
+        if [ "$ASSAY_DOCKER_SOCKET" = "true" ] || [ "$ASSAY_TRUST_REPO_RECIPE" = "true" ]; then
+          start_target=true
+        fi
+        if [ "$ASSAY_DOCKER_SOCKET" = "true" ] && [ "$ASSAY_TRUST_REPO_RECIPE" != "true" ]; then
+          echo "::warning::docker-socket is true, but a run recipe inside the repository is not used without trust-repo-recipe, so ZAP and Nuclei are skipped. Use dast: \"true\" instead"
+        fi
+        args=(scan /src --out /src/findings.json --sarif /src/findings.sarif --fail-on "$ASSAY_FAIL_ON")
+        if [ "$start_target" = "false" ]; then args+=(--static-only); fi
+        if [ -n "$ASSAY_RDJSON_FILE" ]; then args+=(--rdjson "/src/$ASSAY_RDJSON_FILE"); fi
+        if [ -n "$ASSAY_CONFIG" ]; then args+=(--config "/src/$ASSAY_CONFIG"); fi
+        if [ -n "$ASSAY_TOOLS" ]; then args+=(--tools "$ASSAY_TOOLS"); fi
+        if [ -n "$ASSAY_BASELINE" ]; then args+=(--baseline "/src/$ASSAY_BASELINE"); fi
+        if [ "$ASSAY_NO_REPO_SCOPE" = "true" ]; then args+=(--no-repo-scope); fi
+        if [ "$ASSAY_UNTRUSTED_REPO_CONFIG" = "true" ]; then args+=(--untrusted-repo-config); fi
+        if [ "$ASSAY_TRUST_REPO_TOOL_CONFIG" = "true" ]; then args+=(--trust-repo-tool-config); fi
+        if [ "$ASSAY_TRUST_REPO_RECIPE" = "true" ]; then args+=(--trust-repo-recipe); fi
+        if [ "$ASSAY_HISTORY_REFS" = "head" ]; then args+=(--history-refs head); fi
+        if [ "$ASSAY_NO_VERIFICATION" = "true" ]; then args+=(--no-verification); fi
+        if [ -n "$base_ref" ]; then
+          args+=(--baseline-ref "$base_ref" --baseline-out "/src/$base_file")
+        fi
+        docker_args=(run --rm -v "$GITHUB_WORKSPACE:/src")
+        if [ "$start_target" = "true" ]; then
+          docker_args+=(-v /var/run/docker.sock:/var/run/docker.sock)
+        fi
+        set +e
+        docker "${docker_args[@]}" "$ASSAY_IMAGE" "${args[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ -n "$base_file" ] && [ -f "$GITHUB_WORKSPACE/$base_file" ]; then
+          ASSAY_BASELINE="$base_file"
+        fi
+        if [ -n "$ASSAY_BASELINE" ]; then echo "baseline=$ASSAY_BASELINE" >> "$GITHUB_OUTPUT"; fi
+        if [ -n "$base_ref" ]; then echo "base-ref=$base_ref" >> "$GITHUB_OUTPUT"; fi
+        if [ -f "$GITHUB_WORKSPACE/findings.json" ]; then
+          echo "findings=$GITHUB_WORKSPACE/findings.json" >> "$GITHUB_OUTPUT"
+        fi
+        if [ -f "$GITHUB_WORKSPACE/findings.sarif" ]; then
+          echo "sarif=$GITHUB_WORKSPACE/findings.sarif" >> "$GITHUB_OUTPUT"
+        fi
+        if [ -n "$ASSAY_RDJSON_FILE" ] && [ -f "$GITHUB_WORKSPACE/$ASSAY_RDJSON_FILE" ]; then
+          echo "rdjson=$GITHUB_WORKSPACE/$ASSAY_RDJSON_FILE" >> "$GITHUB_OUTPUT"
+        fi
+        # The scan's exit code is applied by the last step, after the SARIF upload.
+        exit 0
+
+    - name: Upload SARIF to Code Scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' && steps.scan.outputs.sarif != '' }}
+      uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      with:
+        sarif_file: ${{ steps.scan.outputs.sarif }}
+        category: assay
+
+    - name: Write the report
+      id: report
+      if: ${{ always() && inputs.upload-report == 'true' && steps.scan.outputs.findings != '' }}
+      shell: bash
+      env:
+        ASSAY_IMAGE: ${{ inputs.image }}
+      run: |
+        # The container writes as root: the runner's user creates the folder, so it can remove it.
+        dir="$GITHUB_WORKSPACE/assay-report"
+        if [ -L "$dir" ] || ! rm -rf -- "$dir" || ! mkdir -- "$dir"; then
+          echo "::error::assay-report must be a folder of the workspace that this user can create"
+          exit 1
+        fi
+        for format in html txt json; do
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" "$ASSAY_IMAGE" \
+            report /src/findings.json --format "$format" --out "/src/assay-report/report.$format"
+        done
+        echo "report=$dir" >> "$GITHUB_OUTPUT"
+        # Text of the target: escaped, so it is never read as HTML or Markdown. A summary has 1 MiB.
+        {
+          echo "<pre>"
+          head -c 500000 "$dir/report.txt" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
+          echo "</pre>"
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload the report
+      if: ${{ always() && steps.report.outputs.report != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.report-name }}
+        path: |
+          assay-report/
+          findings.json
+          findings.sarif
+
+    - name: Write the pull request comment
+      id: comment
+      if: ${{ always() && (inputs.comment-file != '' || inputs.review-file != '') && steps.scan.outputs.findings != '' }}
+      shell: bash
+      env:
+        ASSAY_IMAGE: ${{ inputs.image }}
+        ASSAY_BASELINE: ${{ steps.scan.outputs.baseline }}
+        ASSAY_BASE_REF: ${{ steps.scan.outputs.base-ref }}
+        ASSAY_COMMENT_FILE: ${{ inputs.comment-file }}
+        ASSAY_COMMENT_CONFIG: ${{ inputs.comment-config }}
+        ASSAY_COMMENT_MODE: ${{ inputs.comment-mode }}
+        ASSAY_COMMENT_INLINE: ${{ inputs.comment-inline }}
+        ASSAY_COMMENT_MAX_INLINE: ${{ inputs.comment-max-inline }}
+        ASSAY_COMMENT_MIN_SEVERITY: ${{ inputs.comment-min-severity }}
+        ASSAY_DIFF_FILE: ${{ inputs.diff-file }}
+        ASSAY_REVIEW_FILE: ${{ inputs.review-file }}
+      run: |
+        args=(pr-comment /src/findings.json)
+        if [ -n "$ASSAY_COMMENT_FILE" ]; then args+=(--out "/src/$ASSAY_COMMENT_FILE"); fi
+        if [ -n "$ASSAY_BASELINE" ]; then args+=(--baseline "/src/$ASSAY_BASELINE"); fi
+        if [ -n "$ASSAY_COMMENT_CONFIG" ]; then
+          args+=(--comment-config "/src/$ASSAY_COMMENT_CONFIG")
+        fi
+        if [ -n "$ASSAY_COMMENT_MODE" ]; then args+=(--mode "$ASSAY_COMMENT_MODE"); fi
+        if [ "$ASSAY_COMMENT_INLINE" = true ]; then args+=(--inline); fi
+        if [ "$ASSAY_COMMENT_INLINE" = false ]; then args+=(--no-inline); fi
+        if [ -n "$ASSAY_COMMENT_MAX_INLINE" ]; then
+          args+=(--max-inline "$ASSAY_COMMENT_MAX_INLINE")
+        fi
+        if [ -n "$ASSAY_COMMENT_MIN_SEVERITY" ]; then
+          args+=(--min-severity "$ASSAY_COMMENT_MIN_SEVERITY")
+        fi
+        if [ -n "$ASSAY_DIFF_FILE" ]; then
+          args+=(--diff "/src/$ASSAY_DIFF_FILE")
+        elif [ -n "$ASSAY_REVIEW_FILE" ] && [ -n "${ASSAY_BASE_REF:-}" ]; then
+          args+=(--base "$ASSAY_BASE_REF")  # the diff is read from the checkout
+        fi
+        if [ -n "$ASSAY_REVIEW_FILE" ]; then args+=(--review-json "/src/$ASSAY_REVIEW_FILE"); fi
+        set +e
+        docker run --rm \
+          -v "$GITHUB_WORKSPACE:/src" \
+          "$ASSAY_IMAGE" "${args[@]}"
+        code=$?
+        set -e
+        if [ "$code" -ne 0 ]; then
+          echo "comment-exit-code=$code" >> "$GITHUB_OUTPUT"
+          # Fail visibly (for example an invalid assay.yaml in the pull request, exit 2).
+          echo "::error::assay pr-comment failed with exit $code: the comment was not written"
+          exit "$code"
+        fi
+        if [ -n "$ASSAY_COMMENT_FILE" ] && [ -f "$GITHUB_WORKSPACE/$ASSAY_COMMENT_FILE" ]; then
+          echo "comment=$GITHUB_WORKSPACE/$ASSAY_COMMENT_FILE" >> "$GITHUB_OUTPUT"
+        fi
+        if [ -n "$ASSAY_REVIEW_FILE" ] && [ -f "$GITHUB_WORKSPACE/$ASSAY_REVIEW_FILE" ]; then
+          echo "review=$GITHUB_WORKSPACE/$ASSAY_REVIEW_FILE" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Write the Check run body
+      id: check
+      if: ${{ always() && inputs.check-file != '' && steps.scan.outputs.findings != '' }}
+      shell: bash
+      env:
+        ASSAY_IMAGE: ${{ inputs.image }}
+        ASSAY_BASELINE: ${{ steps.scan.outputs.baseline }}
+        ASSAY_CHECK_FILE: ${{ inputs.check-file }}
+        ASSAY_CHECK_NAME: ${{ inputs.check-name }}
+        ASSAY_CHECK_BLOCKING: ${{ inputs.check-blocking }}
+        ASSAY_CHECK_MIN_SEVERITY: ${{ inputs.check-min-severity }}
+        ASSAY_CHECK_MAX_ANNOTATIONS: ${{ inputs.check-max-annotations }}
+      run: |
+        args=(pr-check /src/findings.json --out "/src/$ASSAY_CHECK_FILE")
+        if [ -n "$ASSAY_BASELINE" ]; then args+=(--baseline "/src/$ASSAY_BASELINE"); fi
+        if [ -n "$ASSAY_CHECK_NAME" ]; then args+=(--name "$ASSAY_CHECK_NAME"); fi
+        if [ "$ASSAY_CHECK_BLOCKING" = true ]; then args+=(--blocking); fi
+        if [ -n "$ASSAY_CHECK_MIN_SEVERITY" ]; then
+          args+=(--min-severity "$ASSAY_CHECK_MIN_SEVERITY")
+        fi
+        if [ -n "$ASSAY_CHECK_MAX_ANNOTATIONS" ]; then
+          args+=(--max-annotations "$ASSAY_CHECK_MAX_ANNOTATIONS")
+        fi
+        set +e
+        docker run --rm \
+          -v "$GITHUB_WORKSPACE:/src" \
+          "$ASSAY_IMAGE" "${args[@]}"
+        code=$?
+        set -e
+        if [ "$code" -ne 0 ]; then
+          echo "check-exit-code=$code" >> "$GITHUB_OUTPUT"
+          echo "::error::assay pr-check failed with exit $code: the check body was not written"
+          exit "$code"
+        fi
+        if [ -f "$GITHUB_WORKSPACE/$ASSAY_CHECK_FILE" ]; then
+          echo "check=$GITHUB_WORKSPACE/$ASSAY_CHECK_FILE" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Finish with the scan exit code
+      if: ${{ always() }}
+      shell: bash
+      env:
+        ASSAY_EXIT_CODE: ${{ steps.scan.outputs.exit-code }}
+      run: exit "${ASSAY_EXIT_CODE:-2}"

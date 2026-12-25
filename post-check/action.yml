@@ -1,0 +1,59 @@
+name: assay post-check
+description: Posts the Assay Check run of a pull request, with its annotations in pages of 50, using the workflow GITHUB_TOKEN. It never runs the Assay image or any code of the pull request.
+author: Assay Sec - by WRF
+
+inputs:
+  check-file:
+    description: Path of the Check run body written by the assay action (the `check` output). Relative to the workspace, or absolute inside it.
+    required: false
+    default: ""
+  github-token:
+    description: Token for the GitHub API. The workflow token needs checks write. Passed to the one step that posts, only through the environment.
+    required: false
+    default: ${{ github.token }}
+  pr-number:
+    description: Number of the pull request.
+    required: false
+    default: ${{ github.event.pull_request.number }}
+  commit-id:
+    description: Head commit of the pull request the check is attached to. Never read from the check file.
+    required: false
+    default: ${{ github.event.pull_request.head.sha }}
+  head-repo:
+    description: Full name of the repository the pull request comes from. A value other than this repository skips posting (a fork token is read-only).
+    required: false
+    default: ${{ github.event.pull_request.head.repo.full_name }}
+  blocking:
+    description: "true to post conclusion failure when the file says so, and for the note that the check could not be built. Anything else posts neutral instead, so a check is advisory unless the workflow opts in."
+    required: false
+    default: "false"
+  name:
+    description: Name of the check (letters, digits and space _ . / ( ) -, at most 64). It is never read from the check file. Pass the same value as check-name of the assay action. Empty uses Assay.
+    required: false
+    default: ""
+  exit-code:
+    description: The `exit-code` output of the assay action. With 2 (or anything but 0, 1 and 3) any check file is ignored and a note that the check could not be built is posted; with 3 and no file the same note.
+    required: false
+    default: ""
+  check-exit-code:
+    description: The `check-exit-code` output of the assay action. Non-zero ignores any check file and posts the same note.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Post the check
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        ASSAY_CHECK_FILE: ${{ inputs.check-file }}
+        ASSAY_PR_NUMBER: ${{ inputs.pr-number }}
+        ASSAY_COMMIT_ID: ${{ inputs.commit-id }}
+        ASSAY_HEAD_REPO: ${{ inputs.head-repo }}
+        ASSAY_BLOCKING: ${{ inputs.blocking }}
+        ASSAY_CHECK_NAME: ${{ inputs.name }}
+        ASSAY_SCAN_EXIT: ${{ inputs.exit-code }}
+        ASSAY_CHECK_EXIT: ${{ inputs.check-exit-code }}
+        ASSAY_ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ASSAY_ACTION_PATH/post.sh"

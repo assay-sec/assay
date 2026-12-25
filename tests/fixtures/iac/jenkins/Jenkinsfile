@@ -1,0 +1,11 @@
+pipeline {
+  agent any
+  parameters { string(name: 'x', defaultValue: '') }
+  stages {
+    stage('run') {
+      steps {
+        sh "${params.x}"
+      }
+    }
+  }
+}

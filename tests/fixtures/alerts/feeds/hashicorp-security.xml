@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:discourse="http://www.discourse.org/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Google - HashiCorp Discuss</title>
+    <link>https://discuss.hashicorp.com/c/terraform-providers/tf-google/32</link>
+    
+    
+    <atom:link href="https://discuss.hashicorp.com/c/terraform-providers/tf-google/32.rss" rel="self" type="application/rss+xml" />
+    <atom:link href="https://discuss.hashicorp.com/c/terraform-providers/tf-google/32.md" rel="alternate" type="text/markdown" />
+      <lastBuildDate>Thu, 25 Jun 2026 14:00:46 +0000</lastBuildDate>
+        <item>
+          <title>GCP Backup and DR Service 	Cloud SQL</title>
+          
+          <category>Google</category>
+          
+          <link>https://discuss.hashicorp.com/t/gcp-backup-and-dr-service-cloud-sql/77531</link>
+          <pubDate>Thu, 25 Jun 2026 14:00:46 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">discuss.hashicorp.com-topic-77531</guid>
+          <source url="https://discuss.hashicorp.com/t/gcp-backup-and-dr-service-cloud-sql/77531.rss">GCP Backup and DR Service 	Cloud SQL</source>
+        </item>
+<item>
+          <title>Does replacing resource_firebaserules_release temporarily cause Firestore to have no security rules?</title>
+          
+          <category>Google</category>
+          
+          <link>https://discuss.hashicorp.com/t/does-replacing-resource-firebaserules-release-temporarily-cause-firestore-to-have-no-security-rules/76979</link>
+          <pubDate>Mon, 29 Dec 2025 17:47:22 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">discuss.hashicorp.com-topic-76979</guid>
+          <source url="https://discuss.hashicorp.com/t/does-replacing-resource-firebaserules-release-temporarily-cause-firestore-to-have-no-security-rules/76979.rss">Does replacing resource_firebaserules_release temporarily cause Firestore to have no security rules?</source>
+        </item>
+<item>
+          <title>Google_chronicle_rule_deployment — Provider produces inconsistent result after apply (7.10.0)</title>
+          
+          <category>Google</category>
+          
+          <link>https://discuss.hashicorp.com/t/google-chronicle-rule-deployment-provider-produces-inconsistent-result-after-apply-7-10-0/76745</link>
+          <pubDate>Wed, 05 Nov 2025 15:38:38 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">discuss.hashicorp.com-topic-76745</guid>
+          <source url="https://discuss.hashicorp.com/t/google-chronicle-rule-deployment-provider-produces-inconsistent-result-after-apply-7-10-0/76745.rss">Google_chronicle_rule_deployment — Provider produces inconsistent result after apply (7.10.0)</source>
+        </item>
+  </channel>
+</rss>

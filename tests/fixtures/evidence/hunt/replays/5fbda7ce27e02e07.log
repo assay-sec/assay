@@ -1,0 +1,15 @@
+poc 5fbda7ce27e02e07
+== target stopped: exit 2 ==
+
+== run 1/3: exit 0 ==
+SQL error signature present
+== run 2/3: exit 0 ==
+SQL error signature present
+== run 3/3: exit 0 ==
+SQL error signature present
+== benign twin ==
+benign value: b17d9ccb3c069
+rewrites: 1
+twin exit 1
+verdict: reproduced (full)
+reliability: 3/3

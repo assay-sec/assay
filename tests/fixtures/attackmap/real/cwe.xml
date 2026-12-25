@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- assay test fixture: real MITRE data, trimmed. Source: https://cwe.mitre.org/data/xml/cwec_latest.xml.zip (Weakness CWE-400, CWE-89, CWE-79: id, name and Related_Attack_Patterns only) . Downloaded 2026-12-10. -->
+<Weakness_Catalog xmlns="http://cwe.mitre.org/cwe-7">
+   <Weaknesses>
+   <Weakness ID="400" Name="Uncontrolled Resource Consumption" Abstraction="Class" Structure="Simple" Status="Draft" Diagram="/data/images/CWE-400-Diagram.png">
+      <Related_Attack_Patterns>
+            <Related_Attack_Pattern CAPEC_ID="147"/>
+            <Related_Attack_Pattern CAPEC_ID="227"/>
+            <Related_Attack_Pattern CAPEC_ID="492"/>
+         </Related_Attack_Patterns>
+   </Weakness>
+   <Weakness ID="89" Name="Improper Neutralization of Special Elements used in an SQL Command" Abstraction="Base" Structure="Simple" Status="Stable" Diagram="/data/images/CWE-89-Diagram.png">
+      <Related_Attack_Patterns>
+            <Related_Attack_Pattern CAPEC_ID="108"/>
+            <Related_Attack_Pattern CAPEC_ID="109"/>
+            <Related_Attack_Pattern CAPEC_ID="110"/>
+            <Related_Attack_Pattern CAPEC_ID="470"/>
+            <Related_Attack_Pattern CAPEC_ID="66"/>
+            <Related_Attack_Pattern CAPEC_ID="7"/>
+         </Related_Attack_Patterns>
+   </Weakness>
+   <Weakness ID="79" Name="Improper Neutralization of Input During Web Page Generation" Abstraction="Base" Structure="Simple" Status="Stable" Diagram="/data/images/CWE-79-Diagram.png">
+      <Related_Attack_Patterns>
+            <Related_Attack_Pattern CAPEC_ID="209"/>
+            <Related_Attack_Pattern CAPEC_ID="588"/>
+            <Related_Attack_Pattern CAPEC_ID="591"/>
+            <Related_Attack_Pattern CAPEC_ID="592"/>
+            <Related_Attack_Pattern CAPEC_ID="63"/>
+            <Related_Attack_Pattern CAPEC_ID="85"/>
+         </Related_Attack_Patterns>
+   </Weakness>
+   </Weaknesses>
+</Weakness_Catalog>

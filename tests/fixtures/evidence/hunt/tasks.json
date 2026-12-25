@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "mode": "focus",
+ "tasks": [
+  {
+   "id": "T-271a25058e",
+   "kind": "endpoint",
+   "class": "sqli",
+   "hypothesis": "GET /rest/products/search may pass the parameter q into a SQL query without parameterisation.",
+   "state": "tested",
+   "candidates": [
+    "5fbda7ce27e02e07"
+   ],
+   "reproduced": [
+    "5fbda7ce27e02e07"
+   ]
+  },
+  {
+   "id": "T-78779c74be",
+   "kind": "endpoint",
+   "class": "xss_reflected",
+   "hypothesis": "GET /rest/products/search may reflect the parameter q.",
+   "state": "tested",
+   "candidates": [
+    "536c2ee9aa227870"
+   ],
+   "reproduced": []
+  }
+ ]
+}

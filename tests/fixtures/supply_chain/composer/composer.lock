@@ -1,0 +1,35 @@
+{
+ "content-hash": "abc",
+ "packages": [
+  {
+   "name": "monolog/monolog",
+   "version": "3.5.0",
+   "dist": {
+    "shasum": "",
+    "reference": "monoref"
+   },
+   "require": {
+    "psr/log": "^2"
+   }
+  },
+  {
+   "name": "psr/log",
+   "version": "v3.0.0",
+   "dist": {
+    "shasum": "logsha"
+   }
+  }
+ ],
+ "packages-dev": [
+  {
+   "name": "phpunit/phpunit",
+   "version": "10.5.0",
+   "dist": {
+    "shasum": ""
+   },
+   "source": {
+    "reference": "phpref"
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "file_win_ini_in_twin",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-22",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/view",
+    "param": "file"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/view",
+      "query": "file=..%5Cwindows%5Cwin.ini",
+      "status": 200,
+      "body": "<h1>Windows guide</h1><pre>\n[fonts]\n[extensions]</pre><p>Sample win.ini layout.</p>"
+    }
+  ],
+  "twin": [
+    {
+      "method": "GET",
+      "path": "/view",
+      "query": "file=bab12cd34ef56",
+      "status": 200,
+      "body": "<h1>Windows guide</h1><pre>\n[fonts]\n[extensions]</pre><p>Sample win.ini layout.</p>"
+    }
+  ],
+  "expect": {
+    "result": "not_corroborated",
+    "detail": "signature_in_twin"
+  }
+}

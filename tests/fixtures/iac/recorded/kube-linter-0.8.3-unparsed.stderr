@@ -1,0 +1,2 @@
+Warning: failed to load object from /WORK/target/k/bad.yaml: failed to decode: yaml: line 4: did not find expected ',' or ']': yaml: line 4: did not find expected ',' or ']'
+Error: found 8 lint errors

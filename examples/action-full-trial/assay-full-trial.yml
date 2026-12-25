@@ -1,0 +1,137 @@
+# Example workflow: the full end-to-end trial of the Assay Action (static tools and DAST).
+# It lives outside .github/workflows on purpose, so it never runs in this repository.
+# To run it, copy it to .github/workflows/ on a throwaway branch and open a pull request.
+# It ran on ubuntu-latest on 2026-11-22: see NOTES.md for the results.
+name: full-trial
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+jobs:
+  assay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Disk and Docker before
+        run: |
+          df -h /
+          docker ps -a
+          docker images
+
+      - name: Build the Assay image
+        run: docker build -f docker/assay/Dockerfile -t assay:local .
+
+      - name: Scan the base commit
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git clone --quiet --no-hardlinks "$GITHUB_WORKSPACE" "$RUNNER_TEMP/base"
+          git -C "$RUNNER_TEMP/base" fetch --quiet "$GITHUB_WORKSPACE" '+refs/remotes/origin/*:refs/remotes/origin/*'
+          git -C "$RUNNER_TEMP/base" checkout --quiet "$BASE_SHA"
+          code=0
+          docker run --rm -v "$RUNNER_TEMP/base:/src" -v /var/run/docker.sock:/var/run/docker.sock \
+            assay:local scan /src --no-verification \
+            --out /src/findings.json --fail-on never || code=$?
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then
+            echo "::error::base scan failed with exit $code"; exit "$code"
+          fi
+          mkdir -p .assay/base
+          cp "$RUNNER_TEMP/base/findings.json" .assay/base/findings.json
+          git show "$BASE_SHA:assay.yaml" > .assay/base-assay.yaml 2> /dev/null || : > .assay/base-assay.yaml
+          git diff --no-color --no-ext-diff --no-textconv --src-prefix=a/ --dst-prefix=b/ -M \
+            "$BASE_SHA...$HEAD_SHA" > .assay/pr.diff
+
+      - name: Assay
+        id: assay
+        uses: ./
+        with:
+          image: assay:local
+          tools: ""
+          config: examples/action-full-trial/assay.yaml
+          # The recipe in this config is the pull request's own code: with a baseline Assay skips
+          # DAST ("untrusted recipe") unless the workflow author says otherwise. This trial runs
+          # on a throwaway branch of a repository you control on a hosted runner, so it does.
+          # Never set it for fork pull requests or on a self-hosted runner: the recipe builds
+          # and starts the pull request's code through the runner's Docker socket.
+          trust-repo-recipe: "true"
+          no-verification: "true"
+          fail-on: high
+          upload-sarif: "false"
+          baseline: ${{ github.event_name == 'pull_request' && '.assay/base/findings.json' || '' }}
+          comment-file: .assay/comment.md
+          comment-config: ${{ github.event_name == 'pull_request' && '.assay/base-assay.yaml' || '' }}
+          comment-inline: ${{ github.event_name == 'pull_request' && 'true' || '' }}
+          comment-max-inline: "10"
+          diff-file: ${{ github.event_name == 'pull_request' && '.assay/pr.diff' || '' }}
+          review-file: ${{ github.event_name == 'pull_request' && '.assay/review.json' || '' }}
+          check-file: .assay/check.json
+          # To post with reviewdog instead of (or next to) the steps below, also set:
+          # rdjson-file: .assay/assay.rdjson
+
+      - name: Post the comment
+        if: always() && github.event_name == 'pull_request'
+        uses: ./post-comment
+        with:
+          comment-file: ${{ steps.assay.outputs.comment }}
+          review-file: ${{ steps.assay.outputs.review }}
+          commit-id: ${{ github.event.pull_request.head.sha }}
+          exit-code: ${{ steps.assay.outputs.exit-code }}
+          comment-exit-code: ${{ steps.assay.outputs.comment-exit-code }}
+
+      - name: Post the check
+        if: always() && github.event_name == 'pull_request'
+        uses: ./post-check
+        with:
+          check-file: ${{ steps.assay.outputs.check }}
+          commit-id: ${{ github.event.pull_request.head.sha }}
+          exit-code: ${{ steps.assay.outputs.exit-code }}
+          check-exit-code: ${{ steps.assay.outputs.check-exit-code }}
+
+      # Optional: post the findings with reviewdog (off by default; nothing here runs). To use it,
+      # uncomment this step, set rdjson-file in the Assay step above, and read
+      # docs/integrations/github-actions.md (reviewdog). It needs a pull request from this
+      # repository (a fork's token is read-only). The version is pinned and the checksum is the one
+      # published in the release's checksums.txt; verify it again when you change the version.
+      #
+      # - name: Post with reviewdog
+      #   if: always() && github.event_name == 'pull_request' && steps.assay.outputs.rdjson != ''
+      #   env:
+      #     REVIEWDOG_GITHUB_API_TOKEN: ${{ github.token }}
+      #     RDJSON: ${{ steps.assay.outputs.rdjson }}
+      #   run: |
+      #     v=0.21.3
+      #     f="reviewdog_${v}_Linux_x86_64.tar.gz"
+      #     curl -fsSLO "https://github.com/reviewdog/reviewdog/releases/download/v${v}/${f}"
+      #     echo "7029c2faf54e1237454cae8f1adf876c965b3d13d054f1a392206459091af4a1  ${f}" | sha256sum -c -
+      #     tar -xzf "$f" reviewdog
+      #     ./reviewdog -f=rdjson -name=assay -reporter=github-pr-review \
+      #       -filter-mode=file -fail-level=none < "$RDJSON"
+
+      - name: Disk and Docker after
+        if: always()
+        run: |
+          df -h /
+          docker ps -a
+          docker images
+          docker network ls
+          du -sh findings.json findings.run .assay 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: assay
+          path: |
+            findings.json
+            findings.run/
+            .assay/comment.md
+            .assay/review.json
+            .assay/check.json

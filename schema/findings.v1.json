@@ -1,0 +1,777 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/assay-sec/assay/schema/findings.v1.json",
+  "title": "assay findings.json, schema_version 1",
+  "description": "Within schema_version 1 fields are only ever added, never removed or renamed.",
+  "type": "object",
+  "required": ["schema_version", "run", "target", "tools", "findings", "coverage"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run": {
+      "type": "object",
+      "required": ["assay_version", "started_at", "finished_at", "exit_code", "exit_reason"],
+      "properties": {
+        "assay_version": {"type": "string"},
+        "started_at": {"type": "string"},
+        "finished_at": {"type": "string"},
+        "exit_code": {"enum": [0, 1, 3]},
+        "exit_reason": {"type": "string"},
+        "fail_on": {"enum": ["critical", "high", "medium", "low", "info", "never"]},
+        "options": {"type": "object"},
+        "grounding": {
+          "description": "coverage-honesty (AD-286): present only when grounding was skipped for findings above the limit; advisory data only.",
+          "type": "object",
+          "properties": {"skipped": {"type": "integer"}}
+        },
+        "redaction": {
+          "description": "present only when a limit of the secret masking left something out (AD-555): counted notes. The registered secret values themselves are always masked; only their encoded forms can be left out. Advisory data only.",
+          "type": "object",
+          "properties": {
+            "notes": {"type": "array", "items": {"type": "string"}},
+            "secrets_over_cap": {"type": "integer"},
+            "secrets_without_encoded_forms": {"type": "integer"}
+          }
+        },
+        "repo_config": {
+          "description": "head-config-trust (AD-235 to AD-238): what the scanned repository's own files tried to lower or hide besides its paths block (present only when there is something to say). `ignored`: tools / fail_on entries of its assay.yaml that were dropped or clamped, with the value used instead and why. `tool_files`: the tool configuration and ignore files found in the repository, whether the run neutralised them, and the inline markers that no flag can disable.",
+          "type": "object",
+          "properties": {
+            "ignored": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {"enum": ["tools", "fail_on", "run", "codeql.suite", "semgrep.rulesets", "controls.accepted", "controls.enabled", "controls.gate", "controls.gate_ids", "controls.probes", "licenses.allow", "licenses.deny"]},
+                  "value": {"type": "string"},
+                  "effective": {"type": "string"},
+                  "reason": {"type": "string"}
+                }
+              }
+            },
+            "recipe": {"type": "string", "description": "dynamic-trust (AD-270): `honored: --trust-repo-recipe` when the repository's own run recipe was used in a pull-request scan on the operator's say-so."},
+            "baseline_gaps": {
+              "description": "why the trust rule used defaults: the baseline run recorded no tools or no fail_on (an older document); the rule failed closed.",
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "additions": {
+              "description": "tools the repository's assay.yaml added to the baseline run's list: `honored` (a default tool, runs) or `ignored` (an opt-in tool the baseline did not run, never started under a baseline).",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "tool": {"type": "string"},
+                  "state": {"enum": ["honored", "ignored"]},
+                  "reason": {"type": "string"}
+                }
+              }
+            },
+            "tool_files": {
+              "type": "object",
+              "properties": {
+                "mode": {"enum": ["neutralized", "honored"]},
+                "files": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "tool": {"type": "string"},
+                      "path": {"type": "string"},
+                      "lines": {"type": ["integer", "null"]},
+                      "state": {"enum": ["neutralized", "active", "not_read"]}
+                    }
+                  }
+                },
+                "inline": {"type": "object", "additionalProperties": {"type": "integer"}},
+                "inline_neutralized": {"type": "object", "additionalProperties": {"type": "integer"}},
+                "inline_truncated": {"type": "boolean"},
+                "semgrepignore_truncated": {"type": "boolean"}
+              }
+            }
+          }
+        },
+        "baseline": {
+          "type": "object",
+          "required": ["id", "commit", "introduced"],
+          "properties": {
+            "id": {"type": "string"},
+            "commit": {"type": ["string", "null"]},
+            "introduced": {"type": "integer", "minimum": 0},
+            "new_ids": {"type": "array", "items": {"type": "string"}},
+            "not_rechecked": {"type": "array", "items": {"type": "string"}, "description": "dynamic-trust (AD-271): ids of base findings whose tool ran in the baseline and did not run in this scan; they stay open (never fixed) and the gate counts them."},
+            "not_rechecked_gate": {"type": "array", "items": {"type": "array", "minItems": 3, "maxItems": 3}, "description": "dynamic-trust (AD-271): [tool, severity, verified] per not re-checked base finding, so a re-gate of this document keeps the verdict."},
+            "moved": {"type": "integer", "minimum": 0, "description": "grounding S5: findings recognised by snippet_fp as the base's, at another line (not counted as introduced)."},
+            "missed_by_base": {"type": "array", "items": {"type": "string"}, "description": "ids of findings that only Semgrep or Opengrep report, absent from the baseline, in a file byte for byte equal to the one of the baseline's commit: the scan of the base missed them (a rule timed out), so they are not counted as introduced."}
+          }
+        },
+        "attack": {
+          "type": "object",
+          "description": "exploit-narrative (AD-178): the last `assay explain-attack` over this run. Advisory; absent until the command ran. Never a coverage entry, so it cannot move the gate.",
+          "properties": {
+            "selected": {"type": "integer", "minimum": 0},
+            "narrated": {"type": "integer", "minimum": 0},
+            "not_narrated": {"type": "integer", "minimum": 0},
+            "by_reason": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "skipped_existing": {"type": "integer", "minimum": 0},
+            "driver": {"type": "string"},
+            "model": {"type": "string"},
+            "cost_usd": {"type": ["number", "null"]},
+            "at": {"type": "string"}
+          }
+        },
+        "noise": {
+          "type": "object",
+          "description": "false-positive-reduction (AD-119): findings per noise hint and per signal code. Advisory; absent in older runs. `policy` is null unless the opt-in gate policy is set.",
+          "required": ["v", "likely_noise", "needs_review", "likely_real", "by_signal", "policy"],
+          "properties": {
+            "v": {"const": 1},
+            "likely_noise": {"type": "integer", "minimum": 0},
+            "needs_review": {"type": "integer", "minimum": 0},
+            "likely_real": {"type": "integer", "minimum": 0},
+            "by_signal": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "policy": {"type": ["object", "null"]}
+          }
+        },
+        "suppressions": {
+          "type": "object",
+          "description": "suppressions (AD-108): findings per suppression state in this run; absent when the repository has no suppression file.",
+          "required": ["active", "expiring", "expired", "untouched", "within_days", "source"],
+          "properties": {
+            "active": {"type": "integer", "minimum": 0},
+            "expiring": {"type": "integer", "minimum": 0},
+            "expired": {"type": "integer", "minimum": 0},
+            "untouched": {"type": "integer", "minimum": 0},
+            "within_days": {"type": "integer"},
+            "source": {"enum": ["home", "file"]}
+          }
+        },
+        "intel": {
+          "type": "object",
+          "description": "cve-enrichment (AD-118): counts of the findings scan --intel annotated, by status.",
+          "required": ["enabled", "stale", "not_found", "found", "max_age_days"],
+          "properties": {
+            "enabled": {"const": true},
+            "stale": {"type": "integer", "minimum": 0},
+            "not_found": {"type": "integer", "minimum": 0},
+            "found": {"type": "integer", "minimum": 0},
+            "partial": {"type": "integer", "minimum": 0},
+            "max_age_days": {"type": "integer", "minimum": 1}
+          }
+        },
+        "speed": {
+          "type": "object",
+          "description": "scan-speed: how the static stage ran (additive). jobs, whether tools overlapped, the cores each heavy tool got, the wall seconds of each tool, and from S2 the result cache.",
+          "properties": {
+            "jobs": {"type": "integer", "minimum": 1},
+            "concurrent": {"type": "boolean"},
+            "threads": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}},
+            "seconds": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+            "cache": {"enum": ["on", "off"]},
+            "skipped": {
+              "type": "object",
+              "description": "Tools that were selected but had no input for this tree (no workflow files, no IaC files, no supported language): tool name to the reason. A tool turned off by the user is not listed.",
+              "additionalProperties": {"type": "string"}
+            },
+            "incremental": {"type": "boolean", "description": "scan-speed S4: present only with `--incremental`; true when Semgrep and Opengrep read only the files changed since the baseline."},
+            "incremental_detail": {
+              "type": "object",
+              "description": "scan-speed S4: `active` is false when the run fell back to a full scan, with `reason`.",
+              "properties": {
+                "active": {"type": "boolean"},
+                "reason": {"type": "string"},
+                "base": {"type": "string"},
+                "files": {"type": "integer", "minimum": 0},
+                "paths": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "tools": {
+              "type": "object",
+              "description": "Per cached tool: cache hit, miss or skipped, and why.",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "cache": {"enum": ["hit", "miss", "skipped", "off"]},
+                  "reason": {"type": "string"},
+                  "key": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "trigger": {
+          "type": "object",
+          "required": ["kind", "scoped"],
+          "properties": {
+            "kind": {
+              "enum": ["hook-pre-push", "hook-post-commit", "hook-manual", "watch", "schedule"]
+            },
+            "scoped": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["source", "commit"],
+      "properties": {
+        "source": {"type": "string"},
+        "commit": {"type": ["string", "null"]},
+        "ref": {"type": ["string", "null"]}
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version"],
+        "properties": {
+          "name": {"type": "string"},
+          "version": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "coverage": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/coverage"}
+    },
+    "remediation": {
+      "description": "osv-native (AD-465): the ranked upgrade list, one item per (path, ecosystem, package, installed_version) of the `sca` findings. Advice only: Assay edits no manifest and runs no package manager. Present only when the run has `sca` findings; it never changes a severity, a state, the gate or SARIF.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ecosystem", "package", "path", "installed_version", "fix_version", "major_bump", "fixes", "unfixed", "finding_ids", "max_severity", "direct", "carried_by"],
+        "properties": {
+          "ecosystem": {"type": "string"},
+          "package": {"type": "string"},
+          "path": {"type": "string"},
+          "installed_version": {"type": "string"},
+          "fix_version": {"type": ["string", "null"], "description": "The highest of the per-advisory fix versions; null when no advisory has a fix."},
+          "major_bump": {"type": "boolean"},
+          "fixes": {"type": "array", "items": {"type": "string"}, "description": "Advisories the fix version closes."},
+          "unfixed": {"type": "array", "items": {"type": "string"}, "description": "Advisories with no fixed version."},
+          "finding_ids": {"type": "array", "items": {"type": "string"}},
+          "max_severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+          "direct": {"type": ["boolean", "null"]},
+          "carried_by": {"type": ["string", "null"], "description": "The direct dependency that brings the package in, when it is transitive."}
+        }
+      }
+    },
+    "controls": {
+      "description": "app-controls S3a: one result per catalogue control of the controls stage (present only when that stage ran). Never omits a control: a control with no detector or unreadable input is `unknown` with a reason. `accepted` is set only from the global config or the base run.",
+      "type": "object",
+      "required": ["standard", "level", "counts", "results"],
+      "properties": {
+        "standard": {"type": "string"},
+        "level": {"enum": [1, 2, 3]},
+        "gate": {"type": "boolean", "description": "the `controls.gate` the run used; a controls finding counts in a gate only when true and its control id is in `gate_ids`."},
+        "gate_ids": {"type": "array", "items": {"type": "string"}},
+        "probes": {
+          "description": "app-controls S3b: whether the dynamic probes ran in the DAST stage, the reason they did not, and how many requests they sent (every request is in controls/probes/ledger.json of the run directory).",
+          "type": "object",
+          "properties": {
+            "ran": {"type": "boolean"},
+            "skipped": {"type": ["string", "null"]},
+            "requests": {"type": "integer", "minimum": 0}
+          }
+        },
+        "counts": {
+          "type": "object",
+          "required": ["passed", "failed", "unknown", "accepted"],
+          "properties": {
+            "passed": {"type": "integer", "minimum": 0},
+            "failed": {"type": "integer", "minimum": 0},
+            "unknown": {"type": "integer", "minimum": 0},
+            "accepted": {"type": "integer", "minimum": 0}
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "asvs", "level", "title", "status", "evidence", "reason", "accepted"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^CTRL-V[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+$"},
+              "asvs": {"type": "string"},
+              "level": {"enum": [1, 2, 3]},
+              "title": {"type": "string"},
+              "status": {"enum": ["passed", "failed", "unknown"]},
+              "method": {"enum": ["probe", "static", "both"], "description": "who decided the row: the dynamic probe, the static check, or both (S3b)."},
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {"type": ["string", "null"]},
+                    "line": {"type": ["integer", "null"]},
+                    "url_path": {"type": ["string", "null"]},
+                    "tool": {"type": ["string", "null"]},
+                    "rule": {"type": ["string", "null"]},
+                    "finding_id": {"type": ["string", "null"]}
+                  }
+                }
+              },
+              "reason": {"type": ["string", "null"]},
+              "accepted": {
+                "type": ["object", "null"],
+                "properties": {
+                  "reason": {"type": "string"},
+                  "expires": {"type": "string"},
+                  "source": {"enum": ["global", "base"]}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scope": {
+      "description": "Which paths the static stage read: the include and exclude globs, whether git-ignored paths were skipped, how many, and the findings the normalization dropped per tool.",
+      "type": "object",
+      "properties": {
+        "include": {"type": "array", "items": {"type": "string"}},
+        "exclude": {"type": "array", "items": {"type": "string"}},
+        "git_ignored": {"enum": ["skip", "scan"]},
+        "ignored_skipped": {"type": "integer"},
+        "findings_dropped": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "skipped": {
+          "description": "The scope presets in force: each with its globs and how many files it kept out of the scan.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "preset": {"type": "string"},
+              "globs": {"type": "array", "items": {"type": "string"}},
+              "files": {"type": ["integer", "null"]}
+            }
+          }
+        },
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "tracked_hidden": {
+          "description": "Tracked files of the scanned tree that no config can bring into the scan: those under .assay/ (always out) and those of a preset that is on by default (worktrees). Present only when there is at least one (a pull request head can add such a file, so it is named, never silent).",
+          "type": "object",
+          "properties": {
+            "files": {"type": "integer"},
+            "by": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "sample": {"type": "array", "items": {"type": "string"}},
+            "digest": {"type": "string", "description": "sha256 of the names and contents git holds for those files: equal in two runs when none of them changed."}
+          }
+        },
+        "repo": {
+          "description": "What the scanned repository's own assay.yaml paths block hid from the scan (present only when it narrowed the scope or had an entry ignored): the entries that narrow it, how many files in the working tree they kept out (with a sample; Gitleaks and TruffleHog history scans receive the excludes too, so history findings can be hidden beyond this count), and the entries ignored and why.",
+          "type": "object",
+          "properties": {
+            "narrowing": {
+              "type": "object",
+              "properties": {
+                "include": {"type": "array", "items": {"type": "string"}},
+                "exclude": {"type": "array", "items": {"type": "string"}},
+                "skip": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "files_hidden": {"type": "integer"},
+            "hidden_sample": {"type": "array", "items": {"type": "string"}},
+            "ignored": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {"enum": ["include", "exclude", "skip"]},
+                  "value": {"type": "string"},
+                  "reason": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "kind": {"enum": ["sca", "secret", "sast", "iac", "image", "dast", "supply-chain", "agent-config", "license"]},
+    "finding": {
+      "type": "object",
+      "required": ["id", "kind", "severity", "state", "title", "rule_id", "sources", "location", "references"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "kind": {"$ref": "#/$defs/kind"},
+        "severity": {"enum": ["critical", "high", "medium", "low", "info"]},
+        "state": {"enum": ["confirmed", "needs_validation", "rejected"]},
+        "title": {"type": "string"},
+        "rule_id": {"type": ["string", "null"]},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["tool", "rule_id"],
+            "properties": {
+              "tool": {"type": "string"},
+              "rule_id": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "location": {
+          "type": "object",
+          "description": "Free-form per kind. supply-chain adds ecosystem, package, version, scope (production|development|ci|build), direct (bool|null), chain (package names from the direct dependency to this one), path (the lockfile), file (inside the package) and file_line (the line inside that file). For package-content findings line is the line of the manifest that declares the package, or null; documents written before file_line existed carry the in-package line in line.",
+          "properties": {
+            "ecosystem": {"type": "string"},
+            "package": {"type": "string"},
+            "version": {"type": "string"},
+            "scope": {"enum": ["production", "development", "ci", "build"]},
+            "direct": {"type": ["boolean", "null"]},
+            "chain": {"type": "array", "items": {"type": "string"}},
+            "file": {"type": "string"},
+            "line": {"type": ["integer", "null"]},
+            "file_line": {"type": ["integer", "null"], "description": "supply-chain package-content findings: the line inside file. Absent in older documents."},
+            "component": {"enum": ["mcp-server", "skill", "agent", "command", "hook", "settings", "instructions", "rules"], "description": "agent-config: what the finding is about; path is the agent file, name the server, skill or key."},
+            "name": {"type": "string"},
+            "class": {"type": ["string", "null"], "description": "image: Trivy's result class of the package, `os-pkgs` (an operating-system package) or `lang-pkgs` (a language package inside the image). Absent in older documents."},
+            "local": {"type": "boolean", "description": "agent-config: the file is git-ignored and was read on purpose, because it is what the local agent runs. Present only when true."},
+            "hash_locked": {"type": "boolean", "description": "supply-chain malicious-version-exists: the lockfile pins the locked version by a hash or checksum. Present only when true."}
+          }
+        },
+        "references": {
+          "type": "object",
+          "required": ["cve", "cwe"],
+          "properties": {
+            "cve": {"type": ["string", "null"]},
+            "cwe": {"type": "array", "items": {"type": "string"}},
+            "advisory": {"type": "string"},
+            "advisory_published": {"type": ["string", "null"]},
+            "aliases": {"type": "array", "items": {"type": "string"}, "description": "osv: the OSV id, its aliases and the canonical advisory."},
+            "doc": {"type": "string", "description": "agent-config: the official documentation page of the file or key the finding is about."},
+            "control": {"type": "string", "pattern": "^CTRL-V[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+$", "description": "controls: the control id (door 2 of app-controls) the finding is about."},
+            "asvs": {"type": "string", "description": "controls: the ASVS requirement id of that control."}
+          }
+        },
+        "recent": {"type": "boolean", "description": "supply-chain: the matched advisory was published in the last 90 days. Present only when true."},
+        "suppression": {
+          "type": "object",
+          "description": "suppressions (AD-108): the user's suppression that matched this finding. An annotation; the finding keeps its state. active and expiring take it out of the gate, expired counts it again.",
+          "required": ["id", "status", "reason", "state"],
+          "properties": {
+            "id": {"type": "string"},
+            "status": {"enum": ["accepted", "false_positive"]},
+            "reason": {"type": "string"},
+            "owner": {"type": "string"},
+            "until": {"type": ["string", "null"]},
+            "state": {"enum": ["active", "expiring", "expired"]},
+            "matched_by": {"enum": ["id", "snippet_fp"], "description": "grounding S5: how the suppression matched; snippet_fp when the finding's line moved."}
+          }
+        },
+        "intel": {
+          "type": "object",
+          "description": "cve-enrichment (AD-118): facts from public vulnerability databases, added by scan --intel. Advisory: it never changes severity, state, the gate or the id. Fetched text is untrusted data.",
+          "required": ["v", "status", "as_of", "canonical"],
+          "properties": {
+            "v": {"const": 1},
+            "status": {"enum": ["found", "partial", "not_found", "offline_stale"]},
+            "as_of": {"type": "string"},
+            "canonical": {"type": "string"},
+            "ids": {"type": "object"},
+            "aliases": {"type": "array", "items": {"type": "string"}},
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["kind", "id", "url"],
+                "properties": {"kind": {"enum": ["nvd", "cve", "ghsa", "osv", "cwe"]}, "id": {"type": "string"}, "url": {"type": "string"}}
+              }
+            },
+            "cvss": {"type": "array", "items": {"type": "object"}},
+            "kev": {"type": ["object", "null"]},
+            "epss": {"type": ["object", "null"]},
+            "published": {"type": ["string", "null"]},
+            "modified": {"type": ["string", "null"]},
+            "withdrawn": {"type": "boolean"},
+            "fixed_in": {"type": "array", "items": {"type": "object"}},
+            "affected_check": {"enum": ["yes", "no", "unknown"]},
+            "cwe_names": {"type": "object"},
+            "summary": {"type": "string", "maxLength": 280},
+            "same_as": {"type": "array", "items": {"type": "string"}},
+            "sources": {"type": "array", "items": {"type": "object"}}
+          }
+        },
+        "attack_techniques": {
+          "type": "array",
+          "description": "attack-map: the MITRE ATT&CK enterprise techniques MITRE links to the finding's CWE (CWE -> CAPEC Related_Attack_Patterns -> CAPEC ATT&CK taxonomy mapping), sorted by id. Display only: it never changes severity, state, noise, the gate or the id. Present only when `assay intel update --source capec --source attack` built the index and the finding has a CWE with a mapping. Not the `attack` field (the exploit narrative).",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "tactics", "capec"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"},
+              "name": {"type": "string"},
+              "tactics": {"type": "array", "items": {"type": "string"}, "description": "ATT&CK tactic short names, in kill-chain order."},
+              "capec": {"type": "array", "items": {"type": "string", "pattern": "^CAPEC-[0-9]+$"}}
+            }
+          }
+        },
+        "snippet_fp": {"type": "string", "pattern": "^sf1:[0-9a-f]{16}$", "description": "grounding S5: a second match key that survives a line shift (sast and iac only; never for a secret or a credential CWE). Never part of the id."},
+        "attack": {
+          "type": "object",
+          "description": "exploit-narrative (AD-178): `assay explain-attack` writes a narrated, never-executed attack scenario for a sast or iac finding. status `unverified` means narrated, not reproduced; `not_narrated` carries a closed reason. Advisory: it never changes state, severity, noise, the gate, the id or any exit code. Absent in older runs.",
+          "required": ["v", "status"],
+          "properties": {
+            "v": {"const": 1},
+            "status": {"enum": ["unverified", "not_narrated"]},
+            "reason": {"enum": ["no_code", "not_exploitable_from_code", "out_of_scope_kind", "budget", "invalid_output"]},
+            "scenario": {
+              "type": "object",
+              "required": ["preconditions", "attacker_input", "example_payload", "effect", "fix"],
+              "properties": {
+                "preconditions": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "string", "maxLength": 200}},
+                "attacker_input": {"type": "string", "maxLength": 300},
+                "example_payload": {"type": "string", "maxLength": 80},
+                "effect": {"type": "string", "maxLength": 400},
+                "fix": {"type": "string", "maxLength": 500}
+              }
+            },
+            "based_on": {
+              "type": "object",
+              "required": ["path", "start", "end"],
+              "properties": {
+                "path": {"type": "string"},
+                "start": {"type": "integer", "minimum": 1},
+                "end": {"type": "integer", "minimum": 1}
+              }
+            },
+            "model": {"type": "string"},
+            "driver": {"type": "string"},
+            "at": {"type": "string"}
+          }
+        },
+        "triage": {
+          "type": "object",
+          "description": "scan --triage: an LLM verdict. Annotation only; it never changes state, severity, noise.hint or the gate. likely_malicious/likely_benign/inconclusive for supply-chain findings; likely_noise/needs_review/likely_real (with reason_codes and confidence) for the needs_review findings of any other kind (false-positive-reduction S6).",
+          "required": ["verdict", "reasoning", "sources", "model"],
+          "properties": {
+            "verdict": {"enum": ["likely_malicious", "likely_benign", "inconclusive", "likely_noise", "needs_review", "likely_real"]},
+            "reasoning": {"type": "string"},
+            "sources": {"type": "array", "items": {"type": "string"}},
+            "model": {"type": "string"},
+            "driver": {"type": "string"},
+            "at": {"type": "string"},
+            "reason_codes": {"type": "array", "items": {"type": "string"}},
+            "confidence": {"enum": ["low", "medium", "high"]}
+          }
+        },
+        "evidence": {"type": "string", "maxLength": 500},
+        "poc": {
+          "type": "object",
+          "required": ["path", "replayed"],
+          "properties": {
+            "path": {"type": "string"},
+            "candidate_id": {"type": "string"},
+            "replayed": {"type": "boolean", "description": "at least one replay run passed (hunt-proof: `reliability` says whether all did)"},
+            "runs": {"type": "integer", "minimum": 1, "maximum": 5, "description": "replay runs planned (N)"},
+            "passed": {"type": "integer", "minimum": 0, "maximum": 5, "description": "runs that exited 0 on a freshly recreated target (K)"},
+            "reliability": {"enum": ["full", "flaky"], "description": "full: K of N with K = N; flaky: 1 to N-1 of N"},
+            "oracle": {
+              "type": "object",
+              "description": "hunt-proof (AD-323, AD-324): the class's own fact checked against the responses the recorder saw; it labels the finding and never drops it",
+              "required": ["result", "check", "detail"],
+              "properties": {
+                "result": {"enum": ["corroborated", "not_corroborated", "no_oracle"]},
+                "check": {"enum": ["sql_error_signature", "redirect_location_host", "reflected_nonce_unencoded", "file_content_signature", "canary_callback", null]},
+                "detail": {"enum": ["class_without_oracle", "not_recorded", "no_exchange_at_location", "signature_absent", "no_callback", "canary_unavailable", "signature_in_twin", "twin_unavailable", null]}
+              }
+            },
+            "quotes": {
+              "type": "object",
+              "description": "hunt-hardening (AD-383, AD-384): the candidate's evidence quotes looked up in the recorded responses; a label that never drops a finding; the quote text is never stored",
+              "required": ["result", "checked", "found", "not_found", "not_assessed", "items"],
+              "properties": {
+                "result": {"enum": ["found", "not_found", "not_assessed", "none_given"]},
+                "checked": {"type": "integer", "minimum": 0},
+                "found": {"type": "integer", "minimum": 0},
+                "not_found": {"type": "integer", "minimum": 0},
+                "not_assessed": {"type": "integer", "minimum": 0},
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["method", "path", "state", "detail"],
+                    "properties": {
+                      "method": {"type": "string"},
+                      "path": {"type": "string"},
+                      "state": {"enum": ["found", "not_found", "not_assessed"]},
+                      "detail": {"enum": ["not_recorded", "no_exchange_at_location", "body_truncated", "body_binary", "encoding_stacked", "encoding_unsupported", "body_unreadable", null]}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "noise": {
+          "type": "object",
+          "description": "false-positive-reduction (AD-119, door 1): a code-computed, advisory block. It only orders and groups: it never changes state, severity or the gate. hint likely_noise needs a strong noise signal, no real signal and no floor.",
+          "required": ["v", "hint", "score", "signals", "floor", "duplicate_of"],
+          "properties": {
+            "v": {"const": 1},
+            "hint": {"enum": ["likely_noise", "needs_review", "likely_real"]},
+            "score": {"type": "integer", "minimum": 0, "maximum": 100, "description": "higher is more likely real"},
+            "signals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["code", "effect", "weight", "reason"],
+                "properties": {
+                  "code": {"enum": ["test_file", "bundled_file", "tooling_copy", "other_version_only", "repeat_info_rule", "history_repeat", "placeholder_value", "low_entropy", "first_party_mutable_ref", "rule_marked_noise", "no_fix_available", "dev_only", "transitive_only", "corroborated", "verified", "install_time_file", "poc_replayed", "exact_advisory_match", "critical_severity", "rule_marked_real", "real_format"]},
+                  "effect": {"enum": ["noise", "real"]},
+                  "weight": {"type": "integer", "minimum": 1},
+                  "reason": {"type": "string"}
+                }
+              }
+            },
+            "floor": {"enum": ["confirmed", "verified_credential", "real_format_credential", "critical", "malicious_match", "poc_replayed", null]},
+            "duplicate_of": {"type": ["string", "null"]}
+          }
+        },
+        "grounding": {
+          "type": "object",
+          "description": "Code-computed, advisory evidence block (grounding S2). Integers, booleans, tool names and closed vocabularies only; never read by the gate, SARIF or the PR comment. Absent in older runs and for findings past the 500 limit.",
+          "required": ["v", "location", "replay", "tools", "advisory"],
+          "properties": {
+            "v": {"const": 1},
+            "location": {
+              "type": "object",
+              "required": ["resolution", "reported_line"],
+              "properties": {
+                "resolution": {"enum": ["tool", "exact", "approximate", "reported", "none"]},
+                "reported_line": {"type": ["integer", "null"], "minimum": 1}
+              }
+            },
+            "replay": {
+              "type": "object",
+              "required": ["replayed"],
+              "properties": {"replayed": {"type": "boolean"}}
+            },
+            "tools": {
+              "type": "object",
+              "required": ["count", "names"],
+              "properties": {
+                "count": {"type": "integer", "minimum": 0},
+                "names": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "hints": {
+              "type": "object",
+              "description": "Only for sast and iac findings with a readable source file in a supported language.",
+              "required": ["entry_point", "source", "sink", "mitigation"],
+              "properties": {
+                "entry_point": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["label", "line"],
+                "properties": {
+                  "label": {"enum": ["http_route", "cli_arg", "env_read"]},
+                  "line": {"type": "integer", "minimum": 1}
+                }
+              }
+            },
+                "source": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["label", "line"],
+                "properties": {
+                  "label": {"enum": ["request_param", "file_read", "user_input"]},
+                  "line": {"type": "integer", "minimum": 1}
+                }
+              }
+            },
+                "sink": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["label", "line"],
+                "properties": {
+                  "label": {"enum": ["sql_exec", "shell_exec", "file_write", "deserialize", "template_render", "outbound_request", "dynamic_eval"]},
+                  "line": {"type": "integer", "minimum": 1}
+                }
+              }
+            },
+                "mitigation": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["label", "line"],
+                "properties": {
+                  "label": {"enum": ["parameterized_query", "escape_call", "path_normalize", "allowlist_check"]},
+                  "line": {"type": "integer", "minimum": 1}
+                }
+              }
+            }
+              }
+            },
+            "advisory": {
+              "type": "object",
+              "required": ["status", "confidence", "gaps"],
+              "properties": {
+                "status": {"enum": ["supported", "partial", "insufficient"]},
+                "confidence": {"enum": ["high", "medium", "low"]},
+                "gaps": {"type": "array", "items": {"enum": ["no_poc_replay", "single_tool", "location_unchecked", "location_approximate", "no_source", "no_signal_table", "no_entry_point_hint", "no_sink_hint", "mitigation_hint_present", "snippet_ambiguous", "snippet_unmatched", "no_snippet", "source_missing", "snippet_partial"]}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["tool", "kind", "status", "reason"],
+      "properties": {
+        "tool": {"type": "string"},
+        "kind": {"enum": ["sca", "secret", "sast", "iac", "image", "dast", "supply-chain", "agent-config", "license", "hunt"]},
+        "status": {"enum": ["ran", "skipped", "failed"]},
+        "reason": {"type": ["string", "null"]},
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "log": {"type": "string"},
+        "driver": {"type": "string"},
+        "model": {"type": ["string", "null"]},
+        "base_url": {"type": ["string", "null"]},
+        "cost_usd": {"type": ["number", "null"]},
+        "commands": {"type": "integer"},
+        "candidates": {"type": "integer"},
+        "reproduced": {"type": "integer"},
+        "discarded": {"type": "integer"},
+        "flaky": {"type": "integer", "minimum": 0, "description": "hunt entry (AD-319): reproduced candidates that passed 1 to N-1 of N replay runs"},
+        "discards": {"type": "object", "description": "hunt entry (AD-319): replay discard reason code to count", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "coverage": {
+          "type": "object",
+          "description": "hunt entry (hunt-proof): endpoints the scan listed versus what the hunter's live session requested; advisory, never moves the gate",
+          "properties": {
+            "known": {"type": "integer", "minimum": 0},
+            "attempted": {"type": "integer", "minimum": 0},
+            "not_attempted": {"type": "integer", "minimum": 0}
+          }
+        },
+        "structured": {
+          "description": "hunt entry, `openai` driver only: replies repaired, failed and found degenerate",
+          "type": "object",
+          "required": ["repaired", "failed", "degenerate"],
+          "properties": {
+            "repaired": {"type": "integer", "minimum": 0},
+            "failed": {"type": "integer", "minimum": 0},
+            "degenerate": {"type": "integer", "minimum": 0}
+          }
+        },
+        "findings": {"type": "integer", "description": "triage entry: supply-chain findings given to the model"},
+        "verdicts": {"type": "integer", "description": "triage entry: verdicts recorded"},
+        "rejected": {"type": "integer", "minimum": 0, "description": "triage entry: replies that did not fit the closed schema, equal to `findings` when every reply was rejected; hunt entry (AD-319): candidates refused at report time"}
+      },
+      "if": {"properties": {"status": {"enum": ["skipped", "failed"]}}},
+      "then": {"properties": {"reason": {"type": "string", "minLength": 1}}}
+    }
+  }
+}

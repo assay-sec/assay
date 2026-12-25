@@ -1,0 +1,148 @@
+/* Design tokens of the dashboard (enterprise-ui, direction C "graphite hybrid"). The only CSS file
+   with literal colours: every other stylesheet reads these custom properties. Light is the default
+   (`:root`); `data-theme="dark"` on <html> switches to the dark theme (direction A colours). The
+   shell (sidebar and top bar) is graphite in both themes. Contrast (WCAG) of the text, muted text,
+   severity text and focus pairs is pinned by tests/test_wr_s1.py against the values below.
+   `--sev-*` are the swatch colours of the design (dots, bars, outlines); `--sev-*-text` are the
+   same hues darkened or lightened to 4.5:1 on the surfaces, for text (AD-501). */
+@font-face {
+  font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/static/fonts/Geist-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/static/fonts/Inter-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/static/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/static/fonts/JetBrainsMono-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/static/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+}
+:root {
+  color-scheme: light;
+  --shell-nav: #181a1f;
+  --shell-top: #1e2028;
+  --shell-text: #e5e7eb;
+  --shell-muted: #9ca3af;
+  --shell-border: #2a2d37;
+  --shell-hover: rgb(255 255 255 / 0.06);
+  --shell-active: rgb(37 99 235 / 0.22);
+  --shell-accent: #5b8def;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --border: #e2e4e9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-faint: #6b7280;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --accent-soft: rgb(37 99 235 / 0.1);
+  --hover: rgb(17 24 39 / 0.04);
+  --code: #eef0f4;
+  --hl: rgb(180 83 9 / 0.14);
+  --focus: #2563eb;
+  --sev-critical: #dc2626;
+  --sev-high: #ea580c;
+  --sev-medium: #d97706;
+  --sev-low: #2563eb;
+  --sev-info: #6b7280;
+  --sev-critical-text: #b91c1c;
+  --sev-high-text: #c2410c;
+  --sev-medium-text: #92400e;
+  --sev-low-text: #1d4ed8;
+  --sev-info-text: #4b5563;
+  --ok: #15803d;
+  --warn: #92400e;
+  --bad: #b91c1c;
+  --chart-1: #2563eb;
+  --chart-2: #15803d;
+  --chart-3: #c2410c;
+  --chart-4: #0e7490;
+  --chart-5: #9333ea;
+  --chart-6: #92400e;
+  --chart-7: #0f766e;
+  --chart-8: #78716c;
+  --overlay: rgb(17 24 39 / 0.45);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 4px;
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-2: 0 12px 40px rgb(16 24 40 / 0.2), 0 2px 8px rgb(16 24 40 / 0.1);
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --font-head: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --row-h: 38px;
+  /* the NOC wall (alert-panel S7, wall.css): each text pair is measured at 4.5:1 or more by tests/test_alerts_wall_assets.py */
+  --wl-bg: #f1f3f7; --wl-surface: #ffffff; --wl-surface-2: #e8ebf0; --wl-border: #c5ccd8;
+  --wl-text: #11151b; --wl-muted: #424c5b;
+  --wl-crit: #c2262f; --wl-attn: #a84400; --wl-note: #7a5700; --wl-ok: #11693c; --wl-stale: #4a5565;
+  --wl-on: #ffffff; --wl-info: #0a5a96; --wl-hot: #11151b;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --shell-nav: #0e1116;
+  --shell-top: #0e1116;
+  --shell-accent: #22d3ee;
+  --shell-active: rgb(6 182 212 / 0.16);
+  --bg: #090b0e;
+  --surface: #13171e;
+  --surface-2: #1a1f28;
+  --border: #1e2430;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-faint: #7c8aa0;
+  --accent: #06b6d4;
+  --accent-text: #04121a;
+  --accent-soft: rgb(6 182 212 / 0.14);
+  --hover: rgb(255 255 255 / 0.045);
+  --code: #0e1117;
+  --hl: rgb(245 158 11 / 0.16);
+  --focus: #06b6d4;
+  --sev-critical: #ef4444;
+  --sev-high: #f97316;
+  --sev-medium: #f59e0b;
+  --sev-low: #3b82f6;
+  --sev-info: #64748b;
+  --sev-critical-text: #f87171;
+  --sev-high-text: #fb923c;
+  --sev-medium-text: #fbbf24;
+  --sev-low-text: #60a5fa;
+  --sev-info-text: #94a3b8;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --chart-1: #06b6d4;
+  --chart-2: #4ade80;
+  --chart-3: #fb923c;
+  --chart-4: #60a5fa;
+  --chart-5: #e879f9;
+  --chart-6: #fbbf24;
+  --chart-7: #2dd4bf;
+  --chart-8: #d6b28c;
+  --overlay: rgb(3 4 6 / 0.66);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-2: 0 12px 40px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.4);
+  --wl-bg: #0a0c10; --wl-surface: #11141a; --wl-surface-2: #181c24; --wl-border: #2b3240;
+  --wl-text: #f2f5f9; --wl-muted: #aeb7c5;
+  --wl-crit: #ff6b72; --wl-attn: #ff9d57; --wl-note: #f0c24b; --wl-ok: #4cd08a; --wl-stale: #aeb7c5;
+  --wl-on: #0a0c10; --wl-info: #7cc4ff; --wl-hot: #ffffff;
+}

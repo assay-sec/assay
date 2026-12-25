@@ -1,0 +1,32 @@
+{
+  "name": "sql_syntax_error_near_in_twin",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-89",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/search",
+    "param": "q"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/search",
+      "query": "q=1%27",
+      "status": 200,
+      "body": "<h1>Troubleshooting</h1><p>A message such as <code>syntax error at or near</code> means the query text was malformed.</p>"
+    }
+  ],
+  "twin": [
+    {
+      "method": "GET",
+      "path": "/search",
+      "query": "q=bab12cd34ef56",
+      "status": 200,
+      "body": "<h1>Troubleshooting</h1><p>A message such as <code>syntax error at or near</code> means the query text was malformed.</p>"
+    }
+  ],
+  "expect": {
+    "result": "not_corroborated",
+    "detail": "signature_in_twin"
+  }
+}

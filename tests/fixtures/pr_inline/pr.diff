@@ -1,0 +1,124 @@
+diff --git a/app.py b/app.py
+index ac9837c..5a062f8 100644
+--- a/app.py
++++ b/app.py
+@@ -9,7 +9,7 @@ line 8
+ line 9
+ line 10
+ line 11
+-line 12
++line twelve
+ line 13
+ line 14
+ line 15
+diff --git a/blob.bin b/blob.bin
+index 8973222..765e72f 100644
+Binary files a/blob.bin and b/blob.bin differ
+diff --git a/created.py b/created.py
+new file mode 100644
+index 0000000..231019d
+--- /dev/null
++++ b/created.py
+@@ -0,0 +1,8 @@
++new 1
++new 2
++new 3
++new 4
++new 5
++new 6
++new 7
++new 8
+diff --git a/deleted.py b/deleted.py
+deleted file mode 100644
+index 89175da..0000000
+--- a/deleted.py
++++ /dev/null
+@@ -1,5 +0,0 @@
+-gone 1
+-gone 2
+-gone 3
+-gone 4
+-gone 5
+diff --git a/moved_src.py b/moved_dst.py
+similarity index 81%
+rename from moved_src.py
+rename to moved_dst.py
+index 1bf89a8..7fda26c 100644
+--- a/moved_src.py
++++ b/moved_dst.py
+@@ -3,7 +3,7 @@ ren 2
+ ren 3
+ ren 4
+ ren 5
+-ren 6
++ren six changed
+ ren 7
+ ren 8
+ ren 9
+diff --git a/multi.py b/multi.py
+index 1dc7566..a143dfe 100644
+--- a/multi.py
++++ b/multi.py
+@@ -1,6 +1,6 @@
+ m 1
+ m 2
+-m 3
++m three
+ m 4
+ m 5
+ m 6
+@@ -33,7 +33,7 @@ m 32
+ m 33
+ m 34
+ m 35
+-m 36
++m thirty-six
+ m 37
+ m 38
+ m 39
+diff --git a/my file.py b/my file.py
+index 587be6b..975fbec 100644
+--- a/my file.py	
++++ b/my file.py	
+@@ -1 +1 @@
+-x
++y
+diff --git a/noeol.txt b/noeol.txt
+index 54d55bf..2090089 100644
+--- a/noeol.txt
++++ b/noeol.txt
+@@ -1,3 +1,3 @@
+ one
+ two
+-three
+\ No newline at end of file
++THREE
+\ No newline at end of file
+diff --git a/one.txt b/one.txt
+index 4994d72..5ea2ed4 100644
+--- a/one.txt
++++ b/one.txt
+@@ -1 +1 @@
+-single
++changed
+diff --git a/old_name.py b/renamed.py
+similarity index 100%
+rename from old_name.py
+rename to renamed.py
+diff --git a/win.txt b/win.txt
+index 1a5f7ef..b614e59 100644
+--- a/win.txt
++++ b/win.txt
+@@ -1,4 +1,4 @@
+ a
+-b
++B
+ c
+ d
+diff --git "a/\303\251.py" "b/\303\251.py"
+index 587be6b..975fbec 100644
+--- "a/\303\251.py"
++++ "b/\303\251.py"
+@@ -1 +1 @@
+-x
++y

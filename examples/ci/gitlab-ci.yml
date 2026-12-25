@@ -1,0 +1,59 @@
+# Copy into .gitlab-ci.yml, or `include:` it. Needs a runner with the Docker executor.
+#
+# Where the result shows:
+#   - job page, "Browse" artifacts: report.html, report.txt, findings.json (every plan)
+#   - merge request, Code Quality widget (every plan)
+#   - pipeline "Security" tab and vulnerability report (Ultimate, see `sarif` below)
+#
+# Two jobs on purpose: GitLab reads security findings only from a job that succeeded, so `assay`
+# writes the result and `assay-gate` fails the pipeline.
+.assay-rules:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH # the baseline of the Code Quality widget
+
+assay:
+  extends: .assay-rules
+  stage: test
+  image:
+    name: ghcr.io/assay-sec/assay:0.1.0
+    entrypoint: [""]
+  variables:
+    GIT_DEPTH: "0" # the scan compares with the commit the merge request started from
+    ASSAY_FAIL_ON: high
+  script:
+    # the runner clones as another user; trust this one folder, in this container only
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - rm -rf assay-report && mkdir assay-report
+    # CI_MERGE_REQUEST_TARGET_BRANCH_SHA is set only in merged results pipelines, whose HEAD also has
+    # the commits other people merged. On the default branch there is no base: every problem counts.
+    - base="${CI_MERGE_REQUEST_TARGET_BRANCH_SHA:-${CI_MERGE_REQUEST_DIFF_BASE_SHA:-}}"
+    - code=0
+    - >
+      assay scan "$CI_PROJECT_DIR" --static-only --fail-on "$ASSAY_FAIL_ON"
+      ${base:+--baseline-ref "$base"}
+      --out assay-report/findings.json --sarif assay-report/findings.sarif
+      --report html,txt,gitlab || code=$?
+    - echo "$code" > assay-report/exit-code
+    # 0 passed, 1 gate failed, 3 a tool could not run: there is a result. Anything else is an error.
+    - case "$code" in 0|1|3) ;; *) exit "$code" ;; esac
+  artifacts:
+    when: always
+    expire_in: 30 days
+    expose_as: Assay report
+    paths: [assay-report/]
+    reports:
+      codequality: assay-report/gl-code-quality-report.json
+      # Ultimate, GitLab 19.2 or later: remove the # to fill the Security tab.
+      # sarif: assay-report/findings.sarif
+
+assay-gate:
+  extends: .assay-rules
+  stage: test
+  needs: [assay]
+  image: alpine:3
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - cat assay-report/report.txt
+    - exit "$(cat assay-report/exit-code)"

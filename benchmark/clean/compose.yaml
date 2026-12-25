@@ -1,0 +1,5 @@
+# The clean app, built from this folder's Dockerfile. No published port: the dynamic stage reaches
+# it on the compose network.
+services:
+  clean:
+    build: .

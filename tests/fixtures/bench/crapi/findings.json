@@ -1,0 +1,535 @@
+{
+ "findings": [
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "d09da301a421f5ff",
+   "kind": "sca",
+   "location": {
+    "fixed_version": "1.2.5, 0.3.81",
+    "installed_version": "0.3.68",
+    "package": "langchain-core",
+    "path": "services/chatbot/requirements.txt"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "confirmed",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": "CVE-2025-68664",
+    "cwe": [
+     "CWE-502"
+    ]
+   },
+   "rule_id": "CVE-2025-68664",
+   "severity": "critical",
+   "sources": [
+    {
+     "rule_id": "CVE-2025-68664",
+     "tool": "trivy"
+    }
+   ],
+   "state": "confirmed",
+   "title": "langchain-core: LangChain: Arbitrary code execution via serialization injection"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "5c90e1d64f30cdec",
+   "kind": "sca",
+   "location": {
+    "fixed_version": "2.5.4, 3.0.4, 4.0.4",
+    "installed_version": "3.0.3",
+    "package": "form-data",
+    "path": "services/web/package-lock.json"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "confirmed",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": "CVE-2025-7783",
+    "cwe": [
+     "CWE-330"
+    ]
+   },
+   "rule_id": "CVE-2025-7783",
+   "severity": "critical",
+   "sources": [
+    {
+     "rule_id": "CVE-2025-7783",
+     "tool": "trivy"
+    }
+   ],
+   "state": "confirmed",
+   "title": "form-data: Unsafe random function in form-data"
+  },
+  {
+   "id": "7613f1c34eef65d9",
+   "kind": "secret",
+   "location": {
+    "commit": "9b10c4b416bfa95b5d52e0eb4c670917142afe76",
+    "line": 1,
+    "path": "services/web/certs/server.key"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "real_format_credential",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "real_format",
+      "effect": "real",
+      "reason": "the value has the format of a real provider credential",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "private-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "private-key",
+     "tool": "gitleaks"
+    },
+    {
+     "rule_id": "PrivateKey",
+     "tool": "trufflehog"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: private-key"
+  },
+  {
+   "id": "b77053589045140e",
+   "kind": "sast",
+   "location": {
+    "line": 389,
+    "path": "services/workshop/crapi/shop/views.py"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-89"
+    ]
+   },
+   "rule_id": "py/sql-injection",
+   "severity": "high",
+   "snippet_fp": "sf1:0ba99523ced9d900",
+   "sources": [
+    {
+     "rule_id": "py/sql-injection",
+     "tool": "codeql"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "SQL query built from user-controlled sources"
+  },
+  {
+   "id": "e857f672728f6a48",
+   "kind": "sast",
+   "location": {
+    "line": 388,
+    "path": "services/workshop/crapi/shop/views.py"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-89"
+    ]
+   },
+   "rule_id": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+   "severity": "high",
+   "snippet_fp": "sf1:e2b9747ac5d98384",
+   "sources": [
+    {
+     "rule_id": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+     "tool": "semgrep"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy prov"
+  },
+  {
+   "id": "8e46950e58a4b066",
+   "kind": "sast",
+   "location": {
+    "line": 61,
+    "path": "services/workshop/utils/jwt.py"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-287"
+    ]
+   },
+   "rule_id": "python.jwt.security.unverified-jwt-decode.unverified-jwt-decode",
+   "severity": "high",
+   "sources": [
+    {
+     "rule_id": "python.jwt.security.unverified-jwt-decode.unverified-jwt-decode",
+     "tool": "semgrep"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Detected JWT token decoded with 'verify=False'. This bypasses any integrity checks for the token which means the token could be tampered with by malicious actors. Ensure that the JWT token is verified"
+  },
+  {
+   "id": "7898ff1995a42752",
+   "kind": "sast",
+   "location": {
+    "line": 53,
+    "path": "services/workshop/utils/jwt.py"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-295"
+    ]
+   },
+   "rule_id": "python.requests.security.disabled-cert-validation.disabled-cert-validation",
+   "severity": "high",
+   "sources": [
+    {
+     "rule_id": "python.requests.security.disabled-cert-validation.disabled-cert-validation",
+     "tool": "semgrep"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Certificate verification has been explicitly disabled. This permits insecure connections to insecure servers. Re-enable certification validation."
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "b7e585dc8ef8f894",
+   "kind": "image",
+   "location": {
+    "fixed_version": "2.15.0, 2.3.1, 2.12.2",
+    "image": "crapi/crapi-identity@sha256:51b4cdd1a88f24e00e66c4c37735e7f8adbb98071252f3cf4f6dda9e00671aed",
+    "installed_version": "2.14.0",
+    "package": "org.apache.logging.log4j:log4j-core",
+    "target": "Java"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "confirmed",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": "CVE-2021-44228",
+    "cwe": [
+     "CWE-20",
+     "CWE-400",
+     "CWE-502",
+     "CWE-917"
+    ]
+   },
+   "rule_id": "CVE-2021-44228",
+   "severity": "critical",
+   "sources": [
+    {
+     "rule_id": "CVE-2021-44228",
+     "tool": "trivy"
+    }
+   ],
+   "state": "confirmed",
+   "title": "log4j-core: Remote code execution in Log4j 2.x when logs contain an attacker-controlled string value"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "615fa9706fc6f6e2",
+   "kind": "image",
+   "location": {
+    "fixed_version": "5.2.8, 5.1.14, 4.2.26",
+    "image": "crapi/crapi-workshop@sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815",
+    "installed_version": "4.1.13",
+    "package": "Django",
+    "target": "Python"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "confirmed",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": "CVE-2025-64459",
+    "cwe": [
+     "CWE-89"
+    ]
+   },
+   "rule_id": "CVE-2025-64459",
+   "severity": "critical",
+   "sources": [
+    {
+     "rule_id": "CVE-2025-64459",
+     "tool": "trivy"
+    }
+   ],
+   "state": "confirmed",
+   "title": "django: Django SQL injection"
+  },
+  {
+   "id": "63f7f7e3a407003b",
+   "kind": "dast",
+   "location": {
+    "method": "GET",
+    "param": "x-frame-options",
+    "url": "http://crapi-web:80"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-1021"
+    ]
+   },
+   "rule_id": "10020",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "10020",
+     "tool": "zap"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Missing Anti-clickjacking Header"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_signal_table"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "017ce6e2777d01b7",
+   "kind": "iac",
+   "location": {
+    "line": 16,
+    "path": "deploy/k8s/base/gateway-service/deployment.yaml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "KSV-0014",
+   "severity": "high",
+   "snippet_fp": "sf1:e53d17222bc419ca",
+   "sources": [
+    {
+     "rule_id": "KSV-0014",
+     "tool": "trivy"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Root file system is not read-only"
+  }
+ ],
+ "schema_version": 1
+}

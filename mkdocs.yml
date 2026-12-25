@@ -1,0 +1,128 @@
+# The documentation site: docs/ in English, and the pages named *.pt-BR.md in Brazilian Portuguese.
+# A page without a translation shows the English text in the Portuguese site.
+#   PYTHONPATH=scripts uv run --only-group docs mkdocs serve
+site_name: Assay
+site_url: https://assay-sec.github.io/assay/
+site_description: One command that runs the security scanners you already know, and one exit code you can trust.
+site_author: Assay Sec - by WRF
+copyright: Copyright 2026 Assay Sec - by WRF. Apache-2.0.
+repo_url: https://github.com/assay-sec/assay
+repo_name: assay-sec/assay
+edit_uri: ""
+strict: true
+exclude_docs: |
+  NOTICE
+hooks:
+  - scripts/docs_hooks.py
+theme:
+  name: material
+  font: false  # system fonts: the site asks nothing of Google
+  icon:
+    logo: material/shield-check
+    repo: fontawesome/brands/github
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: pt-BR
+          name: Português (Brasil)
+          build: true
+          site_description: Um comando que roda os scanners de segurança que você já conhece, e um código de saída em que dá para confiar.
+          nav_translations:
+            Home: Início
+            Start here: Comece aqui
+            Getting started: Primeiros passos
+            Commands: Comandos
+            Scanners: Scanners
+            Guides: Guias
+            Suppressions: Supressões
+            Likely noise: Ruído provável
+            Application controls: Controles da aplicação
+            Callback probe: Sonda de callback
+            Alerts: Alertas
+            Vulnerability data: Dados de vulnerabilidades
+            AI features: Recursos de IA
+            Integrations: Integrações
+            Any pipeline: Qualquer pipeline
+            Where the results show: Onde os resultados aparecem
+            Local triggers: Gatilhos locais
+            Any MCP client: Qualquer cliente MCP
+            Orchestrators: Orquestradores
+            Model providers: Provedores de modelo
+            Integration reference: Referência das integrações
+            Reference: Referência
+            Full reference: Referência completa
+            Architecture: Arquitetura
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:docs_hooks.github_slug
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  omitted_files: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+nav:
+  - Home: index.md
+  - Start here:
+      - Getting started: getting-started.md
+      - Commands: commands.md
+      - Scanners: scanners.md
+  - Guides:
+      - Suppressions: suppressions.md
+      - Likely noise: false-positives.md
+      - Application controls: controls.md
+      - Callback probe: canary.md
+      - Alerts: alerts.md
+      - Vulnerability data: intel.md
+      - AI features: ai.md
+  - Integrations:
+      - integrations/README.md
+      - GitHub Actions: integrations/github-actions.md
+      - Any pipeline: integrations/cli.md
+      - Jenkins: integrations/jenkins.md
+      - Where the results show: integrations/results.md
+      - Local triggers: integrations/triggers.md
+      - Claude Code: integrations/claude-code.md
+      - Any MCP client: integrations/mcp-clients.md
+      - Orchestrators: integrations/orchestrators.md
+      - Model providers: integrations/providers.md
+      - Integration reference: integrations/reference.md
+  - Reference:
+      - Full reference: reference.md
+      - Architecture: architecture.md

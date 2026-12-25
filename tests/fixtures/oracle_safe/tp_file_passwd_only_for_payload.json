@@ -1,0 +1,32 @@
+{
+  "name": "tp_file_passwd_only_for_payload",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-22",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/view",
+    "param": "file"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/view",
+      "query": "file=../../../../etc/passwd",
+      "status": 200,
+      "body": "root:x:0:0:root:/root:/bin/bash\n"
+    }
+  ],
+  "twin": [
+    {
+      "method": "GET",
+      "path": "/view",
+      "query": "file=bab12cd34ef56",
+      "status": 404,
+      "body": "not found"
+    }
+  ],
+  "expect": {
+    "result": "corroborated",
+    "detail": null
+  }
+}

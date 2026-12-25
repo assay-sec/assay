@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+  <!-- I2R 9899 -->
+  
+    
+    <title>Cisco Security Advisory</title>
+    
+  
+   
+   
+    
+    
+    
+    <link>http://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml</link>
+    
+    
+    <language>en-us</language>
+    <copyright>
+         1992-2010 Cisco Systems, Inc. All rights reserved.
+    </copyright>
+    <category>Cisco Security Advisory</category> 
+    <generator>
+    	Cisco Systems, Inc.
+    </generator>
+    <atom:link href="http://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml" rel="self" type="application/rss+xml" ></atom:link>
+    <ttl>15</ttl>
+
+    
+    
+	  <item>
+	  <!-- I2R 9899 -->
+          <title>Vulnerabilities in nginx Affecting Cisco Products: November 2026</title>
+          
+           
+            
+             
+			
+		            
+		 
+          <link>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1</link>
+          
+          
+          
+		  <pubDate>2026-11-21 17:52:10.0</pubDate>                   
+          <guid>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s</guid>
+      </item>
+<item>
+	  <!-- I2R 9899 -->
+          <title>Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</title>
+          
+           
+            
+             
+			
+		            
+		 
+          <link>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1</link>
+          
+          
+          
+		  <pubDate>2026-11-20 20:37:16.0</pubDate>                   
+          <guid>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z</guid>
+      </item>
+<item>
+	  <!-- I2R 9899 -->
+          <title>Cisco Informational for Emergency Distrust of eMudhra Root and Intermediate Certificate Authorities</title>
+          
+           
+            
+             
+			
+		            
+		 
+          <link>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Informational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1</link>
+          
+          
+          
+		  <pubDate>2026-11-20 15:13:54.0</pubDate>                   
+          <guid>https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r</guid>
+      </item>
+    
+	
+  </channel>
+</rss> 

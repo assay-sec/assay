@@ -1,0 +1,19 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "app",
+      "dependencies": {
+        "express": "^4.18.0",
+      },
+      "devDependencies": {
+        "jest": "^29.0.0",
+      },
+    },
+  },
+  "packages": {
+    "debug": ["debug@2.6.9", "", {}, "sha512-bundebug"],
+    "express": ["express@4.18.2", "", { "dependencies": { "debug": "2.6.9" } }, "sha512-bunexpress"],
+    "jest": ["jest@29.7.0", "", {}, "sha512-bunjest"],
+  }
+}

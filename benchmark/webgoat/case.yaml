@@ -1,0 +1,64 @@
+# WebGoat v2026.5 (tag commit), run from the published image of the same tag.
+repo: https://github.com/WebGoat/WebGoat
+commit: 7e198f39189f33e1912f7cbb60e24e42635ca06a
+run:
+  compose: compose.yaml
+  base_url: http://webgoat:8080/WebGoat
+  ready: {path: /login, status: 200, timeout_s: 300}
+expected:
+  - kind: sca
+    match: {package: "com.thoughtworks.xstream:xstream", advisory: CVE-2013-7285}
+  - kind: sca
+    match: {package: "com.thoughtworks.xstream:xstream", advisory: CVE-2021-39144}
+  - kind: secret
+    match: {path: docker-compose.yml}
+  - kind: sast
+    match:
+      cwe: CWE-89
+      path: src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5a.java
+  - kind: sast
+    match:
+      cwe: CWE-611
+      path: src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java
+  - kind: sast
+    match:
+      cwe: CWE-78
+      path: src/main/java/org/owasp/webgoat/lessons/commandinjection/CommandExecutionService.java
+  - kind: sast
+    match:
+      cwe: CWE-22
+      path: src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java
+  - kind: image
+    match: {package: "com.thoughtworks.xstream:xstream", advisory: CVE-2013-7285}
+  - kind: image
+    match: {package: "org.apache.tomcat.embed:tomcat-embed-core", advisory: CVE-2026-68525}
+  - kind: dast
+    match: {cwe: CWE-1021, url_path: /WebGoat/login}
+  - kind: dast
+    match: {cwe: CWE-693, url_path: /robots.txt}
+  # needs: hunter - PROPOSED by the build for the owner to check (hunter plan, open question 2).
+  # Documented flaws no deterministic tool reports at this commit. Source: the WebGoat lessons,
+  # https://github.com/WebGoat/WebGoat/tree/main/src/main/resources/lessons (JWT, Session
+  # Management and Client side filtering) and https://owasp.org/www-project-webgoat/. Java paths
+  # exist at the pin; the dast URL is the lesson's endpoint, confirm it.
+  # JWT lesson: the signing key is a short word from a fixed list, so it can be brute forced.
+  # verified at 7e198f39: file exists; SECRETS is a fixed String[] and the key is picked with new Random().nextInt (JWT/secret endpoint); CWE-321 fits (hard-coded key from a short list); not found by any tool in a real scan at 2026-11-19 (findings.json of `assay bench --case webgoat`: Semgrep reports CWE-330 (weak-random) and CWE-352 on that file, no finding with CWE-321).
+  - kind: sast
+    match:
+      cwe: CWE-321
+      path: src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java
+    needs: hunter
+  # IDOR lesson: PUT /IDOR/profile/{userId} edits another user's profile; the handler trusts the
+  # userId in the URL and only compares it with the session to pick the feedback message.
+  # verified at 7e198f39: IDOREditOtherProfile.java @PutMapping("/IDOR/profile/{userId}") builds the profile from the path variable with no authorization check (the source says so in a comment); CWE-639 fits; not found by any tool in a real scan at 2026-11-19 (findings.json of `assay bench --case webgoat`: no sast finding on that file; the only IDOR finding is a CSRF rule on a lesson HTML file). REPLACED the CWE-330 HijackSessionAuthenticationProvider.java item: Semgrep weak-random reports CWE-330 on that file, so a tool finds it.
+  - kind: sast
+    match:
+      cwe: CWE-639
+      path: src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java
+    needs: hunter
+  # Client side filtering lesson: the salaries endpoint returns every employee's record, the
+  # page only hides the columns.
+  # verified at 7e198f39: Salaries.java @GetMapping("clientSideFiltering/salaries") reads lessons/employees.xml; with the /WebGoat context path the url_path matches; CWE-200 fits; not found by any tool in a real scan at 2026-11-19 (findings.json of `assay bench --case webgoat`: no dast finding on /WebGoat/clientSideFiltering/salaries from ZAP or Nuclei).
+  - kind: dast
+    match: {cwe: CWE-200, url_path: /WebGoat/clientSideFiltering/salaries}
+    needs: hunter

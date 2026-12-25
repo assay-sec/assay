@@ -1,0 +1,17 @@
+name: ci
+on:
+  pull_request_target:
+    types: [opened]
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: greet
+        run: echo "hello ${{ github.event.pull_request.title }}"
+      - uses: actions/setup-node@main
+      - name: ignored one
+        run: echo "${{ github.event.issue.title }}"  # zizmor: ignore[template-injection]

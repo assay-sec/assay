@@ -1,0 +1,4 @@
+github.com/gin-gonic/gin v1.9.1 h1:ginzip=
+github.com/gin-gonic/gin v1.9.1/go.mod h1:ginmod=
+golang.org/x/net v0.17.0 h1:netzip=
+golang.org/x/net v0.17.0/go.mod h1:netmod=

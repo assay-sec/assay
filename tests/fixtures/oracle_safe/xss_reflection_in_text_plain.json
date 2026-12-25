@@ -1,0 +1,26 @@
+{
+  "name": "xss_reflection_in_text_plain",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-79",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/echo",
+    "param": "msg"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/echo",
+      "query": "msg=%3Cb%3EAB12CD34EF56%22",
+      "status": 200,
+      "body": "you said <b>AB12CD34EF56\"",
+      "headers": {
+        "content-type": "text/plain"
+      }
+    }
+  ],
+  "expect": {
+    "result": "not_corroborated",
+    "detail": "signature_absent"
+  }
+}

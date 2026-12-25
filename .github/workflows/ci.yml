@@ -1,0 +1,75 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen
+      # without the limits on CPU time: a shared runner is too uneven for them (the pre-push hook has them)
+      - run: uv run --frozen pytest -q -n auto -m "not real and not docker and not speed"
+
+  # What a user installs: the wheel alone, with the newest versions its metadata allows.
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build --wheel --out-dir dist
+      - run: uv tool run --isolated --from ./dist/*.whl assay --help
+      # a scan imports more than the help does: it must work without any extra
+      - run: uv tool run --isolated --from ./dist/*.whl assay scan . --static-only --tools agent-config --fail-on never
+
+  # The image, then the action itself on this repository, the way a user's workflow runs it.
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: docker build -f docker/assay/Dockerfile -t assay:ci .
+      - uses: ./
+        id: assay
+        with:
+          image: assay:ci
+          no-verification: "true"
+          # a push has no base to compare with: report, and gate on pull requests only
+          fail-on: ${{ github.event_name == 'pull_request' && 'high' || 'never' }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: assay
+          path: |
+            findings.json
+            findings.sarif
+          if-no-files-found: ignore

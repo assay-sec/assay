@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/openssl/openssl/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/openssl/openssl/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/openssl/openssl/releases.atom"/>
+  <title>Release notes from openssl</title>
+  <updated>2026-10-23T12:16:44Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/7634677/openssl-4.1.0</id>
+    <updated>2026-10-23T12:23:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openssl/openssl/releases/tag/openssl-4.1.0"/>
+    <title>OpenSSL 4.1.0</title>
+    
+    
+    
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/7634677/openssl-4.1.0-beta2</id>
+    <updated>2026-10-09T12:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openssl/openssl/releases/tag/openssl-4.1.0-beta2"/>
+    <title>OpenSSL 4.1.0-beta2</title>
+    
+    
+    
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/7634677/openssl-4.0.3</id>
+    <updated>2026-09-29T13:53:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openssl/openssl/releases/tag/openssl-4.0.3"/>
+    <title>OpenSSL 4.0.3</title>
+    
+    
+    
+  </entry>
+</feed>

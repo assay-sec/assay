@@ -1,0 +1,157 @@
+{
+  "engine_requested": "OSS",
+  "errors": [
+    {
+      "code": 3,
+      "level": "warn",
+      "message": "Syntax error at line bad.py:1:\n `(` was unexpected",
+      "path": "bad.py",
+      "type": "Syntax error"
+    }
+  ],
+  "paths": {
+    "scanned": [
+      "bad.py",
+      "src/a.py",
+      "tests/a.py",
+      "vendor/a.py"
+    ],
+    "skipped": [
+      {
+        "path": "bad.py",
+        "reason": "analysis_failed_parser_or_internal_error"
+      },
+      {
+        "path": "big.py",
+        "reason": "exceeded_size_limit"
+      },
+      {
+        "path": "sub",
+        "reason": "cli_exclude_flags_match"
+      }
+    ]
+  },
+  "profiling_results": null,
+  "results": [
+    {
+      "check_id": "python.lang.security.audit.eval-detected.eval-detected",
+      "end": {
+        "col": 22,
+        "line": 2,
+        "offset": 31
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "message": "eval() is called with a value that is not a constant.",
+        "metadata": {
+          "category": "security",
+          "confidence": "LOW",
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "impact": "HIGH",
+          "likelihood": "LOW",
+          "owasp": [
+            "A03:2021 - Injection",
+            "A05:2025 - Injection"
+          ],
+          "subcategory": [
+            "audit"
+          ],
+          "technology": [
+            "python"
+          ]
+        },
+        "severity": "WARNING",
+        "validation_state": "NO_VALIDATOR"
+      },
+      "path": "src/a.py",
+      "start": {
+        "col": 1,
+        "line": 2,
+        "offset": 10
+      }
+    },
+    {
+      "check_id": "python.lang.security.audit.eval-detected.eval-detected",
+      "end": {
+        "col": 22,
+        "line": 2,
+        "offset": 31
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "message": "eval() is called with a value that is not a constant.",
+        "metadata": {
+          "category": "security",
+          "confidence": "LOW",
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "impact": "HIGH",
+          "likelihood": "LOW",
+          "owasp": [
+            "A03:2021 - Injection",
+            "A05:2025 - Injection"
+          ],
+          "subcategory": [
+            "audit"
+          ],
+          "technology": [
+            "python"
+          ]
+        },
+        "severity": "WARNING",
+        "validation_state": "NO_VALIDATOR"
+      },
+      "path": "tests/a.py",
+      "start": {
+        "col": 1,
+        "line": 2,
+        "offset": 10
+      }
+    },
+    {
+      "check_id": "python.lang.security.audit.eval-detected.eval-detected",
+      "end": {
+        "col": 22,
+        "line": 2,
+        "offset": 31
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "message": "eval() is called with a value that is not a constant.",
+        "metadata": {
+          "category": "security",
+          "confidence": "LOW",
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "impact": "HIGH",
+          "likelihood": "LOW",
+          "owasp": [
+            "A03:2021 - Injection",
+            "A05:2025 - Injection"
+          ],
+          "subcategory": [
+            "audit"
+          ],
+          "technology": [
+            "python"
+          ]
+        },
+        "severity": "WARNING",
+        "validation_state": "NO_VALIDATOR"
+      },
+      "path": "vendor/a.py",
+      "start": {
+        "col": 1,
+        "line": 2,
+        "offset": 10
+      }
+    }
+  ],
+  "skipped_rules": [],
+  "time": {},
+  "version": "1.176.0"
+}

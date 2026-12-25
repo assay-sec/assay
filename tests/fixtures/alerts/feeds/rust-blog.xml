@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <generator uri="https://blog.rust-lang.org/" version="0.1.0">Rust Blog</generator>
+    <link href="https://blog.rust-lang.org/feed.xml" rel="self" type="application/atom+xml" />
+    <link href="https://blog.rust-lang.org/" rel="alternate" type="text/html" />
+    <id>https://blog.rust-lang.org/</id>
+    <title>Rust Blog</title>
+    <subtitle>Empowering everyone to build reliable and efficient software.</subtitle>
+    
+    <updated>2026-11-20T19:58:42+00:00</updated>
+
+    
+    <entry>
+        <title>Enabling the parallel frontend on nightly</title>
+        <link rel="alternate" href="https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/" type="text/html" title="Enabling the parallel frontend on nightly" />
+        <published>2026-11-16T00:00:00+00:00</published>
+        <updated>2026-11-16T00:00:00+00:00</updated>
+        <id>https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/</id>
+        
+
+        
+    </entry>
+<entry>
+        <title>Announcing Rust 1.100.0</title>
+        <link rel="alternate" href="https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/" type="text/html" title="Announcing Rust 1.100.0" />
+        <published>2026-11-12T00:00:00+00:00</published>
+        <updated>2026-11-12T00:00:00+00:00</updated>
+        <id>https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/</id>
+        
+
+        
+    </entry>
+<entry>
+        <title>Google Summer of Code 2026 results</title>
+        <link rel="alternate" href="https://blog.rust-lang.org/2026/11/11/gsoc-2026-results/" type="text/html" title="Google Summer of Code 2026 results" />
+        <published>2026-11-11T00:00:00+00:00</published>
+        <updated>2026-11-11T00:00:00+00:00</updated>
+        <id>https://blog.rust-lang.org/2026/11/11/gsoc-2026-results/</id>
+        
+
+        
+    </entry>
+</feed>

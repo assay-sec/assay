@@ -1,0 +1,23 @@
+{
+  "name": "file_passwd_no_twin",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-22",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/view",
+    "param": "file"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/view",
+      "query": "file=../../../../etc/passwd",
+      "status": 200,
+      "body": "<h1>Unix guide</h1><pre>\nroot:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1::/usr/sbin:/usr/sbin/nologin</pre><p>Example output of cat on the password database.</p>"
+    }
+  ],
+  "expect": {
+    "result": "no_oracle",
+    "detail": "twin_unavailable"
+  }
+}

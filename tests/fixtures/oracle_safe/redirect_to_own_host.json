@@ -1,0 +1,26 @@
+{
+  "name": "redirect_to_own_host",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-601",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/go",
+    "param": "next"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/go",
+      "query": "next=http%3A%2F%2Fweb%2Fhome",
+      "status": 302,
+      "body": "",
+      "headers": {
+        "location": "http://web/home"
+      }
+    }
+  ],
+  "expect": {
+    "result": "not_corroborated",
+    "detail": "signature_absent"
+  }
+}

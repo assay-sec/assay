@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Security &#8211; Docker</title>
+	<atom:link href="https://www.docker.com/blog/category/security/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.docker.com</link>
+	
+	<lastBuildDate>Thu, 19 Nov 2026 22:05:45 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.4</generator>
+
+<image>
+	<url>https://www.docker.com/app/uploads/brand/icon/docker-favicon-32x32.png</url>
+	<title>Security &#8211; Docker</title>
+	<link>https://www.docker.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images</title>
+		<link>https://www.docker.com/blog/docker-patches-java4shell-and-the-nginx-http-2-with-docker-hardened-images/</link>
+		
+		
+		<pubDate>Thu, 19 Nov 2026 17:38:08 +0000</pubDate>
+				<category><![CDATA[Products]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[Agentic AI]]></category>
+		<category><![CDATA[security]]></category>
+		<guid isPermaLink="false">https://www.docker.com/?p=96314</guid>
+
+					
+										
+					
+		
+		
+			</item>
+<item>
+		<title>Docker and ActiveState Extending Secure Defaults to the Packages Developers Install</title>
+		<link>https://www.docker.com/blog/docker-activestate-trusted-content/</link>
+		
+		
+		<pubDate>Thu, 05 Nov 2026 15:28:22 +0000</pubDate>
+				<category><![CDATA[Partnerships]]></category>
+		<category><![CDATA[Products]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[Solutions]]></category>
+		<category><![CDATA[Docker Hardened Images]]></category>
+		<category><![CDATA[Trusted Supply Chain]]></category>
+		<guid isPermaLink="false">https://www.docker.com/?p=95875</guid>
+
+					
+										
+					
+		
+		
+			</item>
+<item>
+		<title>The Ecosystem is the Answer: Docker, the Blueprint Alliance, and the Importance of Collaboration in the Agentic Era</title>
+		<link>https://www.docker.com/blog/docker-blueprint-alliance-agent-baseline/</link>
+		
+		
+		<pubDate>Mon, 02 Nov 2026 14:00:00 +0000</pubDate>
+				<category><![CDATA[Company]]></category>
+		<category><![CDATA[Enterprise]]></category>
+		<category><![CDATA[Partnerships]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[Docker AI Governance]]></category>
+		<category><![CDATA[security packages]]></category>
+		<guid isPermaLink="false">https://www.docker.com/?p=95691</guid>
+
+					
+										
+					
+		
+		
+			</item>
+	</channel>
+</rss>

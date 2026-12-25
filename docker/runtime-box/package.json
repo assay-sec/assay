@@ -1,0 +1,9 @@
+{
+  "name": "assay-runtime-box-codex",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pins the Codex CLI of the runtime box; installed with npm ci from package-lock.json",
+  "dependencies": {
+    "@openai/codex": "0.163.0"
+  }
+}

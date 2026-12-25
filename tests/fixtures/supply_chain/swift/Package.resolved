@@ -1,0 +1,15 @@
+{
+  "originHash": "x",
+  "pins": [
+    {
+      "identity": "swift-nio",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-nio.git",
+      "state": {
+        "revision": "abc123",
+        "version": "2.60.0"
+      }
+    }
+  ],
+  "version": 3
+}

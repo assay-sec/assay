@@ -1,0 +1,23 @@
+{
+  "name": "xss_html_encoded_reflection",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-79",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/echo",
+    "param": "msg"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/echo",
+      "query": "msg=%3Cb%3EAB12CD34EF56%22",
+      "status": 200,
+      "body": "<p>you said &lt;b&gt;AB12CD34EF56&quot;</p>"
+    }
+  ],
+  "expect": {
+    "result": "not_corroborated",
+    "detail": "signature_absent"
+  }
+}

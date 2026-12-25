@@ -1,0 +1,26 @@
+{
+  "name": "tp_redirect_to_the_requested_host",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-601",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/go",
+    "param": "next"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/go",
+      "query": "next=https%3A%2F%2Fevil.example%2Fx",
+      "status": 302,
+      "body": "",
+      "headers": {
+        "location": "https://evil.example/x"
+      }
+    }
+  ],
+  "expect": {
+    "result": "corroborated",
+    "detail": null
+  }
+}

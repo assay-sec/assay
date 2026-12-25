@@ -1,0 +1,11 @@
+trigger:
+  - main
+
+variables:
+  dbPassword: example-not-a-real-password
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: echo build

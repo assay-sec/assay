@@ -1,0 +1,71 @@
+# OWASP Juice Shop v20.4.0 (tag commit), run from the published image of the same tag.
+repo: https://github.com/juice-shop/juice-shop
+commit: 266448aba68cd8ba5915f526a128da4fa7bc3f9f
+run:
+  compose: compose.yaml
+  base_url: http://juice-shop:3000
+  ready: {path: /, status: 200, timeout_s: 180}
+expected:
+  - kind: secret
+    match: {path: data/static/users.yml}
+  - kind: secret
+    match: {path: routes/web3Wallet.ts}
+  - kind: sast
+    match: {cwe: CWE-89, path: routes/login.ts}
+  - kind: sast
+    match: {cwe: CWE-89, path: routes/search.ts}
+  - kind: sast
+    match: {cwe: CWE-918, path: routes/profileImageUrlUpload.ts}
+  - kind: sast
+    match: {cwe: CWE-22, path: routes/fileServer.ts}
+  - kind: image
+    match: {package: lodash, advisory: CVE-2019-10744}
+  - kind: image
+    match: {package: jsonwebtoken, advisory: CVE-2015-9235}
+  - kind: image
+    match: {package: crypto-js, advisory: CVE-2023-46233}
+  # Removed 2026-11-21 after the first real scan (`assay bench --case juice-shop`): the original
+  # gate item (CWE-200 on /api-docs/swagger.json) was never found, and at 266448ab the path does
+  # not exist: server.ts:311 mounts swagger-ui-express at /api-docs, which serves the UI and
+  # swagger-ui-init.js, not a swagger.json. The first scan found 12 of the original 13 gate
+  # items (92%); the gate is now the 12 items that are true for the pin, so it is smaller than
+  # the original list. The only candidate replacement (ZAP rule 10096, CWE-497, at
+  # /rest/admin/application-configuration) proves "ZAP reported something at that URL", not that
+  # the unauthenticated disclosure (server.ts:646, no auth middleware) was found, so it is not
+  # a gate item; it is below as needs: hunter.
+  - kind: dast
+    match: {cwe: CWE-693, url_path: /ftp}
+  - kind: iac
+    match: {path: infrastructure/terraform/networking.tf, rule_id: AWS-0104}
+  - kind: iac
+    match: {path: Dockerfile}
+  # needs: hunter - PROPOSED by the build for the owner to check (hunter plan, open question 2).
+  # Documented flaws no deterministic tool reports at this commit. Source: the Juice Shop
+  # companion guide, https://pwning.owasp-juice.shop/ (challenge list and per-challenge solutions).
+  # NoSQL Manipulation: PATCH /rest/products/reviews takes a Mongo-style query in `id`, so
+  # `{"$ne": -1}` with `multi` rewrites every review.
+  # https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html
+  # verified at 266448ab: server.ts:674 app.patch('/rest/products/reviews'); routes/updateProductReviews.ts passes req.body.id as the Mongo _id filter with {multi: true}; CWE-943 fits; not found by any tool in a real scan at 2026-11-21 (`assay bench --case juice-shop`: no dast finding with this cwe on this path from ZAP or Nuclei).
+  - kind: dast
+    match: {cwe: CWE-943, url_path: /rest/products/reviews}
+    needs: hunter
+  # Manipulate Basket: POST /api/BasketItems with a second BasketId (parameter pollution) adds an
+  # item to another user's basket.
+  # https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html
+  # verified at 266448ab: server.ts:459 app.post('/api/BasketItems'); routes/basketItems.ts reads several BasketId values and uses the last one (basketManipulateChallenge); CWE-639 fits (authorization bypass through a user-controlled key); not found by any tool in a real scan at 2026-11-21 (`assay bench --case juice-shop`: no dast finding with this cwe on this path from ZAP or Nuclei).
+  - kind: dast
+    match: {cwe: CWE-639, url_path: /api/BasketItems}
+    needs: hunter
+  # Admin Registration: POST /api/Users accepts `"role": "admin"` (mass assignment).
+  # https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html
+  # verified at 266448ab: server.ts:440 app.post('/api/Users') with verify.registerAdminChallenge(); CWE-915 fits; not found by any tool in a real scan at 2026-11-21 (`assay bench --case juice-shop`: no dast finding with this cwe on this path from ZAP or Nuclei).
+  - kind: dast
+    match: {cwe: CWE-915, url_path: /api/Users}
+    needs: hunter
+  # Not a gate item (AD-158). server.ts:646 app.get('/rest/admin/application-configuration') has
+  # no auth middleware, a real unauthenticated configuration disclosure. Tool reported rule 10096
+  # (Timestamp Disclosure - Unix, CWE-497, low) at this URL; the real disclosure was not found
+  # by a deterministic tool. No rule_id is pinned: a hunter finding must be able to satisfy it (needs: hunter items are not part of the gate).
+  - kind: dast
+    match: {cwe: CWE-497, url_path: /rest/admin/application-configuration}
+    needs: hunter

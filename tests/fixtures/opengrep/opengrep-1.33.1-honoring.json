@@ -1,0 +1,267 @@
+{
+ "version": "1.33.1",
+ "results": [
+  {
+   "check_id": "home.user.assay.tools.opengrep.1.33.1.rules.opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa.generic.ci.audit.changed-semgrepignore",
+   "path": ".semgrepignore",
+   "start": {
+    "line": 1,
+    "col": 1,
+    "offset": 0
+   },
+   "end": {
+    "line": 1,
+    "col": 1,
+    "offset": 11
+   },
+   "extra": {
+    "metavars": {
+     "$1": {
+      "start": {
+       "line": 1,
+       "col": 1,
+       "offset": 0
+      },
+      "end": {
+       "line": 1,
+       "col": 11,
+       "offset": 10
+      },
+      "abstract_content": "ignored.py"
+     }
+    },
+    "message": "`ignored.py` has been added to the .semgrepignore list of ignored paths. Someone from app-sec may want to audit these changes.",
+    "metadata": {
+     "technology": [
+      "semgrep"
+     ],
+     "references": [
+      "https://semgrep.dev/docs/ignoring-files-folders-code/"
+     ],
+     "category": "best-practice"
+    },
+    "severity": "WARNING",
+    "fingerprint": "e82b007c5395489f49880b98e5de9f1de53858062d3a5578da3c6b1165eff17ee9a6696a708ebdea3c7a5c7b18dd44cbda91570a4f1ad2d8725dc1572e83f82f_0",
+    "lines": "ignored.py",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.user.assay.tools.opengrep.1.33.1.rules.opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa.python.lang.security.audit.dangerous-subprocess-use-audit",
+   "path": "app.py",
+   "start": {
+    "line": 6,
+    "col": 12,
+    "offset": 60
+   },
+   "end": {
+    "line": 6,
+    "col": 44,
+    "offset": 92
+   },
+   "extra": {
+    "metavars": {
+     "$FUNC": {
+      "start": {
+       "line": 6,
+       "col": 23,
+       "offset": 71
+      },
+      "end": {
+       "line": 6,
+       "col": 27,
+       "offset": 75
+      },
+      "abstract_content": "call"
+     }
+    },
+    "message": "Detected subprocess function 'call' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.",
+    "metadata": {
+     "owasp": [
+      "A01:2017 - Injection",
+      "A03:2021 - Injection"
+     ],
+     "cwe": [
+      "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+     ],
+     "asvs": {
+      "control_id": "5.3.8 OS Command Injection",
+      "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x13-V5-Validation-Sanitization-Encoding.md#v53-output-encoding-and-injection-prevention-requirements",
+      "section": "V5: Validation, Sanitization and Encoding Verification Requirements",
+      "version": "4"
+     },
+     "references": [
+      "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+      "https://docs.python.org/3/library/subprocess.html",
+      "https://docs.python.org/3/library/shlex.html",
+      "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "confidence": "LOW",
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "audit"
+     ],
+     "likelihood": "LOW",
+     "impact": "HIGH"
+    },
+    "severity": "ERROR",
+    "fingerprint": "c8989758f80124717ed12742e0b20a4d5169cee13f3a03a55dc681bed7c7457f78b32f4c8f07833d597cb142b10636d590cdb4a8575a38945980b721fc297e9d_0",
+    "lines": "    return subprocess.call(cmd, shell=True)",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.user.assay.tools.opengrep.1.33.1.rules.opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa.python.lang.security.audit.subprocess-shell-true",
+   "path": "app.py",
+   "start": {
+    "line": 6,
+    "col": 39,
+    "offset": 87
+   },
+   "end": {
+    "line": 6,
+    "col": 43,
+    "offset": 91
+   },
+   "extra": {
+    "metavars": {
+     "$FUNC": {
+      "start": {
+       "line": 6,
+       "col": 23,
+       "offset": 71
+      },
+      "end": {
+       "line": 6,
+       "col": 27,
+       "offset": 75
+      },
+      "abstract_content": "call"
+     },
+     "$TRUE": {
+      "start": {
+       "line": 6,
+       "col": 39,
+       "offset": 87
+      },
+      "end": {
+       "line": 6,
+       "col": 43,
+       "offset": 91
+      },
+      "abstract_content": "True"
+     }
+    },
+    "message": "Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.",
+    "fix": "False",
+    "metadata": {
+     "source-rule-url": "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+     "owasp": [
+      "A01:2017 - Injection",
+      "A03:2021 - Injection"
+     ],
+     "cwe": [
+      "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+     ],
+     "references": [
+      "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+      "https://docs.python.org/3/library/subprocess.html"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "secure default"
+     ],
+     "likelihood": "HIGH",
+     "impact": "LOW",
+     "confidence": "MEDIUM"
+    },
+    "severity": "ERROR",
+    "fingerprint": "3f101435c50c6c9b5e4e56542ef7df66b1291e258e80b32bfbe653950ff459e3e8ecb14d3ffc1795bda9e8f57d8e7622362c72e908c27452c4a762ed56c04288_0",
+    "lines": "    return subprocess.call(cmd, shell=True)",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.user.assay.tools.opengrep.1.33.1.rules.opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa.python.lang.security.insecure-hash-algorithm-md5",
+   "path": "app.py",
+   "start": {
+    "line": 10,
+    "col": 12,
+    "offset": 124
+   },
+   "end": {
+    "line": 10,
+    "col": 29,
+    "offset": 141
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+    "metadata": {
+     "source-rule-url": "https://github.com/PyCQA/bandit/blob/d5f8fa0d89d7b11442fc6ec80ca42953974354c8/bandit/blacklists/calls.py#L59",
+     "cwe": [
+      "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+     ],
+     "owasp": [
+      "A03:2017 - Sensitive Data Exposure",
+      "A02:2021 - Cryptographic Failures"
+     ],
+     "bandit-code": "B303",
+     "asvs": {
+      "control_id": "6.2.2 Insecure Custom Algorithm",
+      "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x14-V6-Cryptography.md#v62-algorithms",
+      "section": "V6 Stored Cryptography Verification Requirements",
+      "version": "4"
+     },
+     "references": [
+      "https://www.schneier.com/blog/archives/2012/10/when_will_we_se.html",
+      "https://www.trendmicro.com/vinfo/us/security/news/vulnerabilities-and-exploits/sha-1-collision-signals-the-end-of-the-algorithm-s-viability",
+      "http://2012.sharcs.org/slides/stevens.pdf",
+      "https://pycryptodome.readthedocs.io/en/latest/src/hash/sha3_256.html"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "likelihood": "LOW",
+     "impact": "MEDIUM",
+     "confidence": "MEDIUM"
+    },
+    "severity": "WARNING",
+    "fingerprint": "1d70688a565ba8f360b0d97c11625df28741057922d50b52c16f875c7e313e7d1a4053c42d1891e3fb156244f0e83d28e76916e3b46973b3034e83fa1410f78e_0",
+    "lines": "    return hashlib.md5(data).hexdigest()",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   ".semgrepignore",
+   "app.py"
+  ]
+ },
+ "interfile_languages_used": [],
+ "skipped_rules": []
+}

@@ -1,0 +1,188 @@
+{
+  "errors": [
+    {
+      "code": 3,
+      "level": "warn",
+      "message": "Syntax error at line bad.py:1:\n `def (:\n eval(x` was unexpected",
+      "path": "bad.py",
+      "spans": [
+        {
+          "end": {
+            "col": 8,
+            "line": 2,
+            "offset": 14
+          },
+          "file": "bad.py",
+          "start": {
+            "col": 1,
+            "line": 1,
+            "offset": 0
+          }
+        }
+      ],
+      "type": [
+        "PartialParsing",
+        [
+          {
+            "end": {
+              "col": 8,
+              "line": 2,
+              "offset": 14
+            },
+            "path": "bad.py",
+            "start": {
+              "col": 1,
+              "line": 1,
+              "offset": 0
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "interfile_languages_used": [],
+  "paths": {
+    "scanned": [
+      "bad.py",
+      "src/a.py",
+      "tests/a.py",
+      "vendor/a.py"
+    ],
+    "skipped": [
+      {
+        "path": "bad.py",
+        "reason": "analysis_failed_parser_or_internal_error"
+      },
+      {
+        "path": "big.py",
+        "reason": "exceeded_size_limit"
+      }
+    ]
+  },
+  "profiling_results": null,
+  "results": [
+    {
+      "check_id": "Users.developer..assay.tools.opengrep.1.33.1.rules.opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa.python.lang.security.audit.eval-detected",
+      "end": {
+        "col": 22,
+        "line": 2,
+        "offset": 31
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "is_ignored": false,
+        "message": "eval() is called with a value that is not a constant.",
+        "metadata": {
+          "category": "security",
+          "confidence": "LOW",
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "impact": "HIGH",
+          "likelihood": "LOW",
+          "owasp": [
+            "A03:2021 - Injection"
+          ],
+          "subcategory": [
+            "audit"
+          ],
+          "technology": [
+            "python"
+          ]
+        },
+        "metavars": {},
+        "severity": "WARNING",
+        "validation_state": "NO_VALIDATOR"
+      },
+      "path": "src/a.py",
+      "start": {
+        "col": 1,
+        "line": 2,
+        "offset": 10
+      }
+    },
+    {
+      "check_id": "Users.developer..assay.tools.opengrep.1.33.1.rules.opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa.python.lang.security.audit.eval-detected",
+      "end": {
+        "col": 22,
+        "line": 2,
+        "offset": 31
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "is_ignored": false,
+        "message": "eval() is called with a value that is not a constant.",
+        "metadata": {
+          "category": "security",
+          "confidence": "LOW",
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "impact": "HIGH",
+          "likelihood": "LOW",
+          "owasp": [
+            "A03:2021 - Injection"
+          ],
+          "subcategory": [
+            "audit"
+          ],
+          "technology": [
+            "python"
+          ]
+        },
+        "metavars": {},
+        "severity": "WARNING",
+        "validation_state": "NO_VALIDATOR"
+      },
+      "path": "tests/a.py",
+      "start": {
+        "col": 1,
+        "line": 2,
+        "offset": 10
+      }
+    },
+    {
+      "check_id": "Users.developer..assay.tools.opengrep.1.33.1.rules.opengrep-rules-f1d2b562b414783763fd02a6ed2736eaed622efa.python.lang.security.audit.eval-detected",
+      "end": {
+        "col": 22,
+        "line": 2,
+        "offset": 31
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "is_ignored": false,
+        "message": "eval() is called with a value that is not a constant.",
+        "metadata": {
+          "category": "security",
+          "confidence": "LOW",
+          "cwe": [
+            "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+          ],
+          "impact": "HIGH",
+          "likelihood": "LOW",
+          "owasp": [
+            "A03:2021 - Injection"
+          ],
+          "subcategory": [
+            "audit"
+          ],
+          "technology": [
+            "python"
+          ]
+        },
+        "metavars": {},
+        "severity": "WARNING",
+        "validation_state": "NO_VALIDATOR"
+      },
+      "path": "vendor/a.py",
+      "start": {
+        "col": 1,
+        "line": 2,
+        "offset": 10
+      }
+    }
+  ],
+  "skipped_rules": [],
+  "time": {},
+  "version": "1.33.1"
+}

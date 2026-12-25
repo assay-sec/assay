@@ -1,0 +1,61 @@
+# OWASP crAPI v1.1.6. Only the identity service has a 1.1.6 image on Docker Hub; the other
+# services are pinned by digest of `latest` (2025-09-22), the build the v1.1.6 release was cut from.
+repo: https://github.com/OWASP/crAPI
+commit: 700f03d12a392d9e408260b4beae72ed02a4a1a4
+run:
+  compose: compose.yaml
+  base_url: http://crapi-web:80
+  ready: {path: /, status: 200, timeout_s: 420}
+expected:
+  - kind: sca
+    match: {package: langchain-core, advisory: CVE-2025-68664}
+  - kind: sca
+    match: {package: form-data, advisory: CVE-2025-7783}
+  - kind: secret
+    match: {path: services/web/certs/server.key}
+  - kind: sast
+    match: {cwe: CWE-89, path: services/workshop/crapi/shop/views.py}
+  - kind: sast
+    match: {cwe: CWE-287, path: services/workshop/utils/jwt.py}
+  - kind: sast
+    match: {cwe: CWE-295, path: services/workshop/utils/jwt.py}
+  - kind: image
+    match: {package: "org.apache.logging.log4j:log4j-core", advisory: CVE-2021-44228}
+  - kind: image
+    match: {package: Django, advisory: CVE-2025-64459}
+  - kind: dast
+    match: {cwe: CWE-1021, url_path: /}
+  # Removed 2026-11-21 after the first real scan (`assay bench --case crapi`): the original gate
+  # item (CWE-497 on /robots.txt) was never found. At 700f03d1 services/web/public/robots.txt
+  # exists and Nuclei reports it (robots-txt, info) but with no CWE. The first scan found 10 of
+  # the original 11 gate items (91%); the gate is now the 10 items that are true for the pin, so
+  # it is smaller than the original list. The only candidate replacement (ZAP rule 10036,
+  # CWE-497, on `/`) is a server version banner, not a crAPI weakness, so it is not a gate item;
+  # it is below as needs: hunter.
+  - kind: iac
+    match: {path: deploy/k8s/base/gateway-service/deployment.yaml, rule_id: KSV-0014}
+  # needs: hunter - PROPOSED by the build for the owner to check (hunter plan, open question 2).
+  # Documented flaws no deterministic tool reports at this commit. Source: the crAPI challenge
+  # list, https://github.com/OWASP/crAPI/blob/develop/docs/challenges.md (and challengeSolutions.md
+  # next to it). Endpoint paths are from those docs; confirm them at the pin.
+  # SSRF: POST /workshop/api/merchant/contact_mechanic fetches the `mechanic_api` URL.
+  # verified at 700f03d1: route services/workshop/crapi/urls.py api/merchant/ + merchant/urls.py contact_mechanic$ -> ContactMechanicView, which requests.get()s the body's mechanic_api; CWE-918 fits; not found by any tool in a real scan at 2026-11-21 (`assay bench --case crapi`: no dast finding with this cwe on this path from ZAP or Nuclei).
+  - kind: dast
+    match: {cwe: CWE-918, url_path: /workshop/api/merchant/contact_mechanic}
+    needs: hunter
+  # OTP brute force: POST /identity/api/auth/v2/check-otp has no rate limit or attempt limit.
+  # verified at 700f03d1: CHANGED from v3 to v2. AuthController @PostMapping("/v2/check-otp") -> OtpServiceImpl.validateOtp only increments the counter and never invalidates; v3/check-otp is the secure variant (locks after 10 tries), so it is not a flaw. CWE-307 fits; not found by any tool in a real scan at 2026-11-21 (`assay bench --case crapi`: no dast finding with this cwe on this path from ZAP or Nuclei).
+  - kind: dast
+    match: {cwe: CWE-307, url_path: /identity/api/auth/v2/check-otp}
+    needs: hunter
+  # Excessive data exposure: the recent community posts carry other users' email and vehicle id.
+  # verified at 700f03d1: services/community/api/router/routes.go registers GET /community/api/v2/community/posts/recent; models/post.go embeds Author whose JSON has email and vehicleid; CWE-200 fits; not found by any tool in a real scan at 2026-11-21 (`assay bench --case crapi`: no dast finding with this cwe on this path from ZAP or Nuclei).
+  - kind: dast
+    match: {cwe: CWE-200, url_path: /community/api/v2/community/posts/recent}
+    needs: hunter
+  # Not a gate item (AD-158). Tool reported rule 10036 (Server Leaks Version Information,
+  # CWE-497) at `/`, a header banner; the real disclosure of the original item (robots.txt) was
+  # not found by a deterministic tool with a CWE. No rule_id is pinned: a hunter finding must be able to satisfy it (needs: hunter items are not part of the gate).
+  - kind: dast
+    match: {cwe: CWE-497, url_path: /}
+    needs: hunter

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/nginx/nginx/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/nginx/nginx/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/nginx/nginx/releases.atom"/>
+  <title>Release notes from nginx</title>
+  <updated>2026-11-18T15:24:22Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/37912398/release-1.31.9</id>
+    <updated>2026-11-18T15:54:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/nginx/nginx/releases/tag/release-1.31.9"/>
+    <title>release-1.31.9</title>
+    
+    
+    
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/37912398/release-1.30.7</id>
+    <updated>2026-11-18T15:56:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/nginx/nginx/releases/tag/release-1.30.7"/>
+    <title>release-1.30.7</title>
+    
+    
+    
+  </entry>
+<entry>
+    <id>tag:github.com,2008:Repository/37912398/release-1.31.8</id>
+    <updated>2026-10-21T15:27:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/nginx/nginx/releases/tag/release-1.31.8"/>
+    <title>release-1.31.8</title>
+    
+    
+    
+  </entry>
+</feed>

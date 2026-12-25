@@ -1,0 +1,64 @@
+name: assay post-comment
+description: Posts or updates the Assay pull request comment and its inline comments with the workflow GITHUB_TOKEN. It never runs the Assay image or any code of the pull request.
+author: Assay Sec - by WRF
+
+inputs:
+  comment-file:
+    description: Path of the comment markdown written by the assay action (the `comment` output). Relative to the workspace, or absolute inside it.
+    required: false
+    default: ""
+  review-file:
+    description: Path of the inline comments (review.json, the `review` output). Relative to the workspace, or absolute inside it.
+    required: false
+    default: ""
+  github-token:
+    description: Token for the GitHub API. The workflow token needs pull-requests write. Passed to the one step that posts, only through the environment.
+    required: false
+    default: ${{ github.token }}
+  pr-number:
+    description: Number of the pull request.
+    required: false
+    default: ${{ github.event.pull_request.number }}
+  commit-id:
+    description: Head commit of the pull request, used for inline comments when review.json has no commit_id.
+    required: false
+    default: ${{ github.event.pull_request.head.sha }}
+  head-repo:
+    description: Full name of the repository the pull request comes from. A value other than this repository skips posting (a fork token is read-only).
+    required: false
+    default: ${{ github.event.pull_request.head.repo.full_name }}
+  bot-login:
+    description: Login of the account that owns the comments to update. UNCONFIRMED default; set it if the comments are created under another login.
+    required: false
+    default: github-actions[bot]
+  id:
+    description: Marker id of the summary comment (the `id` of the comment config), used only for the failure note.
+    required: false
+    default: assay
+  exit-code:
+    description: The `exit-code` output of the assay action. With 2, and no comment file, a short note that the comment could not be built is posted (it replaces an earlier comment).
+    required: false
+    default: ""
+  comment-exit-code:
+    description: The `comment-exit-code` output of the assay action. With 2, and no comment file, a short note that the comment could not be built is posted (it replaces an earlier comment).
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Post the comment
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        ASSAY_COMMENT_FILE: ${{ inputs.comment-file }}
+        ASSAY_REVIEW_FILE: ${{ inputs.review-file }}
+        ASSAY_PR_NUMBER: ${{ inputs.pr-number }}
+        ASSAY_COMMIT_ID: ${{ inputs.commit-id }}
+        ASSAY_HEAD_REPO: ${{ inputs.head-repo }}
+        ASSAY_BOT_LOGIN: ${{ inputs.bot-login }}
+        ASSAY_MARKER_ID: ${{ inputs.id }}
+        ASSAY_SCAN_EXIT: ${{ inputs.exit-code }}
+        ASSAY_COMMENT_EXIT: ${{ inputs.comment-exit-code }}
+        ASSAY_ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ASSAY_ACTION_PATH/post.sh"

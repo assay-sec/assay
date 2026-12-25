@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# downloaded tools (CodeQL etc.) and benchmark checkouts
+.tools/
+.checkouts/
+
+# scan outputs
+/findings.json
+/findings.run/
+/*.sarif
+/out/
+/bench-out/
+bench.json
+
+# the built documentation site (mkdocs build)
+/site/
+
+# agent worktrees, local specs and scratch
+.specs/
+**/.claude/
+schedule.log
+src/assay/_build.json

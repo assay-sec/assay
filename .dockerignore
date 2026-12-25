@@ -1,0 +1,24 @@
+# Agent and scanner working folders
+**/.claude/
+/.assay/
+/.specs/
+/assay.yaml
+/assay.compose.yml
+
+.git
+.venv
+.tools
+.checkouts
+.specs
+.claude
+.pytest_cache
+.ruff_cache
+**/__pycache__
+tests
+out
+findings.json
+findings.run
+examples/
+benchmark/
+docs/
+schedule.log

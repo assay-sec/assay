@@ -1,0 +1,3 @@
+ WARN zizmor::registry::input: failed to validate file://./.github/workflows/schema.yml as workflow: input does not match expected validation schema
+ WARN zizmor::registry::input: failed to parse input: did not find expected ',' or ']' at line 2 column 5, while parsing a flow sequence at line 1 column 5
+ WARN zizmor::registry::input: failed to parse input: did not find expected node content at line 5 column 1, while parsing a flow node

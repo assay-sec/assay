@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- assay test fixture: real MITRE data, trimmed. Source: https://capec.mitre.org/data/xml/capec_latest.xml (the Attack_Patterns that CWE-400, CWE-89 and CWE-79 list: attributes and Taxonomy_Mappings only) . Downloaded 2026-12-10. -->
+<Attack_Pattern_Catalog xmlns="http://capec.mitre.org/capec-3">
+   <Attack_Patterns>
+      <Attack_Pattern ID="7" Name="Blind SQL Injection" Abstraction="Detailed" Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>Blind SQL Injection</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="63" Name="Cross-Site Scripting (XSS)" Abstraction="Standard" Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="WASC">
+               <Entry_ID>08</Entry_ID>
+               <Entry_Name>Cross-Site Scripting</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>Cross Site Scripting (XSS)</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="66" Name="SQL Injection" Abstraction="Standard" Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="WASC">
+               <Entry_ID>19</Entry_ID>
+               <Entry_Name>SQL Injection</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>SQL Injection</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="85" Name="AJAX Footprinting" Abstraction="Detailed" Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="108" Name="Command Line Execution through SQL Injection"
+                      Abstraction="Detailed"
+                      Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="109" Name="Object Relational Mapping Injection" Abstraction="Detailed"
+                      Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="110" Name="SQL Injection through SOAP Parameter Tampering"
+                      Abstraction="Detailed"
+                      Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="147" Name="XML Ping of the Death" Abstraction="Detailed" Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="209" Name="XSS Using MIME Type Mismatch" Abstraction="Detailed"
+                      Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="227" Name="Sustained Client Engagement" Abstraction="Meta" Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1499</Entry_ID>
+               <Entry_Name>Endpoint Denial of Service</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="WASC">
+               <Entry_ID>10</Entry_ID>
+               <Entry_Name>Denial of Service</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="470" Name="Expanding Control over the Operating System from the Database"
+                      Abstraction="Detailed"
+                      Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="492" Name="Regular Expression Exponential Blowup" Abstraction="Standard"
+                      Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>Regular expression Denial of Service - ReDoS</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="588" Name="DOM-Based XSS" Abstraction="Detailed" Status="Stable">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>Reflected DOM Injection</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="591" Name="Reflected XSS" Abstraction="Detailed" Status="Stable">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="592" Name="Stored XSS" Abstraction="Detailed" Status="Stable">
+         
+      </Attack_Pattern>
+   </Attack_Patterns>
+</Attack_Pattern_Catalog>

@@ -1,0 +1,55 @@
+# Copy into bitbucket-pipelines.yml. Where the result shows:
+#   - pull request, "Reports" side panel and annotations on the changed lines (Code Insights)
+#   - step "Assay", Artifacts tab: report.html, report.txt, findings.json (kept 14 days)
+# Bitbucket Cloud has no upload for SARIF; Code Insights is its place for security results.
+#
+# Two steps on purpose: `Assay` writes the result, `Assay gate` posts it and fails the pipeline.
+definitions:
+  steps:
+    - step: &assay
+        name: Assay
+        image: ghcr.io/assay-sec/assay:0.1.0
+        clone:
+          depth: full # the scan compares with the commit of the destination branch
+        script:
+          - git config --global --add safe.directory "$BITBUCKET_CLONE_DIR"
+          - rm -rf assay-report && mkdir assay-report
+          # set only in a pull request pipeline; on a branch every problem counts
+          - base="${BITBUCKET_PR_DESTINATION_COMMIT:-}"
+          - code=0
+          - >
+            assay scan "$BITBUCKET_CLONE_DIR" --static-only --fail-on high
+            ${base:+--baseline-ref "$base"}
+            --out assay-report/findings.json --sarif assay-report/findings.sarif
+            --report html,txt,bitbucket,bitbucket-annotations || code=$?
+          - echo "$code" > assay-report/exit-code
+          # 0 passed, 1 gate failed, 3 a tool could not run: there is a result
+          - case "$code" in 0|1|3) ;; *) exit "$code" ;; esac
+        artifacts:
+          - assay-report/**
+    - step: &assay-gate
+        name: Assay gate
+        image: atlassian/default-image:4
+        clone:
+          enabled: false
+        script:
+          # Pipelines runs a proxy that signs these requests (plain http, by design of Bitbucket);
+          # no token is needed.
+          - api="http://api.bitbucket.org/2.0/repositories/$BITBUCKET_WORKSPACE/$BITBUCKET_REPO_SLUG/commit/$BITBUCKET_COMMIT/reports/assay"
+          - send() { curl -sS --fail-with-body --proxy http://localhost:29418 -H "Content-Type:application/json" "$@"; }
+          # the old report goes first, with the annotations a new run no longer has
+          - send -X DELETE "$api" > /dev/null || true
+          - send -X PUT "$api" --data-binary @assay-report/bitbucket-report.json
+          - if [ "$(cat assay-report/bitbucket-annotations.json)" != "[]" ]; then send -X POST "$api/annotations" --data-binary @assay-report/bitbucket-annotations.json; fi
+          - cat assay-report/report.txt
+          - exit "$(cat assay-report/exit-code)"
+
+pipelines:
+  pull-requests:
+    "**":
+      - step: *assay
+      - step: *assay-gate
+  branches:
+    main:
+      - step: *assay
+      - step: *assay-gate

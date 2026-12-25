@@ -1,0 +1,15 @@
+# RailsGoat at the pinned commit, built from the commit's own recipe (see Dockerfile here: the
+# commit's Dockerfile pins linux/amd64, which does not run under emulation on arm64 hosts).
+# Rails in development answers 403 to any Host other than localhost, so the command first lifts
+# that host check, then prepares the database and starts the server on the compose network.
+services:
+  railsgoat:
+    build: .
+    command:
+      - bash
+      - -c
+      - >-
+        echo 'Rails.application.config.hosts.clear' > config/initializers/zz_benchmark_hosts.rb &&
+        (bundle exec rake db:setup || true) &&
+        rm -f tmp/pids/server.pid &&
+        bundle exec rails s -p 3000 -b 0.0.0.0

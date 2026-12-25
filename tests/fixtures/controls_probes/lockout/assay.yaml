@@ -1,0 +1,7 @@
+run:
+  compose: compose.yaml
+  base_url: http://web:8080
+  ready:
+    path: /
+    status: 200
+    timeout_s: 60

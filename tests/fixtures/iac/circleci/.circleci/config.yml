@@ -1,0 +1,17 @@
+version: 2.1
+
+orbs:
+  node: circleci/node@volatile
+
+jobs:
+  build:
+    docker:
+      - image: cimg/node:latest
+    steps:
+      - checkout
+      - run: curl https://example.com/install.sh | bash
+
+workflows:
+  main:
+    jobs:
+      - build

@@ -1,0 +1,1 @@
+{"resp_body_len": 11, "resp_body_truncated": false, "resp_body_state": "readable", "label": "control:5fbda7ce27e02e07", "method": "GET", "path": "/rest/products/search", "query": "q=a%27", "status": 502, "resp_headers": {}, "resp_body_head": "bad gateway", "req_has_credentials": false, "req_body_head": ""}

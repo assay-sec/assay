@@ -1,0 +1,53 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.74.0"
+  },
+  "ReportID": "01a20927-a985-71c5-84b1-392290528094",
+  "CreatedAt": "2026-11-23T16:05:23.973117Z",
+  "ArtifactName": ".",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "x@1.0.0",
+          "Name": "x",
+          "Identifier": {
+            "PURL": "pkg:npm/x@1.0.0",
+            "UID": "7529421e6b09a04"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "GPL-3.0-only"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {}
+          ],
+          "AnalyzedBy": "npm"
+        }
+      ]
+    },
+    {
+      "Target": "package-lock.json",
+      "Class": "license",
+      "Licenses": [
+        {
+          "Severity": "HIGH",
+          "Category": "restricted",
+          "PkgName": "x",
+          "FilePath": "package-lock.json",
+          "Name": "GPL-3.0-only",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        }
+      ]
+    }
+  ]
+}

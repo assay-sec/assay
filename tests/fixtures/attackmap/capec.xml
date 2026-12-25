@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- assay test fixture: Attack_Pattern entries of the MITRE CAPEC list, trimmed to the attributes and Taxonomy_Mappings. CAPEC-66 and CAPEC-63 carry an ATTACK mapping (T1190, T1059.007) added by hand: the published list has none for them. -->
+<Attack_Pattern_Catalog xmlns="http://capec.mitre.org/capec-3"
+                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                        xmlns:capec="http://capec.mitre.org/capec-3"
+                        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+                        Name="CAPEC"
+                        Version="3.9"
+                        Date="2023-01-24"
+                        xsi:schemaLocation="http://capec.mitre.org/capec-3 http://capec.mitre.org/data/xsd/ap_schema_v3.5.xsd">
+   <Attack_Patterns>
+      <Attack_Pattern ID="66" Name="SQL Injection" Abstraction="Standard" Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="WASC">
+               <Entry_ID>19</Entry_ID>
+               <Entry_Name>SQL Injection</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>SQL Injection</Entry_Name>
+            </Taxonomy_Mapping>
+         <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1190</Entry_ID>
+               <Entry_Name>fixture</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="63" Name="Cross-Site Scripting (XSS)" Abstraction="Standard" Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="WASC">
+               <Entry_ID>08</Entry_ID>
+               <Entry_Name>Cross-Site Scripting</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>Cross Site Scripting (XSS)</Entry_Name>
+            </Taxonomy_Mapping>
+         <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1059.007</Entry_ID>
+               <Entry_Name>fixture</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="13" Name="Subverting Environment Variable Values" Abstraction="Detailed"
+                      Status="Stable">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1562.003</Entry_ID>
+               <Entry_Name>Impair Defenses:Impair Command History Logging</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1574.006</Entry_ID>
+               <Entry_Name>Hijack Execution Flow:Dynamic Linker Hijacking</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1574.007</Entry_ID>
+               <Entry_Name>Hijack Execution Flow:Path Interception by PATH Environment Variable</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="108" Name="Command Line Execution through SQL Injection"
+                      Abstraction="Detailed"
+                      Status="Draft">
+         
+      </Attack_Pattern>
+      <Attack_Pattern ID="7" Name="Blind SQL Injection" Abstraction="Detailed" Status="Draft">
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>Blind SQL Injection</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+      </Attack_Pattern>
+      <Attack_Pattern ID="209" Name="XSS Using MIME Type Mismatch" Abstraction="Detailed"
+                      Status="Draft">
+         
+      </Attack_Pattern>
+   </Attack_Patterns>
+</Attack_Pattern_Catalog>

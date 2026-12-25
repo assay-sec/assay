@@ -1,0 +1,26 @@
+{
+  "name": "redirect_status_200_with_location",
+  "nonce": "AB12CD34EF56",
+  "cwe": "CWE-601",
+  "location": {
+    "method": "GET",
+    "url": "http://web:80/go",
+    "param": "next"
+  },
+  "exchanges": [
+    {
+      "method": "GET",
+      "path": "/go",
+      "query": "next=http%3A%2F%2Fevil.example",
+      "status": 200,
+      "body": "",
+      "headers": {
+        "location": "http://evil.example"
+      }
+    }
+  ],
+  "expect": {
+    "result": "not_corroborated",
+    "detail": "signature_absent"
+  }
+}

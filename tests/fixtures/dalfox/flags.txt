@@ -1,0 +1,33 @@
+dalfox v3.3.0, flags of `dalfox scan` used or refused by Assay.
+SOURCE: read from the pinned tag's src/cmd/scan/args.rs (clap definitions), 2026-11-29, plus the
+official CLI reference https://dalfox.hahwul.com/reference/cli/ . NOT the output of `dalfox
+scan --help`: the pinned binary is a Linux executable and this host (macOS) cannot run it, and
+Docker is unusable here. Re-record help.txt from a real run when a Docker host exists.
+
+used (all present in args.rs):
+  -i, --input-type <auto|url|file|pipe|raw-http|har|openapi|postman>   (url, raw-http used)
+  -f, --format <plain|json|jsonl|markdown|sarif|toml>                  (json used)
+  -S, --silence
+      --no-color
+  -p, --param <name[:location]>                                        (name:query used)
+      --skip-mining
+      --skip-waf-probe
+      --skip-ast-analysis
+      --timeout <secs>            default 10
+      --scan-timeout <secs>       default 0
+      --workers <n>               default 50
+      --delay <ms>                default 0
+      --retries <n>               default 0
+
+refused (all present in args.rs; each is more surface or leaves the internal network):
+  -b/--blind  --blind-oob --blind-oob-secret --blind-oob-wait --custom-blind-xss-payload
+  --remote-payloads --remote-wordlists --proxy --custom-payload --only-custom-payload
+  -W/--mining-dict-word --analyze-external-js --sxss --sxss-url -d/--data -X/--method
+  -H/--headers --cookies --cookie-from-raw -F/--follow-redirects --include-all
+  --include-request --include-response --deep-scan
+  (--config is a global option of dalfox, not in scan's args.rs; refused all the same)
+
+exit codes (src/cmd/scan/mod.rs ScanOutcome): 0 clean, 1 findings, 2 error
+session: `-i raw-http <file>` forwards the file's headers (src/target_parser/mod.rs
+parse_raw_http_request); an origin-form request line hints http, so Assay writes an https target
+in absolute form.

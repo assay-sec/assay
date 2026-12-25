@@ -1,0 +1,146 @@
+{
+ "type": "bundle",
+ "id": "bundle--fixture",
+ "spec_version": "2.0",
+ "objects": [
+  {
+   "type": "malware",
+   "id": "malware--007b44b6-e4c5-480b-b5b9-56f2081b1b7b",
+   "name": "HDoor"
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32",
+   "name": "Path Interception by PATH Environment Variable",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "url": "https://attack.mitre.org/techniques/T1574/007",
+     "external_id": "T1574.007"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "stealth"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "revoked": false,
+   "x_mitre_deprecated": false
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d",
+   "name": "JavaScript",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "url": "https://attack.mitre.org/techniques/T1059/007",
+     "external_id": "T1059.007"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "revoked": false,
+   "x_mitre_deprecated": false
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c",
+   "name": "Exploit Public-Facing Application",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "url": "https://attack.mitre.org/techniques/T1190",
+     "external_id": "T1190"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "initial-access"
+    }
+   ],
+   "revoked": false,
+   "x_mitre_deprecated": false
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--633a100c-b2c9-41bf-9be5-905c1b16c825",
+   "name": "Dynamic Linker Hijacking",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "url": "https://attack.mitre.org/techniques/T1574/006",
+     "external_id": "T1574.006"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "stealth"
+    },
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "execution"
+    }
+   ],
+   "revoked": false,
+   "x_mitre_deprecated": false
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--8f504411-cb96-4dac-a537-8d2bb7679c59",
+   "name": "Impair Command History Logging",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "url": "https://attack.mitre.org/techniques/T1562/003",
+     "external_id": "T1562.003"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "stealth"
+    }
+   ],
+   "revoked": true,
+   "x_mitre_deprecated": false
+  },
+  {
+   "type": "attack-pattern",
+   "id": "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a",
+   "name": "Obfuscated Files or Information",
+   "external_references": [
+    {
+     "source_name": "mitre-attack",
+     "url": "https://attack.mitre.org/techniques/T1027",
+     "external_id": "T1027"
+    }
+   ],
+   "kill_chain_phases": [
+    {
+     "kill_chain_name": "mitre-attack",
+     "phase_name": "stealth"
+    }
+   ],
+   "revoked": false,
+   "x_mitre_deprecated": false
+  },
+  {
+   "type": "x-mitre-tactic",
+   "id": "x-mitre-tactic--4ca45d45-df4d-4613-8980-bac22d278fa5",
+   "name": "Execution",
+   "x_mitre_shortname": "execution"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+id,level,description
+V6.3.1,1,controls against credential stuffing and password brute force
+V6.2.1,1,user set passwords have a minimum length of 8
+V11.4.2,2,passwords stored with a computationally intensive key derivation function
+V3.3.1,1,cookies have the Secure attribute
+V3.3.2,2,cookie SameSite attribute set by purpose
+V3.3.4,2,cookies not meant for scripts have HttpOnly
+V3.4.2,1,CORS allowed origin is a fixed value or checked against an allowlist
+V12.3.2,2,TLS clients validate certificates before communicating
+V9.1.1,1,self-contained tokens validated by signature or MAC
+V9.1.2,1,only allowlisted algorithms create and verify tokens
+V9.2.1,1,token accepted only inside its validity time span
+V3.4.1,1,Strict-Transport-Security header on all responses
+V7.4.1,1,session termination disallows further use of the session
+V13.4.1,1,no source control metadata folders reachable
+V8.2.2,1,data-specific access is restricted to consumers with explicit permissions to specific data items (idor and bola)

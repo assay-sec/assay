@@ -1,0 +1,6 @@
+# sqlmap 1.10.11 from PyPI, no dependencies. The two hashes are the wheel and the sdist
+# published at https://pypi.org/pypi/sqlmap/1.10.11/json (2026-10-30); `uv pip install --require-hashes`
+# refuses anything else. GPL-2.0: Assay runs it only as a separate program in a container.
+sqlmap==1.10.11 \
+    --hash=sha256:223a0dda06eadb8eb8a06d2e9ef90281919fdc2203d9cf5979da3311d6af440a \
+    --hash=sha256:b9f4f09a7c7fc044c359b8df2c4c12c565ec87049b7c07d3a176a67928df287f

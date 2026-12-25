@@ -1,0 +1,30 @@
+# Copy to .github/workflows/assay.yml and replace <commit-sha> with the commit of the release. A tag
+# can be moved to other code, so Assay reports an action named by a tag.
+name: assay
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write # only for the comment
+  # security-events: write # only for upload-sarif
+jobs:
+  assay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0 # the scan compares with the commit the pull request started from
+          persist-credentials: false
+      - uses: assay-sec/assay@<commit-sha> # v0.1.0
+        id: assay
+        with:
+          comment-file: assay-comment.md
+          upload-report: "true" # report.html, .txt and .json in the Artifacts of the run
+          # upload-sarif: "true" # Security tab: public repositories, or GitHub Code Security
+          # dast: "true" # also start the app and test it; needs a `run` recipe in assay.yaml
+      - uses: assay-sec/assay/post-comment@<commit-sha> # v0.1.0
+        if: always()
+        with:
+          comment-file: ${{ steps.assay.outputs.comment }}
+          exit-code: ${{ steps.assay.outputs.exit-code }}
+          comment-exit-code: ${{ steps.assay.outputs.comment-exit-code }}

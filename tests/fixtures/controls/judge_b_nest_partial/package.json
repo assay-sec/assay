@@ -1,0 +1,1 @@
+{"name":"b","dependencies":{"@nestjs/core":"^10.0.0","@nestjs/throttler":"^5.1.0"}}

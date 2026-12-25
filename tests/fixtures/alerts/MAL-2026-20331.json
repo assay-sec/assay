@@ -1,0 +1,7 @@
+{
+ "id": "MAL-2026-20331",
+ "modified": "2026-11-22T18:15:05.009076432Z",
+ "published": "2026-11-22T18:00:00Z",
+ "summary": "Malicious code in requests-toolbelt-x (PyPI)",
+ "affected": [{"package": {"ecosystem": "PyPI", "name": "requests-toolbelt-x"}, "versions": ["1.0.0"]}]
+}

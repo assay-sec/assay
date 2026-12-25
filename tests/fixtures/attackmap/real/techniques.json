@@ -1,0 +1,9 @@
+{
+ "T1499": {
+  "deprecated": false,
+  "name": "Endpoint Denial of Service",
+  "tactics": [
+   "impact"
+  ]
+ }
+}

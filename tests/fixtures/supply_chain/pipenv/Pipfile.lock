@@ -1,0 +1,29 @@
+{
+ "_meta": {
+  "hash": {
+   "sha256": "abc"
+  }
+ },
+ "default": {
+  "requests": {
+   "version": "==2.31.0",
+   "hashes": [
+    "sha256:pipreq"
+   ]
+  },
+  "urllib3": {
+   "version": "==2.0.7",
+   "hashes": [
+    "sha256:pipurl"
+   ]
+  }
+ },
+ "develop": {
+  "pytest": {
+   "version": "==8.0.0",
+   "hashes": [
+    "sha256:pippytest"
+   ]
+  }
+ }
+}

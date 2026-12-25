@@ -1,0 +1,21 @@
+name: False positive or missed problem
+description: A finding that is wrong, or a problem no scanner reported
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which one
+      options: [A finding that is not a problem, A problem that was not found]
+    validations: {required: true}
+  - type: input
+    id: rule
+    attributes:
+      label: Tool and rule id
+      description: Both are in `assay finding <id>`.
+  - type: textarea
+    id: sample
+    attributes:
+      label: The smallest file that shows it
+      description: Made up for this issue, never private code or a real secret.
+    validations: {required: true}

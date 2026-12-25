@@ -1,0 +1,5 @@
+[versions]
+kotlin = "1.9.0"
+[libraries]
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+okio = "com.squareup.okio:okio:3.6.0"

@@ -1,0 +1,27 @@
+# Assay's own kube-linter configuration (app-controls S2, AD-299). kube-linter reads this file and
+# nothing from the scanned repository: it runs from an empty working directory with
+# `--config <this file>`, so the repository's `.kube-linter.yaml` is never read.
+#
+# kube-linter's default checks stay on (`doNotAutoAddDefaults` is not set). `include` adds the
+# built-in checks that are off by default and that name a security weakness (a service type that
+# is exposed outside the cluster, a missing NetworkPolicy, secrets read from the environment,
+# wildcard RBAC, cluster-admin bindings, writable host mounts, an unsafe /proc mount, the default
+# service account, privileged ports). Hygiene and organisation-policy checks stay off
+# (`sorted-keys`, `required-label-owner`, `required-annotation-email`, `minimum-three-replicas`,
+# `no-node-affinity`, `dnsconfig-options`, `no-rolling-update-strategy`, `restart-policy`, the
+# `dangling-*` family, `use-namespace`, `priority-class-name`, `hpa-minimum-three-replicas`,
+# the probe checks).
+checks:
+  include:
+    - access-to-create-pods
+    - access-to-secrets
+    - cluster-admin-role-binding
+    - default-service-account
+    - exposed-services
+    - non-isolated-pod
+    - privileged-ports
+    - read-secret-from-env-var
+    - scc-deny-privileged-container
+    - unsafe-proc-mount
+    - wildcard-in-rules
+    - writable-host-mount

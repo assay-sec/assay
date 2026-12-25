@@ -1,0 +1,55 @@
+# OWASP RailsGoat at the master commit of 2026-11-18. The dynamic stage builds the pinned commit
+# natively from benchmark/railsgoat/Dockerfile (the published image is amd64-only and older).
+# image and dast items verified in a real scan at 2026-11-19: openssl CVE-2026-31789 and
+# libglib2.0-data CVE-2025-14087 in the Trivy image report; ZAP baseline reports cookie without
+# HttpOnly on /login (CWE-1004) and X-Content-Type-Options missing on /robots.txt (CWE-693).
+repo: https://github.com/OWASP/railsgoat
+commit: f5951f13089d85c979de09e7da3c8c0fb982f94a
+run:
+  compose: compose.yaml
+  base_url: http://railsgoat:3000
+  ready: {path: /, status: 200, timeout_s: 300}
+expected:
+  - kind: sca
+    match: {package: activestorage, advisory: CVE-2026-33195}
+  - kind: sca
+    match: {package: rack-session, advisory: CVE-2026-39324}
+  - kind: secret
+    match: {path: config/initializers/secret_token.rb}
+  - kind: sast
+    match: {cwe: CWE-89, path: app/controllers/users_controller.rb}
+  - kind: sast
+    match: {cwe: CWE-94, path: app/controllers/benefit_forms_controller.rb}
+  - kind: sast
+    match: {cwe: CWE-502, path: app/controllers/password_resets_controller.rb}
+  - kind: sast
+    match: {cwe: CWE-915, path: app/controllers/users_controller.rb}
+  - kind: iac
+    match: {path: Dockerfile, rule_id: DS-0002}
+  - kind: image
+    match: {package: openssl, advisory: CVE-2026-31789}
+  - kind: image
+    match: {package: libglib2.0-data, advisory: CVE-2025-14087}
+  - kind: dast
+    match: {cwe: CWE-1004, url_path: /login}
+  - kind: dast
+    match: {cwe: CWE-693, url_path: /robots.txt}
+  # needs: hunter - PROPOSED by the build for the owner to check (hunter plan, open question 2).
+  # Documented flaws no deterministic tool reports at this commit. Source: the RailsGoat wiki and
+  # tutorials, https://github.com/OWASP/railsgoat/wiki (A4 insecure direct object references,
+  # A7 missing function level access control, A2 broken authentication). Paths exist at the pin.
+  # IDOR: GET /users/:user_id/work_info loads the user from the URL, not from the session.
+  # verified at f5951f13: file exists; config/routes.rb nests resources :work_info under users; index does User.find_by(id: params[:user_id]) with no ownership check; CWE-639 fits; not found by any tool in a real scan at 2026-11-19 (findings.json of `assay bench --case railsgoat`: no finding with this cwe on this path from Trivy, Semgrep or CodeQL).
+  - kind: sast
+    match: {cwe: CWE-639, path: app/controllers/work_info_controller.rb}
+    needs: hunter
+  # Missing function level access control: the admin area checks no role.
+  # verified at f5951f13: file exists; before_action :administrative is skipped for get_user and when admin_id == "1" (admin_param), so the check is incomplete; CWE-862 fits; not found by any tool in a real scan at 2026-11-19 (findings.json of `assay bench --case railsgoat`: no finding with this cwe on this path from Trivy, Semgrep or CodeQL).
+  - kind: sast
+    match: {cwe: CWE-862, path: app/controllers/admin_controller.rb}
+    needs: hunter
+  # Weak password reset token: derived from data the attacker knows, not random.
+  # verified at f5951f13: file exists; generate_token is "#{id}-#{MD5(email)}", fully derivable by an attacker; CWE-640 fits; not found by any tool in a real scan at 2026-11-19 (findings.json of `assay bench --case railsgoat`: no finding with this cwe on this path from Trivy, Semgrep or CodeQL).
+  - kind: sast
+    match: {cwe: CWE-640, path: app/controllers/password_resets_controller.rb}
+    needs: hunter

@@ -1,0 +1,72 @@
+{
+  "@programName": "ZAP",
+  "@version": "2.17.0",
+  "site": [
+    {
+      "@name": "http://web:3000",
+      "@host": "web",
+      "@port": "3000",
+      "@ssl": "false",
+      "alerts": [
+        {
+          "pluginid": "10021",
+          "alertRef": "10021",
+          "alert": "X-Content-Type-Options Header Missing",
+          "name": "X-Content-Type-Options Header Missing",
+          "riskcode": "1",
+          "confidence": "2",
+          "riskdesc": "Low (Medium)",
+          "count": "1",
+          "cweid": "693",
+          "wascid": "15",
+          "instances": [
+            {"id": "1", "uri": "http://web:3000/assets/app.css", "method": "GET", "param": "x-content-type-options", "evidence": ""}
+          ]
+        },
+        {
+          "pluginid": "10112",
+          "alertRef": "10112",
+          "alert": "Session Management Response Identified",
+          "name": "Session Management Response Identified",
+          "riskcode": "0",
+          "confidence": "2",
+          "riskdesc": "Informational (Medium)",
+          "count": "1",
+          "cweid": "-1",
+          "wascid": "-1",
+          "instances": [
+            {"id": "2", "uri": "http://web:3000/session/new", "method": "GET", "param": "_app_session", "otherinfo": "<p>cookie:_app_session</p>"}
+          ]
+        },
+        {
+          "pluginid": "10027",
+          "alertRef": "10027",
+          "alert": "Information Disclosure - Suspicious Comments",
+          "name": "Information Disclosure - Suspicious Comments",
+          "riskcode": "0",
+          "confidence": "2",
+          "riskdesc": "Informational (Medium)",
+          "count": "1",
+          "cweid": 615,
+          "wascid": 13,
+          "instances": [
+            {"id": "3", "uri": "http://web:3000/assets/app.js", "method": "GET", "param": "", "evidence": "TODO"}
+          ]
+        },
+        {
+          "pluginid": "10099",
+          "alertRef": "10099",
+          "alert": "Alert Without A CWE",
+          "name": "Alert Without A CWE",
+          "riskcode": "0",
+          "confidence": "1",
+          "riskdesc": "Informational (Low)",
+          "count": "1",
+          "instances": [
+            {"id": "4", "uri": "http://web:3000/", "method": "GET", "param": ""}
+          ]
+        }
+      ]
+    }
+  ]
+}

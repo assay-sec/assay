@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- assay test fixture: Weakness entries of the MITRE CWE list v5.0, trimmed to the id, the name and Related_Attack_Patterns (CWE-20 lists 4 of its 51 patterns). -->
+<Weakness_Catalog Name="CWE" Version="5.0" Date="2026-10-28" xmlns="http://cwe.mitre.org/cwe-8" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://cwe.mitre.org/cwe-8 http://cwe.mitre.org/data/xsd/cwe_schema_v8.0.xsd" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <Weaknesses>
+    <Weakness ID="89" Name="Improper Neutralization of Special Elements used in an SQL Command" Abstraction="Base" Structure="Simple" Status="Stable" Diagram="/data/images/CWE-89-Diagram.png">
+      <Related_Attack_Patterns>
+        <Related_Attack_Pattern CAPEC_ID="108"/>
+        <Related_Attack_Pattern CAPEC_ID="109"/>
+        <Related_Attack_Pattern CAPEC_ID="110"/>
+        <Related_Attack_Pattern CAPEC_ID="470"/>
+        <Related_Attack_Pattern CAPEC_ID="66"/>
+        <Related_Attack_Pattern CAPEC_ID="7"/>
+      </Related_Attack_Patterns>
+    </Weakness>
+    <Weakness ID="79" Name="Improper Neutralization of Input During Web Page Generation" Abstraction="Base" Structure="Simple" Status="Stable" Diagram="/data/images/CWE-79-Diagram.png">
+      <Related_Attack_Patterns>
+        <Related_Attack_Pattern CAPEC_ID="209"/>
+        <Related_Attack_Pattern CAPEC_ID="588"/>
+        <Related_Attack_Pattern CAPEC_ID="591"/>
+        <Related_Attack_Pattern CAPEC_ID="592"/>
+        <Related_Attack_Pattern CAPEC_ID="63"/>
+        <Related_Attack_Pattern CAPEC_ID="85"/>
+      </Related_Attack_Patterns>
+    </Weakness>
+    <Weakness ID="20" Name="Improper Input Validation" Abstraction="Class" Structure="Simple" Status="Stable" Diagram="/data/images/CWE-20-Diagram.png">
+      <Related_Attack_Patterns>
+        <Related_Attack_Pattern CAPEC_ID="13"/>
+        <Related_Attack_Pattern CAPEC_ID="63"/>
+        <Related_Attack_Pattern CAPEC_ID="108"/>
+        <Related_Attack_Pattern CAPEC_ID="7"/>
+      </Related_Attack_Patterns>
+    </Weakness>
+    <Weakness ID="1004" Name="Sensitive Cookie Without 'HttpOnly' Flag" Abstraction="Variant" Structure="Simple" Status="Incomplete" Diagram="/data/images/CWE-1004-Diagram.png"></Weakness>
+  </Weaknesses>
+</Weakness_Catalog>

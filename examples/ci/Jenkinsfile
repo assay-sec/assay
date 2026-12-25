@@ -1,0 +1,36 @@
+// Multibranch pipeline. Needs Docker on the agent; the Warnings NG plugin shows the SARIF.
+pipeline {
+  agent any
+  options { timeout(time: 60, unit: 'MINUTES') }
+  environment {
+    ASSAY_IMAGE = 'ghcr.io/assay-sec/assay:0.1.0'
+    ASSAY_FAIL_ON = 'high'
+  }
+  stages {
+    stage('Assay') {
+      steps {
+        script {
+          // On a change request only what it introduces fails; on a branch, every problem does.
+          // The clone must have the history and the target branch (no shallow clone).
+          def code = sh(returnStatus: true, script: '''
+            rm -f findings.json findings.sarif report.html report.txt
+            set -- scan /src --static-only --fail-on "$ASSAY_FAIL_ON" \
+              --out /src/findings.json --sarif /src/findings.sarif --report html,txt
+            if [ -n "${CHANGE_TARGET:-}" ]; then set -- "$@" --baseline-ref "origin/$CHANGE_TARGET"; fi
+            docker run --rm -v "$WORKSPACE:/src" "$ASSAY_IMAGE" "$@"
+          ''')
+          if (code == 1) { error('assay: gate failed') }
+          if (code == 3) { unstable('assay: a tool could not run, see coverage in findings.json') }
+          if (code != 0 && code != 3) { error("assay: exit ${code}") }
+        }
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'findings.json,findings.sarif,report.html,report.txt', allowEmptyArchive: true
+          recordIssues(enabledForFailure: true,
+            tools: [sarif(pattern: 'findings.sarif', id: 'assay', name: 'Assay')])
+        }
+      }
+    }
+  }
+}

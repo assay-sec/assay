@@ -1,0 +1,42 @@
+[
+ {
+  "RuleID": "aws-access-token",
+  "Description": "Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.",
+  "StartLine": 1,
+  "EndLine": 1,
+  "StartColumn": 21,
+  "EndColumn": 40,
+  "Match": "AKIAZ3MSJV4WWMEXEUFW",
+  "Secret": "AKIAZ3MSJV4WWMEXEUFW",
+  "File": "config.ini",
+  "SymlinkFile": "",
+  "Commit": "e1eeb5dbeceb58e11434e6f6d31920ca739c3535",
+  "Entropy": 3.7841837,
+  "Author": "t",
+  "Email": "t@t",
+  "Date": "2026-11-18T22:29:40Z",
+  "Message": "a",
+  "Tags": [],
+  "Fingerprint": "e1eeb5dbeceb58e11434e6f6d31920ca739c3535:config.ini:aws-access-token:1"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 2,
+  "EndLine": 2,
+  "StartColumn": 2,
+  "EndColumn": 65,
+  "Match": "aws_secret_access_key = Xw2pBf8sPq1LmNv7Ty0RcEe4KjHgUi6OaZdYs9Wq",
+  "Secret": "Xw2pBf8sPq1LmNv7Ty0RcEe4KjHgUi6OaZdYs9Wq",
+  "File": "config.ini",
+  "SymlinkFile": "",
+  "Commit": "e1eeb5dbeceb58e11434e6f6d31920ca739c3535",
+  "Entropy": 5.221928,
+  "Author": "t",
+  "Email": "t@t",
+  "Date": "2026-11-18T22:29:40Z",
+  "Message": "a",
+  "Tags": [],
+  "Fingerprint": "e1eeb5dbeceb58e11434e6f6d31920ca739c3535:config.ini:generic-api-key:2"
+ }
+]

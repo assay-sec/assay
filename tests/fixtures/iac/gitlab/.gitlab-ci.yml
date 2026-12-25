@@ -1,0 +1,10 @@
+image: node:latest
+
+stages:
+  - build
+
+build:
+  stage: build
+  script:
+    - curl https://example.com/install.sh | sh
+    - npm ci

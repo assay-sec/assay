@@ -1,0 +1,30 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "Kubernetes Vulnerability Announcements - CVE Feed",
+ "items": [
+  {
+   "id": "CVE-2026-116472",
+   "title": null,
+   "summary": "ingress-nginx mirror-target self-DOS",
+   "url": "https://github.com/kubernetes/kubernetes/issues/143852",
+   "date_published": "2026-11-05T17:21:19Z",
+   "date_modified": null
+  },
+  {
+   "id": "CVE-2026-76654",
+   "title": null,
+   "summary": "Subpath symlinking on Windows nodes permits NTLM coercion",
+   "url": "https://github.com/kubernetes/kubernetes/issues/142098",
+   "date_published": "2026-09-14T16:42:26Z",
+   "date_modified": null
+  },
+  {
+   "id": "CVE-2026-2270",
+   "title": null,
+   "summary": "StatefulSet and ControllerRevision write permissions allow cross-namespace pod creation",
+   "url": "https://github.com/kubernetes/kubernetes/issues/142097",
+   "date_published": "2026-09-14T16:42:20Z",
+   "date_modified": null
+  }
+ ]
+}

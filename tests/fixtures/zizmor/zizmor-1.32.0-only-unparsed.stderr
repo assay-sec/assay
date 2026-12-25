@@ -1,0 +1,9 @@
+ WARN zizmor::registry::input: failed to parse input: did not find expected ',' or ']' at line 2 column 5, while parsing a flow sequence at line 1 column 5
+fatal: no audit was performed
+error: no inputs collected
+  |
+  = help: collection yielded no auditable inputs
+  = help: at least one valid, auditable input must be given
+
+Caused by:
+    no inputs collected

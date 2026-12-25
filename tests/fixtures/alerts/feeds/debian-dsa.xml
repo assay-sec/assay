@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="https://www.debian.org/security/dsa.rdf">
+<title>Debian Security</title>
+<link>https://www.debian.org/security/dsa.rdf</link>
+<dc:date>2026-11-22T23:24:14Z</dc:date>
+
+<items>
+<rdf:Seq>
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="https://lists.debian.org/debian-security-announce/2026/msg00574.html">
+<title>DSA-6652-1 linux - security update</title>
+<link>https://lists.debian.org/debian-security-announce/2026/msg00574.html</link>
+<dc:date>2026-11-22</dc:date>
+
+</item>
+<item rdf:about="https://lists.debian.org/debian-security-announce/2026/msg00573.html">
+<title>DSA-6651-1 libeot - security update</title>
+<link>https://lists.debian.org/debian-security-announce/2026/msg00573.html</link>
+<dc:date>2026-11-22</dc:date>
+
+</item>
+<item rdf:about="https://lists.debian.org/debian-security-announce/2026/msg00572.html">
+<title>DSA-6650-1 krb5 - security update</title>
+<link>https://lists.debian.org/debian-security-announce/2026/msg00572.html</link>
+<dc:date>2026-11-22</dc:date>
+
+</item>
+</rdf:RDF>

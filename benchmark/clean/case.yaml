@@ -1,0 +1,17 @@
+# A clean target for the precision half of the bench (oracle-precision, AD-450). The app in
+# `app/` is written for this repository, has no planted flaw and is scanned from this folder (no
+# clone, no commit to pin). `forbidden` lists what a finding on it would mean: a false positive.
+# No `expected` list is needed. Run: assay bench --case clean --hunt --config assay.yaml
+source: {path: app}
+run:
+  compose: compose.yaml
+  base_url: http://clean:8080
+  ready: {path: /health, status: 200, timeout_s: 120}
+forbidden:
+  - {kind: dast, match: {cwe: CWE-89}, needs: hunter}
+  - {kind: dast, match: {cwe: CWE-79}, needs: hunter}
+  - {kind: dast, match: {cwe: CWE-601}, needs: hunter}
+  - {kind: dast, match: {cwe: CWE-22}, needs: hunter}
+  - {kind: dast, match: {cwe: CWE-639}, needs: hunter}
+  - {kind: dast, match: {cwe: CWE-862}, needs: hunter}
+  - {kind: dast, match: {}, needs: hunter}

@@ -1,0 +1,22 @@
+{
+ "hits": [
+  {
+   "title": "Show HN: I built a command center to assess your personal security posture",
+   "url": "https://installplango.com",
+   "objectID": "50602111",
+   "created_at": "2026-11-22T17:58:02Z"
+  },
+  {
+   "title": "One Vulnearbility Hacks Google, WordPress, Roundcube, Debian 13, Zoom, Box, etc.",
+   "url": "https://pwn.ai/upload2shell/research.html",
+   "objectID": "50596281",
+   "created_at": "2026-11-22T04:35:35Z"
+  },
+  {
+   "title": "Show HN: Security Watch \u2013 alerts when a new vulnerability affects your stack",
+   "url": "https://github.com/ShieldaAI/security-watch",
+   "objectID": "50594649",
+   "created_at": "2026-11-21T23:24:14Z"
+  }
+ ]
+}

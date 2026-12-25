@@ -1,0 +1,14 @@
+name: Idea or new scanner
+description: Something Assay should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem you have
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would solve it
+      description: For a scanner, its licence, whether it needs the network, and whether it runs the code it scans.

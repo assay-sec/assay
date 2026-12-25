@@ -1,0 +1,11 @@
+{
+ "id": "PYSEC-2099-1",
+ "modified": "2026-11-20T00:00:00Z",
+ "summary": "an advisory on a package no project uses",
+ "affected": [
+  {
+   "package": {"ecosystem": "PyPI", "name": "django"},
+   "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "9.9"}]}]
+  }
+ ]
+}

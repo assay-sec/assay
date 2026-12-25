@@ -1,0 +1,3 @@
+services:
+  webgoat:
+    image: webgoat/webgoat:v2026.5

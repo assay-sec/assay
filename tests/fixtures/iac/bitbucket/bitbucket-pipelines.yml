@@ -1,0 +1,9 @@
+image: node:18
+
+pipelines:
+  default:
+    - step:
+        script:
+          - pipe: atlassian/aws-s3-deploy:latest
+            variables:
+              S3_BUCKET: example

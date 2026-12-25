@@ -1,0 +1,53 @@
+{
+ "id": "GHSA-c7j3-jq7p-v3pr",
+ "summary": "Addressable URI#hostname strips brackets from hosts that aren't IP literals",
+ "aliases": [
+  "CVE-2026-141535"
+ ],
+ "modified": "2026-12-02T00:15:08.158493066Z",
+ "published": "2026-12-01T23:55:10Z",
+ "database_specific": {
+  "nvd_published_at": null,
+  "cwe_ids": [
+   "CWE-20",
+   "CWE-436",
+   "CWE-918"
+  ],
+  "severity": "LOW",
+  "github_reviewed": true,
+  "github_reviewed_at": "2026-12-01T23:55:10Z"
+ },
+ "affected": [
+  {
+   "package": {
+    "name": "addressable",
+    "ecosystem": "RubyGems",
+    "purl": "pkg:gem/addressable"
+   },
+   "ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "2.3.5"
+      },
+      {
+       "fixed": "2.10.0"
+      }
+     ]
+    }
+   ],
+   "database_specific": {
+    "last_known_affected_version_range": "<= 2.9.2",
+    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-c7j3-jq7p-v3pr/GHSA-c7j3-jq7p-v3pr.json"
+   }
+  }
+ ],
+ "schema_version": "1.9.2",
+ "severity": [
+  {
+   "type": "CVSS_V3",
+   "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+  }
+ ]
+}

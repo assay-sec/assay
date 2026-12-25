@@ -1,0 +1,6 @@
+# task T-271a25058e sqli GET /rest/products/search
+2026-12-10T18:38:41+00:00 exit=0 duration=0.13s command="curl -s -i \"$TARGET_URL/rest/products/search?q=\""
+2026-12-10T18:38:48+00:00 exit=0 duration=0.19s command="curl -s \"$TARGET_URL/rest/products/search?q=a%27\" | head -c 300"
+2026-12-10T18:38:56+00:00 exit=1 duration=0.24s command="echo poc; exit 1"
+# task T-78779c74be xss_reflected GET /rest/products/search
+2026-12-10T18:43:51+00:00 exit=0 duration=0.11s command="curl -s \"$TARGET_URL/rest/products/search?q=%3Cb%3E\""

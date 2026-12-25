@@ -1,0 +1,10 @@
+name: demo
+description: demo
+inputs:
+  title:
+    description: t
+runs:
+  using: composite
+  steps:
+    - run: echo "${{ inputs.title }}"
+      shell: bash

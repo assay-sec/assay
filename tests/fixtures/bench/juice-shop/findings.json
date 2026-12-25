@@ -1,0 +1,1675 @@
+{
+ "findings": [
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "1e483513af15ca46",
+   "kind": "secret",
+   "location": {
+    "commit": "4c4fe4a1ed5748f281afc9329feb457b1c028cee",
+    "line": 15,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "3103554f9f3d7cd7",
+   "kind": "secret",
+   "location": {
+    "commit": "b751705ebff0d6fd03331a2a8e64f1c5816badd7",
+    "line": 75,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "34e177dd666952d7",
+   "kind": "secret",
+   "location": {
+    "commit": "06e3afc010bcc9fab17b7c88a3c8aa42356897f8",
+    "line": 84,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "42b3cd4353bd2296",
+   "kind": "secret",
+   "location": {
+    "commit": "072cee06f868efe855eb5dc3a6221a6739abe7f3",
+    "line": 296,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "64c57972f190030e",
+   "kind": "secret",
+   "location": {
+    "commit": "d5568f5c196d5a5f983b33898f91cb1ec808860a",
+    "line": 45,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "6d18cb393109a872",
+   "kind": "secret",
+   "location": {
+    "commit": "e4886a82bccc81f178b7e843eded90cb7b97c33e",
+    "line": 18,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "976fab65dafa4c5f",
+   "kind": "secret",
+   "location": {
+    "commit": "114803a321f29442ed8588154e27c103702c5f83",
+    "line": 18,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "likely_noise",
+    "score": 20,
+    "signals": [
+     {
+      "code": "history_repeat",
+      "effect": "noise",
+      "reason": "the same line is also in a newer commit",
+      "weight": 30
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "gitleaks"
+     ]
+    },
+    "v": 1
+   },
+   "id": "d5701809cdd2a853",
+   "kind": "secret",
+   "location": {
+    "commit": "206336a5e5db795e387fd0405365795fdf25c7b6",
+    "line": 37,
+    "path": "data/static/users.yml"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "generic-api-key",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "generic-api-key",
+     "tool": "gitleaks"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: generic-api-key"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trufflehog"
+     ]
+    },
+    "v": 1
+   },
+   "id": "1d328975c631d966",
+   "kind": "secret",
+   "location": {
+    "commit": "3e9102904ef05a45d0e96b25714e2a66dd84b16f",
+    "line": 6,
+    "path": "routes/web3Wallet.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "Infura",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "Infura",
+     "tool": "trufflehog"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: Infura"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trufflehog"
+     ]
+    },
+    "v": 1
+   },
+   "id": "2ca0c9b73bc1d116",
+   "kind": "secret",
+   "location": {
+    "commit": "edd7c1a7940a3e74b095c5abc5c658f49f2b0cb0",
+    "line": 6,
+    "path": "routes/web3Wallet.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "likely_noise",
+    "score": 20,
+    "signals": [
+     {
+      "code": "history_repeat",
+      "effect": "noise",
+      "reason": "the same line is also in a newer commit",
+      "weight": 30
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "Infura",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "Infura",
+     "tool": "trufflehog"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: Infura"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trufflehog"
+     ]
+    },
+    "v": 1
+   },
+   "id": "6430f6865595020d",
+   "kind": "secret",
+   "location": {
+    "commit": "9c88febac7fc0257929916020b0c019aeceb0e61",
+    "line": 16,
+    "path": "routes/web3Wallet.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "Infura",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "Infura",
+     "tool": "trufflehog"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Secret: Infura"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_entry_point_hint"
+     ],
+     "status": "partial"
+    },
+    "hints": {
+     "entry_point": [],
+     "mitigation": [],
+     "sink": [
+      {
+       "label": "sql_exec",
+       "line": 34
+      }
+     ],
+     "source": [
+      {
+       "label": "request_param",
+       "line": 34
+      },
+      {
+       "label": "request_param",
+       "line": 59
+      },
+      {
+       "label": "request_param",
+       "line": 60
+      },
+      {
+       "label": "request_param",
+       "line": 61
+      },
+      {
+       "label": "request_param",
+       "line": 62
+      }
+     ]
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "semgrep"
+     ]
+    },
+    "v": 1
+   },
+   "id": "38a2140bb4665348",
+   "kind": "sast",
+   "location": {
+    "line": 34,
+    "path": "routes/login.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-89"
+    ]
+   },
+   "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+   "severity": "high",
+   "sources": [
+    {
+     "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+     "tool": "semgrep"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it i"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_entry_point_hint"
+     ],
+     "status": "partial"
+    },
+    "hints": {
+     "entry_point": [],
+     "mitigation": [],
+     "sink": [
+      {
+       "label": "sql_exec",
+       "line": 34
+      }
+     ],
+     "source": [
+      {
+       "label": "request_param",
+       "line": 34
+      },
+      {
+       "label": "request_param",
+       "line": 59
+      },
+      {
+       "label": "request_param",
+       "line": 60
+      },
+      {
+       "label": "request_param",
+       "line": 61
+      },
+      {
+       "label": "request_param",
+       "line": 62
+      }
+     ]
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "codeql"
+     ]
+    },
+    "v": 1
+   },
+   "id": "a049a9be2505845c",
+   "kind": "sast",
+   "location": {
+    "line": 34,
+    "path": "routes/login.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-89",
+     "CWE-90",
+     "CWE-943"
+    ]
+   },
+   "rule_id": "js/sql-injection",
+   "severity": "high",
+   "sources": [
+    {
+     "rule_id": "js/sql-injection",
+     "tool": "codeql"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Database query built from user-controlled sources"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_entry_point_hint"
+     ],
+     "status": "partial"
+    },
+    "hints": {
+     "entry_point": [],
+     "mitigation": [],
+     "sink": [
+      {
+       "label": "sql_exec",
+       "line": 23
+      },
+      {
+       "label": "sql_exec",
+       "line": 47
+      }
+     ],
+     "source": [
+      {
+       "label": "request_param",
+       "line": 21
+      }
+     ]
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "codeql"
+     ]
+    },
+    "v": 1
+   },
+   "id": "b1c2ddfbb5b37167",
+   "kind": "sast",
+   "location": {
+    "line": 23,
+    "path": "routes/search.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-89",
+     "CWE-90",
+     "CWE-943"
+    ]
+   },
+   "rule_id": "js/sql-injection",
+   "severity": "high",
+   "snippet_fp": "sf1:e2167be80609a13d",
+   "sources": [
+    {
+     "rule_id": "js/sql-injection",
+     "tool": "codeql"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Database query built from user-controlled sources"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_entry_point_hint"
+     ],
+     "status": "partial"
+    },
+    "hints": {
+     "entry_point": [],
+     "mitigation": [],
+     "sink": [
+      {
+       "label": "sql_exec",
+       "line": 23
+      },
+      {
+       "label": "sql_exec",
+       "line": 47
+      }
+     ],
+     "source": [
+      {
+       "label": "request_param",
+       "line": 21
+      }
+     ]
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "semgrep"
+     ]
+    },
+    "v": 1
+   },
+   "id": "cf1ea4caa017701a",
+   "kind": "sast",
+   "location": {
+    "line": 23,
+    "path": "routes/search.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-89"
+    ]
+   },
+   "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+   "severity": "high",
+   "snippet_fp": "sf1:e6652172f65775c9",
+   "sources": [
+    {
+     "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+     "tool": "semgrep"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it i"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "medium",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool"
+     ],
+     "status": "partial"
+    },
+    "hints": {
+     "entry_point": [
+      {
+       "label": "env_read",
+       "line": 48
+      },
+      {
+       "label": "env_read",
+       "line": 49
+      }
+     ],
+     "mitigation": [],
+     "sink": [
+      {
+       "label": "outbound_request",
+       "line": 24
+      },
+      {
+       "label": "file_write",
+       "line": 29
+      }
+     ],
+     "source": [
+      {
+       "label": "request_param",
+       "line": 18
+      },
+      {
+       "label": "request_param",
+       "line": 19
+      },
+      {
+       "label": "request_param",
+       "line": 21
+      }
+     ]
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "codeql"
+     ]
+    },
+    "v": 1
+   },
+   "id": "a8d4eefc0c5f7d03",
+   "kind": "sast",
+   "location": {
+    "line": 24,
+    "path": "routes/profileImageUrlUpload.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "critical",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-918"
+    ]
+   },
+   "rule_id": "js/request-forgery",
+   "severity": "critical",
+   "snippet_fp": "sf1:963a7c41c83e911b",
+   "sources": [
+    {
+     "rule_id": "js/request-forgery",
+     "tool": "codeql"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Server-side request forgery"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_entry_point_hint",
+      "no_sink_hint",
+      "mitigation_hint_present"
+     ],
+     "status": "insufficient"
+    },
+    "hints": {
+     "entry_point": [],
+     "mitigation": [
+      {
+       "label": "path_normalize",
+       "line": 32
+      }
+     ],
+     "sink": [],
+     "source": []
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "codeql"
+     ]
+    },
+    "v": 1
+   },
+   "id": "9b9c670a98b1e074",
+   "kind": "sast",
+   "location": {
+    "line": 32,
+    "path": "routes/fileServer.ts"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-22",
+     "CWE-23",
+     "CWE-36",
+     "CWE-73",
+     "CWE-99"
+    ]
+   },
+   "rule_id": "js/path-injection",
+   "severity": "high",
+   "snippet_fp": "sf1:c04c97877cc22ce0",
+   "sources": [
+    {
+     "rule_id": "js/path-injection",
+     "tool": "codeql"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Uncontrolled data used in path expression"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "3266f2238cb324ab",
+   "kind": "image",
+   "location": {
+    "fixed_version": "4.17.12",
+    "image": "bkimminich/juice-shop:v20.4.0",
+    "installed_version": "2.4.2",
+    "package": "lodash",
+    "target": "Node.js"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "confirmed",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": "CVE-2019-10744",
+    "cwe": [
+     "CWE-1321"
+    ]
+   },
+   "rule_id": "CVE-2019-10744",
+   "severity": "critical",
+   "sources": [
+    {
+     "rule_id": "CVE-2019-10744",
+     "tool": "trivy"
+    }
+   ],
+   "state": "confirmed",
+   "title": "nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "79f3dbde54d39875",
+   "kind": "image",
+   "location": {
+    "fixed_version": "4.2.2",
+    "image": "bkimminich/juice-shop:v20.4.0",
+    "installed_version": "0.1.0",
+    "package": "jsonwebtoken",
+    "target": "Node.js"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "confirmed",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": "CVE-2015-9235",
+    "cwe": [
+     "CWE-20",
+     "CWE-327"
+    ]
+   },
+   "rule_id": "CVE-2015-9235",
+   "severity": "critical",
+   "sources": [
+    {
+     "rule_id": "CVE-2015-9235",
+     "tool": "trivy"
+    }
+   ],
+   "state": "confirmed",
+   "title": "nodejs-jsonwebtoken: verification step bypass with an altered token"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "e068d3b958182e84",
+   "kind": "image",
+   "location": {
+    "fixed_version": "4.2.0",
+    "image": "bkimminich/juice-shop:v20.4.0",
+    "installed_version": "3.3.0",
+    "package": "crypto-js",
+    "target": "Node.js"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "confirmed",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": "CVE-2023-46233",
+    "cwe": [
+     "CWE-328",
+     "CWE-916",
+     "CWE-327"
+    ]
+   },
+   "rule_id": "CVE-2023-46233",
+   "severity": "critical",
+   "sources": [
+    {
+     "rule_id": "CVE-2023-46233",
+     "tool": "trivy"
+    }
+   ],
+   "state": "confirmed",
+   "title": "crypto-js: PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_source"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "none"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "zap"
+     ]
+    },
+    "v": 1
+   },
+   "id": "8e8e2f7225a29073",
+   "kind": "dast",
+   "location": {
+    "method": "GET",
+    "param": null,
+    "url": "http://juice-shop:3000/ftp"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": [
+     "CWE-693"
+    ]
+   },
+   "rule_id": "10038",
+   "severity": "medium",
+   "sources": [
+    {
+     "rule_id": "10038",
+     "tool": "zap"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "Content Security Policy (CSP) Header Not Set"
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_signal_table"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "53d7e68be4196357",
+   "kind": "iac",
+   "location": {
+    "line": 239,
+    "path": "infrastructure/terraform/networking.tf"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "critical",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "AWS-0104",
+   "severity": "critical",
+   "snippet_fp": "sf1:613c90d34600c995",
+   "sources": [
+    {
+     "rule_id": "AWS-0104",
+     "tool": "trivy"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "A security group rule should not allow unrestricted egress to any IP address."
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_signal_table"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "a55e94dfaea5851c",
+   "kind": "iac",
+   "location": {
+    "line": 86,
+    "path": "infrastructure/terraform/networking.tf"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "critical",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "AWS-0104",
+   "severity": "critical",
+   "snippet_fp": "sf1:613c90d34600c995",
+   "sources": [
+    {
+     "rule_id": "AWS-0104",
+     "tool": "trivy"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "A security group rule should not allow unrestricted egress to any IP address."
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_signal_table"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "f9bbd359729a2bbb",
+   "kind": "iac",
+   "location": {
+    "line": 112,
+    "path": "infrastructure/terraform/networking.tf"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": "critical",
+    "hint": "likely_real",
+    "score": 75,
+    "signals": [
+     {
+      "code": "critical_severity",
+      "effect": "real",
+      "reason": "the tool rates it critical",
+      "weight": 25
+     }
+    ],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "AWS-0104",
+   "severity": "critical",
+   "snippet_fp": "sf1:613c90d34600c995",
+   "sources": [
+    {
+     "rule_id": "AWS-0104",
+     "tool": "trivy"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "A security group rule should not allow unrestricted egress to any IP address."
+  },
+  {
+   "grounding": {
+    "advisory": {
+     "confidence": "low",
+     "gaps": [
+      "no_poc_replay",
+      "single_tool",
+      "no_signal_table"
+     ],
+     "status": "insufficient"
+    },
+    "location": {
+     "reported_line": null,
+     "resolution": "tool"
+    },
+    "replay": {
+     "replayed": false
+    },
+    "tools": {
+     "count": 1,
+     "names": [
+      "trivy"
+     ]
+    },
+    "v": 1
+   },
+   "id": "967cddd616950210",
+   "kind": "iac",
+   "location": {
+    "line": 22,
+    "path": "Dockerfile"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "DS-0001",
+   "severity": "medium",
+   "snippet_fp": "sf1:4bdd42c44d82ce92",
+   "sources": [
+    {
+     "rule_id": "DS-0001",
+     "tool": "trivy"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "':latest' tag used"
+  },
+  {
+   "id": "079f2ba38d4c07b3",
+   "kind": "iac",
+   "location": {
+    "line": null,
+    "path": "Dockerfile"
+   },
+   "noise": {
+    "duplicate_of": null,
+    "floor": null,
+    "hint": "needs_review",
+    "score": 50,
+    "signals": [],
+    "v": 1
+   },
+   "references": {
+    "cve": null,
+    "cwe": []
+   },
+   "rule_id": "DS-0026",
+   "severity": "low",
+   "sources": [
+    {
+     "rule_id": "DS-0026",
+     "tool": "trivy"
+    }
+   ],
+   "state": "needs_validation",
+   "title": "No HEALTHCHECK defined"
+  }
+ ],
+ "schema_version": 1
+}

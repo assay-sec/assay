@@ -1,0 +1,9 @@
+Third-party material referenced by these docs
+
+OWASP Application Security Verification Standard 5.0.0, CC BY-SA 4.0
+https://github.com/OWASP/ASVS
+
+The control catalogue (`assay.controls.catalogue`, docs/reference.md "Controls stage") cites ASVS
+requirement ids and describes each control in Assay's own words. No ASVS requirement text is
+copied. The ids are references to the standard; the standard itself is licensed by OWASP under
+Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
