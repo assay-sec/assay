@@ -24,6 +24,6 @@ def on_page_markdown(markdown: str, page, **_) -> str:
         if path.startswith("docs/") and path != "docs/NOTICE":
             return match[0]
         kind = "tree" if match[1].endswith("/") else "blob"
-        return f"]({REPO}/{kind}/master/{path}{match[2] or ''})"
+        return f"]({REPO}/{kind}/main/{path}{match[2] or ''})"
 
     return OUTSIDE.sub(link, markdown)
